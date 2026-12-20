@@ -94,6 +94,7 @@ var st=document.createElement("style");st.textContent=css;document.head.appendCh
 
 /* ---------- icons ---------- */
 var I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>',
  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.5"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>',
  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 18.5h1.5M18.5 14h2"/></svg>',
  sound:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
@@ -180,15 +181,17 @@ addEventListener("resize",function(){if(tourOn)drawTour()});
 var bars=[];
 function bar(full){var b=el('<div class="mxbar"></div>');
  var h='';
+ if(!MX.cfg||MX.cfg.id!=="hub")h+='<button class="mxb" data-a="home">'+I.home+(full?'<span class="lbl"></span>':'')+'</button>';
  if(full)h+='<button class="mxb gold" data-a="games">'+I.game+'<span class="lbl">'+'</span></button>';
  h+='<button class="mxb" data-a="lang"></button><button class="mxb" data-a="theme"></button><button class="mxb blue" data-a="music"></button>';
  if(full)h+='<button class="mxb" data-a="qr">'+I.qr+'</button><button class="mxb" data-a="tour">'+I.help+'</button>';
  b.innerHTML=h;b.addEventListener("click",function(e){var a=e.target.closest("[data-a]");if(!a)return;var k=a.dataset.a;
-  if(k==="lang")MX.setLang(MX.lang==="ar"?"en":"ar");else if(k==="theme")MX.setTheme(MX.theme==="dark"?"light":"dark");else if(k==="music")music(!musicOn);
+  if(k==="home"){var u=new URL(location.origin+"/");u.searchParams.set("lang",MX.lang);if(FROM==="QR")u.searchParams.set("src","qr");location.href=u.href}else if(k==="lang")MX.setLang(MX.lang==="ar"?"en":"ar");else if(k==="theme")MX.setTheme(MX.theme==="dark"?"light":"dark");else if(k==="music")music(!musicOn);
   else if(k==="qr")openQR();else if(k==="games")openGames();else if(k==="tour"&&MX.view)MX.tour(MX.view,true)});
  bars.push(b);return b}
 function paintBars(){bars.forEach(function(b){b.querySelectorAll("[data-a]").forEach(function(a){var k=a.dataset.a;
- if(k==="lang"){a.textContent=MX.lang==="ar"?"EN":"ع";a.setAttribute("aria-label",MX.lang==="ar"?"English":"العربية")}
+ if(k==="home"){var l=a.querySelector(".lbl");if(l)l.textContent=MX.t("الرئيسية","Home");a.setAttribute("aria-label",MX.t("العودة إلى قائمة المستكشفات","Back to all explorers"))}
+ else if(k==="lang"){a.textContent=MX.lang==="ar"?"EN":"ع";a.setAttribute("aria-label",MX.lang==="ar"?"English":"العربية")}
  else if(k==="theme"){a.innerHTML=MX.theme==="dark"?I.moon:I.sun;a.setAttribute("aria-label",MX.t("الوضع الفاتح أو الداكن","Light or dark mode"))}
  else if(k==="music"){a.innerHTML=musicOn?I.sound:I.mute;a.classList.toggle("blue",musicOn);a.setAttribute("aria-label",MX.t("الموسيقى","Music"))}
  else if(k==="games"){a.querySelector(".lbl").textContent=MX.t("التحديات","Challenges");a.setAttribute("aria-label",MX.t("التحديات","Challenges"))}

@@ -91,7 +91,7 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
 <script>
 MX.init({id:"hub",title:{ar:"مستكشفات مشكاة",en:"Mishkat Explorers"},cornerVisible:function(){return false}});
 (function(){var bar=document.getElementById("mxCorner").firstChild;document.getElementById("hubBar").appendChild(bar);
-function links(){document.querySelectorAll("a.card").forEach(function(a){a.href=a.getAttribute("href").split("?")[0]+"?lang="+MX.lang})}
+function links(){document.querySelectorAll("a.card").forEach(function(a){a.href=a.getAttribute("href").split("?")[0]+"?lang="+MX.lang+(new URLSearchParams(location.search).get("src")==="qr"?"&src=qr":"")})}
 MX.onLang(links);links();document.title=MX.t("مستكشفات مشكاة","Mishkat Explorers")+" · "+MX.t("Mishkat Explorers","مستكشفات مشكاة")})();
 </script>
 </body>
