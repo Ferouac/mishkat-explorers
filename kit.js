@@ -211,7 +211,7 @@ MX.init=function(cfg){MX.cfg=cfg;
  MX.setLang(MX.lang,true);paintBars();watchAttract()};
 MX.enter=function(view){MX.view=view;MX._log&&MX._log.age(view);setTimeout(function(){MX.tour(view)},500)};
 /* ---------- visitor log (Google Sheet), offline queue ---------- */
-var LOG_URL=(window.MX_LOG_URL||"").trim(),LOG_ON=/^https:\/\/script\.google(usercontent)?\.com\//.test(LOG_URL),LVER="2026-12-20";
+var LOG_URL=(window.MX_LOG_URL||"https://script.google.com/macros/s/AKfycbxri0v7MPvyQ3bL4jUJu6i6Mp_tZRtW2j3eZodi9yKukWavpx-uV3kLz4l1bDZ-r27N/exec").trim(),LOG_ON=/^https:\/\/script\.google(usercontent)?\.com\//.test(LOG_URL),LVER="2026-12-20";
 var QK="mx-visit-queue-v1",V=null,flushing=false,Q=new URLSearchParams(location.search);
 var qGet=function(){try{return JSON.parse(localStorage.getItem(QK))||[]}catch(e){return[]}},qPut=function(a){try{localStorage.setItem(QK,JSON.stringify(a.slice(-800)))}catch(e){}};
 var DEV=(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<820)?"phone":"screen",FROM=Q.get("src")==="qr"?"QR":"direct";
