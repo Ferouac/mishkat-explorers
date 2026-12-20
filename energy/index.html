@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طاقة المملكة عبر الزمن</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a science-centre exhibit you can touch; warm, clear, precise. Children and adults.
+   IDEA: a time machine: wind the Kingdom's oil output back and forth across 24 years, then see the sun and wind rising beside it.
+   PICTURE: one long glowing line of monthly crude output with a dial-like slider, and renewable capacity growing under it.
+   COLOUR/TYPE: Mishkat Explorers system (copied from the Renewables Tracker): night navy, liquid glass; oil in Mishkat violet-blue, solar orange/amber, wind blue. Helvetica Neue LT Arabic, IBM Plex Sans Arabic.
+   LAYOUT: attract, age gate, then Noura and Sami's game (under 15) or the time machine (15+): glass panel beside the chart. */
+:root{color-scheme:dark;--bg:#071427;--panel:#0c1e37;--raised:#10284a;--ink:#edf3fb;--muted:#a7bbd2;--line:#1f3b5e;--gray:#77787b;--blue:#22b6f2;--deep:#4cb6f0;--orange:#f7682a;--amber:#f7a83a;--sun:#ffb23c;--gold:#ffd27a;--ktext:#ffc36b;--atext:#8fdcff;--oil:#9b7bff;
+--font:"Helvetica Neue LT Arabic","IBM Plex Sans Arabic","Helvetica Neue",system-ui,sans-serif;--ease:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.3,1.45,.5,1);
+--gl-bg:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));--gl-hi:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 55%);--gl-bd:rgba(255,255,255,.24);--gl-sh:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.28),0 6px 16px rgba(0,8,24,.28);
+--g-card:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 50%,rgba(255,255,255,.07));--g-bd:rgba(255,255,255,.17);--g-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 26px rgba(0,8,24,.22)}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}.en{direction:ltr;display:block;color:var(--muted);font-size:.78em;line-height:1.35}
+.glass{background:var(--gl-hi),var(--gl-bg);border:1px solid var(--gl-bd);box-shadow:var(--gl-sh);transition:transform .14s var(--ease)}.glass:active{transform:scale(.94)}
+.card{background:var(--g-card);border:1px solid var(--g-bd);box-shadow:var(--g-sh);border-radius:20px;padding:16px 18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.screen{position:fixed;inset:0;display:none;overflow:auto}.screen.on{display:block}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#attract{background:radial-gradient(1200px 800px at 62% 52%,#0e2f52,#061525 70%);cursor:pointer}
+#attract svg.wave{position:absolute;inset:8% 0 auto 0;width:100%;height:56%}
+#attract .wl{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 7s var(--ease) infinite}
+@keyframes draw{60%,100%{stroke-dashoffset:0}}
+#attract .dots{position:absolute;inset:auto 0 0 0;height:42%;background-image:radial-gradient(rgba(150,203,234,.35) 1.4px,transparent 1.6px);background-size:14px 14px;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+#attract .txt{position:absolute;inset-inline:0;bottom:9vh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 24px}
+#attract img{height:clamp(56px,7vw,92px)}
+#attract h1{font:700 clamp(28px,3.6vw,58px)/1.3 var(--font);margin:6px 0 0;color:#fff;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+#attract p{margin:0;color:#bcd7ee;font-size:clamp(15px,1.3vw,22px);direction:ltr}
+.start{margin-top:8px;border:0;background:var(--orange);color:#fff;font:700 clamp(17px,1.4vw,26px) var(--font);padding:14px 30px;border-radius:999px;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(247,104,42,.6)}80%,100%{box-shadow:0 0 0 22px rgba(247,104,42,0)}}
+</style>
+<section class="screen on" id="attract" aria-label="شاشة البداية">
+  <svg class="wave" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" id="attWave"></svg><div class="dots"></div>
+  <div class="txt"><img src="/logo.png" alt="مشكاة"><h1 data-ar="طاقة المملكة عبر الزمن" data-en="The Kingdom's energy across time">طاقة المملكة عبر الزمن</h1><p data-ar="The Kingdom's energy across time" data-en="طاقة المملكة عبر الزمن">The Kingdom's energy across time</p><button class="start" id="startBtn">ابدأ</button></div>
+</section>
+
+<style>
+#age{background:radial-gradient(1200px 800px at 62% 52%,#0e2f52,#061525 70%)}
+#age .in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,44px);padding:32px 20px}
+#age h2{font:700 clamp(30px,3.6vw,64px)/1.2 var(--font);color:#fff;margin:0}
+.ages{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);width:min(1000px,100%)}
+.agc{display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(18px,2.6vw,34px);border-radius:32px;border:2px solid;color:#fff;transition:transform .16s var(--ease)}
+.agc:active{transform:scale(.97)}.agc b{font:700 clamp(22px,2.3vw,40px)/1.2 var(--font)}
+.agc .face{width:110px;height:110px;border-radius:50%;display:grid;place-items:center}
+.agc.k{border-color:rgba(247,168,58,.55);background:linear-gradient(180deg,rgba(247,168,58,.18),rgba(247,104,42,.05))}.agc.k b{color:var(--ktext)}
+.agc.k .face{background:radial-gradient(circle at 50% 40%,#ffe2a6,var(--amber) 70%);box-shadow:0 0 0 6px rgba(247,168,58,.25)}
+.agc.a{border-color:rgba(39,195,246,.5);background:linear-gradient(180deg,rgba(39,195,246,.16),rgba(16,112,192,.05))}.agc.a b{color:var(--atext)}
+.agc.a .face{background:radial-gradient(circle at 50% 40%,#9fdcff,#1f6fae 72%);box-shadow:0 0 0 6px rgba(39,195,246,.25)}
+@media(max-width:600px){.ages{grid-template-columns:1fr}.agc{flex-direction:row;padding:14px 18px;border-radius:24px}.agc .face{width:72px;height:72px}}
+</style>
+<section class="screen" id="age" aria-label="كم عمرك">
+  <div class="in"><h2 data-ar="كم عمرك؟" data-en="How old are you?">كم عمرك؟</h2>
+  <div class="ages">
+    <button class="agc k" id="goKids"><span class="face"><svg width="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M12 13l3 2M9 2h6"/></svg></span><b data-ar="أقل من 15 سنة" data-en="Under 15">أقل من 15 سنة</b></button>
+    <button class="agc a" id="goAdults"><span class="face"><svg width="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="#fff"/></svg></span><b data-ar="15 سنة وأكثر" data-en="15 and over">15 سنة وأكثر</b></button>
+  </div></div>
+</section>
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px max(16px,3vw);background:rgba(7,20,39,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top img{height:44px;cursor:pointer}.top h1{font:700 clamp(18px,2vw,26px)/1.2 var(--font);margin:0;flex:1}
+.ib{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:700}.ib svg{width:22px;height:22px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}.tag i{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+@media(max-width:600px){.top .tag{display:none}.ib{width:44px;height:44px}}
+</style>
+<header class="top" id="top" hidden>
+  <img src="/logo.png" alt="مشكاة، اضغط مطولا لوضع الموظفين" id="logo">
+  <h1 data-ar="طاقة المملكة عبر الزمن" data-en="The Kingdom's energy across time">طاقة المملكة عبر الزمن</h1>
+  <span class="tag"><i></i><span id="tagT"></span></span>
+  <button class="ib glass" id="howBtn" data-ar-label="كيف حسبنا هذا؟" data-en-label="How did we work this out?" aria-label="كيف حسبنا هذا؟"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/></svg></button>
+  <button class="ib glass" id="ageBtn" data-ar-label="العودة إلى اختيار العمر" data-en-label="Back to choosing your age" aria-label="العودة إلى اختيار العمر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.9.3 5.5 2.7 5.5 5.8"/></svg></button>
+</header>
+
+<style>
+#kids{background:radial-gradient(1000px 700px at 50% 30%,#0e2f52,#061525 75%)}
+#kids .stage{min-height:calc(100% - 73px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(16px,3vw,40px)}
+.duo{display:flex;gap:10px;flex:none}.duo span{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+.duo .n{background:radial-gradient(circle at 50% 40%,#ffe2a6,var(--amber) 70%);box-shadow:0 0 0 5px rgba(247,168,58,.25)}.duo .s{background:radial-gradient(circle at 50% 40%,#9fdcff,#1f6fae 72%);box-shadow:0 0 0 5px rgba(39,195,246,.25);animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.guide{display:flex;gap:14px;align-items:flex-end}
+.bubble{flex:1;background:linear-gradient(180deg,rgba(16,40,72,.62),rgba(8,22,44,.72));color:#f2f7fd;border:4px solid var(--gold);border-radius:30px;padding:18px 22px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(0,0,0,.35);font:500 clamp(18px,1.5vw,24px)/1.65 var(--font);animation:pop .35s var(--spring)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.who{display:inline-block;background:var(--orange);color:#fff;font:700 13px var(--font);padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.bubble b{color:var(--ktext)}.bubble b.w{color:var(--atext)}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.choices button{min-height:56px;padding:0 20px;border-radius:16px;font:700 18px var(--font);color:#f2f8ff}
+.choices button.go{background:var(--orange);border:0;box-shadow:0 7px 0 rgba(0,0,0,.18)}.choices button.go:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);align-items:end}
+.yr{border-radius:28px;padding:18px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;border:2px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#fff}
+.yr b{font:700 clamp(30px,3.4vw,48px)/1 var(--font)}.yr .col{width:70%;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#b79bff,#5b3fc4);height:0;transition:height 1s var(--spring)}
+.yr .v{font:700 18px var(--font);direction:ltr;opacity:0;transition:opacity .4s .6s}.yr.show .v{opacity:1}.yr.win{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,210,122,.25)}
+.pools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin-top:16px;direction:ltr}.pools svg{width:100%;max-width:84px;height:auto;justify-self:center;animation:pop .4s var(--spring) both}
+.grow{display:flex;align-items:flex-end;gap:10px;height:260px;padding-top:20px}.grow div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.grow i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--sun),var(--orange));height:0;transition:height 1s var(--spring)}.grow small{color:var(--muted);font-size:14px}.grow b{font-size:15px;direction:ltr}
+@media(max-width:820px){#kids .stage{grid-template-columns:1fr}.yr{min-height:220px}}
+</style>
+<section class="screen" id="kids" aria-label="لعبة نورة وسامي">
+  <div class="stage"><div id="kVis"></div><div class="guide"><div class="duo" aria-hidden="true"><span class="n"><svg width="40" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></g></svg></span><span class="s"><svg width="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 12v10M12 12l-6-6M12 12l7-3M12 12l-1 7"/></svg></span></div><div class="bubble" id="kBubble" aria-live="polite"></div></div></div>
+</section>
+
+<style>
+#adults .wrap{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;padding:16px max(16px,2vw)}
+#adults .panel{display:flex;flex-direction:column;gap:12px}
+.fig{display:flex;align-items:baseline;gap:8px;direction:ltr;justify-content:flex-end}.fig strong{font:700 clamp(40px,4.5vw,56px)/1 var(--font)}.fig em{font-style:normal;font-size:18px;color:var(--muted)}
+.pmeta{font-size:14px;color:var(--muted);margin:0}.mo{font:700 24px/1.2 var(--font);margin:0 0 6px}
+.chg{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.08);font-size:14px;margin-top:8px}
+.note{border-inline-start:0;background:linear-gradient(135deg,rgba(155,123,255,.18),rgba(255,255,255,.04));}
+.note h3{margin:0 0 4px;font-size:17px}.note p{margin:0;font-size:14px;color:var(--ink)}
+.chartcard{position:relative}.chart{position:relative;height:min(52vh,440px)}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.tm{display:flex;gap:12px;align-items:center;margin-top:12px}
+.tm input{flex:1;height:44px;accent-color:var(--orange);direction:ltr}
+.tm .play{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
+.marks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.marks button{min-height:44px;padding:0 14px;border-radius:999px;font-size:14px}
+.mix{position:relative;height:280px}.mix svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
+.src{font-size:13px;color:var(--muted)}.src button{background:none;border:0;padding:0;color:var(--deep);text-decoration:underline}
+@media(max-width:900px){#adults .wrap{grid-template-columns:1fr}}
+</style>
+<section class="screen" id="adults" aria-label="آلة الزمن">
+  <div class="wrap">
+    <div class="panel">
+      <div class="card" id="moCard"><p class="mo" id="mo"></p><p class="pmeta" data-ar="إنتاج النفط الخام" data-en="Crude oil production">إنتاج النفط الخام</p><div class="fig"><strong id="val"></strong><em>kb/d</em></div><p class="pmeta" id="mb"></p><span class="chg" id="chg"></span></div>
+      <div class="card note" id="noteCard" hidden><h3 id="noteH"></h3><p id="noteP"></p></div>
+      <div class="card" id="picCard"><h3 style="margin:0 0 4px;font-size:17px" data-ar="كيف نتخيل هذا الرقم؟" data-en="How can we picture this number?">كيف نتخيل هذا الرقم؟</h3><p class="pmeta" id="pic" style="color:var(--ink);font-size:15px"></p></div>
+      <div class="src" id="srcLine"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card chartcard" id="tmCard"><h2 style="margin:0;font-size:20px" data-ar="آلة الزمن: إنتاج النفط الخام شهريا" data-en="Time machine: monthly crude oil production">آلة الزمن: إنتاج النفط الخام شهريا</h2>
+        <div class="chart" id="chart"></div>
+        <div class="tm"><button class="play glass" id="play" data-ar-label="تشغيل" data-en-label="Play" aria-label="تشغيل"><svg width="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><input type="range" id="slider" min="0" max="1" value="1" data-ar-label="اختر الشهر" data-en-label="Choose the month" aria-label="اختر الشهر"></div>
+        <div class="marks" id="marks"></div>
+      </div>
+      <div class="card" id="mixCard"><h2 style="margin:0;font-size:20px" data-ar="إلى أين يتجه مزيج الطاقة؟" data-en="Where is the energy mix heading?">إلى أين يتجه مزيج الطاقة؟</h2>
+        <p class="pmeta" style="margin-top:6px" data-ar="النفط بآلاف البراميل يوميا، والطاقة الشمسية والرياح بالجيجاواط المركبة. وحدتان مختلفتان على خط زمني واحد." data-en="Oil in thousand barrels per day; solar and wind in installed gigawatts. Two different units on one timeline.">النفط بآلاف البراميل يوميا، والطاقة الشمسية والرياح بالجيجاواط المركبة. وحدتان مختلفتان على خط زمني واحد.</p>
+        <div class="mix" id="mix"></div>
+        <div class="legend"><span><i style="background:var(--oil)"></i><span data-ar="متوسط إنتاج النفط في السنة" data-en="Average oil output per year">متوسط إنتاج النفط في السنة</span></span><span><i style="background:var(--sun)"></i><span data-ar="قدرة الطاقة المتجددة المركبة" data-en="Installed renewable capacity">قدرة الطاقة المتجددة المركبة</span></span><span><i style="border:2px dashed var(--muted)"></i><span data-ar="المستهدف 130 جيجاواط في 2030" data-en="Target: 130 GW by 2030">المستهدف 130 جيجاواط في 2030</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:20;background:rgba(2,8,18,.7);display:none;place-items:center;padding:16px}.modal.on{display:grid}
+.modal .card{max-width:640px;max-height:86vh;overflow:auto;position:relative}.modal h2{margin:0 0 10px;font-size:22px;padding-inline-end:50px}.modal li{font-size:15px;line-height:1.7}
+.modal .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:12px}
+#staff pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#003a5c;color:#e3f1fa;border-radius:12px;padding:12px;font:12px/1.6 ui-monospace,Menlo,monospace}
+</style>
+<div class="modal" id="how" role="dialog" aria-modal="true" aria-labelledby="howH"><div class="card"><button class="x glass" data-close data-ar-label="إغلاق" data-en-label="Close" aria-label="إغلاق">×</button>
+<h2 id="howH" data-ar="كيف حسبنا هذا؟" data-en="How did we work this out?">كيف حسبنا هذا؟</h2>
+<ul data-only="ar">
+<li><b>إنتاج النفط:</b> بوابة بيانات كابسارك، مجموعة GCC Oil Database المبنية على مبادرة البيانات النفطية المشتركة (JODI)، بوحدة ألف برميل يوميا. تحدث البوابة هذه المجموعة سنويا، لذلك هذه شاشة لأحدث المتاح وليست مباشرة.</li>
+<li><b>الوايتات:</b> البرميل 159 لترا، والوايت الكبير 32 ألف لتر وطوله نحو 12 مترا. الأرقام تقريبية للتوضيح.</li>
+<li><b>الطاقة المتجددة:</b> 0.3 جيجاواط مع تشغيل محطة سكاكا في 2020، و0.7 جيجاواط في 2022 و2.2 جيجاواط في 2023 (تصريح وزير الطاقة)، و12.3 جيجاواط متصلة بالشبكة في 2025، و18.8 جيجاواط في أغسطس 2026 (وزارة الطاقة). المستهدف 130 جيجاواط ونحو 50% من الكهرباء من المتجددة. المصدر: متتبع الطاقة المتجددة في مشكاة.</li>
+<li><b>ملاحظات المحطات الزمنية</b> مختصرة للزوار، وتراجع مع مكتب إدارة البيانات قبل النشر.</li>
+</ul>
+<ul data-only="en">
+<li><b>Oil output:</b> the KAPSARC data portal, GCC Oil Database built on the Joint Organisations Data Initiative (JODI), in thousand barrels per day. The portal updates this set once a year, so this shows the latest available data, not live data.</li>
+<li><b>Tankers:</b> a barrel is 159 litres, and a big water-tanker truck holds 32,000 litres and is about 12 metres long. The numbers are rough, for illustration.</li>
+<li><b>Renewables:</b> 0.3 GW when the Sakaka plant started in 2020, 0.7 GW in 2022 and 2.2 GW in 2023 (Minister of Energy), 12.3 GW connected to the grid in 2025, and 18.8 GW in August 2026 (Ministry of Energy). The target is 130 GW and about 50% of electricity from renewables. Source: Mishkat's Renewables Tracker.</li>
+<li><b>Timeline notes</b> are short summaries for visitors and are checked with the Data Management Office before publishing.</li>
+</ul></div></div>
+<div class="modal" id="staff" role="dialog" aria-modal="true" aria-labelledby="stH"><div class="card"><button class="x glass" data-close data-ar-label="إغلاق" data-en-label="Close" aria-label="إغلاق">×</button><h2 id="stH">وضع الموظفين · Staff</h2><pre id="staffPre"></pre></div></div>
+
+<script src="/kit.js"></script>
+<script src="/energy/games.js"></script>
+<script>
+{
+let S=[["2002-01",7150],["2002-02",7071],["2002-03",7096],["2002-04",7074],["2002-05",7031],["2002-06",7084],["2002-07",7100],["2002-08",7082],["2002-09",7089],["2002-10",7101],["2002-11",7170],["2002-12",7069],["2003-01",7801],["2003-02",8038],["2003-03",8132],["2003-04",9745],["2003-05",9443],["2003-06",8314],["2003-07",8239],["2003-08",8282],["2003-09",8251],["2003-10",8287],["2003-11",8045],["2003-12",8333],["2004-01",8038],["2004-02",8121],["2004-03",7987],["2004-04",7774],["2004-05",8695],["2004-06",9365],["2004-07",9491],["2004-08",9518],["2004-09",9369],["2004-10",9446],["2004-11",9598],["2004-12",9328],["2005-01",8897],["2005-02",9321],["2005-03",9204],["2005-04",9255],["2005-05",9432],["2005-06",9432],["2005-07",9501],["2005-08",9501],["2005-09",9445],["2005-10",9500],["2005-11",9478],["2005-12",9279],["2006-01",9561],["2006-02",9611],["2006-03",9521],["2006-04",9223],["2006-05",8930],["2006-06",9401],["2006-07",9237],["2006-08",9214],["2006-09",9137],["2006-10",9073],["2006-11",8932],["2006-12",8691],["2007-01",8377],["2007-02",8661],["2007-03",8854],["2007-04",8555],["2007-05",8680],["2007-06",8636],["2007-07",8956],["2007-08",8609],["2007-09",9074],["2007-10",9138],["2007-11",9029],["2007-12",9206],["2008-01",9204],["2008-02",9216],["2008-03",9124],["2008-04",9124],["2008-05",9006],["2008-06",9512],["2008-07",9471],["2008-08",9538],["2008-09",9463],["2008-10",9520],["2008-11",8606],["2008-12",8586],["2009-01",8102],["2009-02",8065],["2009-03",8358],["2009-04",8038],["2009-05",8213],["2009-06",8357],["2009-07",8243],["2009-08",8189],["2009-09",8191],["2009-10",8284],["2009-11",8219],["2009-12",7945],["2010-01",8188],["2010-02",8106],["2010-03",8181],["2010-04",8170],["2010-05",8066],["2010-06",8073],["2010-07",8177],["2010-08",8168],["2010-09",8063],["2010-10",8162],["2010-11",8259],["2010-12",8365],["2011-01",8514],["2011-02",9020],["2011-03",8655],["2011-04",8820],["2011-05",8895],["2011-06",9813],["2011-07",9606],["2011-08",9756],["2011-09",9436],["2011-10",9362],["2011-11",10047],["2011-12",9810],["2012-01",9871],["2012-02",9853],["2012-03",9923],["2012-04",10102],["2012-05",9807],["2012-06",10103],["2012-07",9801],["2012-08",9753],["2012-09",9724],["2012-10",9724],["2012-11",9492],["2012-12",9025],["2013-01",9050],["2013-02",9150],["2013-03",9136],["2013-04",9310],["2013-05",9657],["2013-06",9642],["2013-07",10034],["2013-08",10190],["2013-09",10123],["2013-10",9753],["2013-11",9746],["2013-12",9819],["2014-01",9767],["2014-02",9850],["2014-03",9566],["2014-04",9660],["2014-05",9705],["2014-06",9780],["2014-07",10005],["2014-08",9597],["2014-09",9704],["2014-10",9690],["2014-11",9610],["2014-12",9630],["2015-01",9680],["2015-02",9636],["2015-03",10294],["2015-04",10308],["2015-05",10333],["2015-06",10564],["2015-07",10361],["2015-08",10265],["2015-09",10226],["2015-10",10276],["2015-11",10186],["2015-12",10144],["2016-01",10230],["2016-02",10220],["2016-03",10224],["2016-04",10262],["2016-05",10270],["2016-06",10550],["2016-07",10673],["2016-08",10630],["2016-09",10650],["2016-10",10625],["2016-11",10720],["2016-12",10465],["2017-01",9796],["2017-02",10011],["2017-03",9951],["2017-04",9946],["2017-05",9880],["2017-06",10070],["2017-07",10010],["2017-08",9951],["2017-09",9973],["2017-10",10056],["2017-11",9891],["2017-12",9980],["2018-01",9983],["2018-02",9935],["2018-03",9907],["2018-04",9868],["2018-05",10030],["2018-06",10489],["2018-07",10288],["2018-08",10412],["2018-09",10502],["2018-10",10642],["2018-11",11093],["2018-12",10643],["2019-01",10243],["2019-02",10136],["2019-03",9787],["2019-04",9807],["2019-05",9670],["2019-06",9782],["2019-07",9580],["2019-08",9789],["2019-09",9129],["2019-10",10302],["2019-11",9890],["2019-12",9594],["2020-01",9748],["2020-02",9784],["2020-03",9733],["2020-04",12007],["2020-05",8486],["2020-06",7484],["2020-07",8479],["2020-08",8984],["2020-09",8982],["2020-10",8974],["2020-11",8972],["2020-12",8980],["2021-01",9103],["2021-02",8147],["2021-03",8138],["2021-04",8134],["2021-05",8544],["2021-06",8927],["2021-07",9474],["2021-08",9562],["2021-09",9662],["2021-10",9780],["2021-11",9912],["2021-12",10022],["2022-01",10145],["2022-02",10225],["2022-03",10300],["2022-04",10441],["2022-05",10538],["2022-06",10646],["2022-07",10815],["2022-08",11051],["2022-09",11041],["2022-10",10957],["2022-11",10468],["2022-12",10435],["2023-01",10453],["2023-02",10450],["2023-03",10464],["2023-04",10461],["2023-05",9959],["2023-06",9956],["2023-07",9013],["2023-08",8918],["2023-09",8975],["2023-10",8940],["2023-11",8818],["2023-12",8944],["2024-01",8956],["2024-02",9011],["2024-03",8973],["2024-04",8986],["2024-05",8993],["2024-06",8830],["2024-07",8941],["2024-08",8992],["2024-09",8975],["2024-10",8972],["2024-11",8925],["2024-12",8905],["2025-01",8917],["2025-02",8947],["2025-03",8957],["2025-04",9005],["2025-05",9184],["2025-06",9752],["2025-07",9201],["2025-08",9722],["2025-09",9966],["2025-10",10002],["2025-11",10050],["2025-12",10084],["2026-01",10100],["2026-02",10882],["2026-03",6967]];
+const SNAP_AT={ar:"3 ديسمبر 2026",en:"3 December 2026"};
+const RE=[[2020,0.3],[2022,0.7],[2023,2.2],[2025,12.3],[2026.6,18.8]];
+const NOTES=[
+ ["2003-04",["ربيع 2003","Spring 2003"],["قفز الإنتاج إلى نحو 9.7 مليون برميل يوميا في أبريل 2003، في وقت اضطربت فيه الإمدادات في المنطقة.","Output jumped to about 9.7 million barrels a day in April 2003, while supplies in the region were disrupted."]],
+ ["2008-11",["نهاية 2008","Late 2008"],["بعد الأزمة المالية العالمية خفضت أوبك الإنتاج، فتراجع إنتاج المملكة من نحو 9.5 إلى نحو 8 ملايين برميل يوميا.","After the global financial crisis OPEC cut output, and the Kingdom's production fell from about 9.5 to about 8 million barrels a day."]],
+ ["2017-01",["يناير 2017","January 2017"],["بدأ اتفاق أوبك+ لخفض الإنتاج، فتراجع الإنتاج نحو مليون برميل يوميا عن أواخر 2016.","The OPEC+ deal to cut output began, and production fell about a million barrels a day from late 2016."]],
+ ["2019-09",["سبتمبر 2019","September 2019"],["تعرضت منشأتا أبقيق وخريص لهجوم، فانخفض الإنتاج مؤقتا ثم عاد في الشهر التالي.","The Abqaiq and Khurais facilities were attacked; output dipped for a while and recovered the next month."]],
+ ["2020-04",["أبريل 2020","April 2020"],["أعلى شهر في السلسلة كلها: 12 مليون برميل يوميا، ثم جاء أكبر خفض في اتفاق أوبك+ خلال جائحة كورونا.","The highest month in the whole series: 12 million barrels a day, followed by the biggest OPEC+ cut during the COVID-19 pandemic."]],
+ ["2022-08",["أغسطس 2022","August 2022"],["تجاوز الإنتاج 11 مليون برميل يوميا مع زيادات أوبك+ بعد الجائحة.","Output passed 11 million barrels a day as OPEC+ raised production after the pandemic."]],
+ ["2023-07",["يوليو 2023","July 2023"],["خفض طوعي إضافي بنحو مليون برميل يوميا أعاد الإنتاج إلى نحو 9 ملايين.","An extra voluntary cut of about a million barrels a day brought output back to about 9 million."]],
+ ["2026-03",["مارس 2026","March 2026"],["أحدث شهر في البيانات: انخفاض حاد إلى نحو 7 ملايين برميل يوميا. يتأكد سببه قبل النشر.","The latest month in the data: a sharp drop to about 7 million barrels a day. The reason is to be confirmed before publishing."]]];
+const MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MOE=["January","February","March","April","May","June","July","August","September","October","November","December"],T=(a,e)=>MX.t(a,e),L=o=>MX.lang==="en"?o[1]:o[0];
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("en-US");
+const lab=k=>{const[y,m]=k.split("-");return (MX.lang==="en"?MOE:MO)[m-1]+" "+y};
+let idx=0,mode="snap",playing=null;
+const URL_="https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/gcc-jodi-oil-dataset/exports/json?select=time_period,value&where="+encodeURIComponent('country="Saudi Arabia" AND flow_breakdown="Production" AND energy_product="Crude oil" AND unit_of_measure="Thousand Barrels per day (kb/d)" AND value is not null')+"&order_by=time_period";
+function years(){const m={};S.forEach(([k,v])=>{const y=+k.slice(0,4);(m[y]=m[y]||[]).push(v)});return Object.entries(m).filter(([y,a])=>a.length===12).map(([y,a])=>[+y,a.reduce((s,x)=>s+x,0)/12])}
+async function load(){try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);const j=await (await fetch(URL_,{signal:ctl.signal})).json();const m=new Map();j.forEach(r=>{const k=String(r.time_period).slice(0,7);if(!m.has(k)&&Number.isFinite(r.value))m.set(k,r.value)});const a=[...m].sort((x,y)=>x[0]<y[0]?-1:1);if(a.length>100){S=a;mode="live"}}catch(e){}idx=S.length-1;init()}
+/* ---------- attract wave ---------- */
+(function(){const v=S.map(x=>x[1]),mn=6500,mx=12200;let d="";v.forEach((y,i)=>d+=(i?"L":"M")+(i*1000/(v.length-1)).toFixed(1)+" "+(280-(y-mn)/(mx-mn)*260).toFixed(1));$("attWave").innerHTML=`<defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#9b7bff"/><stop offset="1" stop-color="#ffb23c"/></linearGradient></defs><path class="wl" d="${d}" fill="none" stroke="url(#wg)" stroke-width="3" vector-effect="non-scaling-stroke"/>`})();
+/* ---------- kids ---------- */
+let kStep=0,round=0,score=0,pair=null;
+function newPair(){const Y=years();let a,b;do{a=Y[Math.floor(Math.random()*Y.length)];b=Y[Math.floor(Math.random()*Y.length)]}while(a[0]===b[0]||Math.abs(a[1]-b[1])<500);pair=Math.random()<.5?[a,b]:[b,a]}
+function kids(){const b=$("kBubble"),vis=$("kVis"),NS=T("نورة وسامي","Noura and Sami"),SA=T("سامي","Sami"),NO=T("نورة","Noura"),mb=T("مليون برميل يوميا","million barrels a day");
+if(kStep===0){b.innerHTML=`<span class="who">${NS}</span><div>${T("أهلا! أنا <b>نورة</b> أحب الشمس، وهذا <b class=\"w\">سامي</b> يحب الرياح. لكن المملكة تنتج أيضا <b>النفط</b> منذ زمن طويل. لنلعب: <b>أي سنة أنتجت فيها المملكة نفطا أكثر؟</b>","Hi! I'm <b>Noura</b> and I love the sun, and this is <b class=\"w\">Sami</b>, who loves the wind. But the Kingdom has also produced <b>oil</b> for a long time. Let's play: <b>in which year did the Kingdom produce more oil?</b>")}</div><div class="choices"><button class="go" id="kGo">${T("يلا نلعب!","Let's play!")}</button></div>`;vis.innerHTML="";$("kGo").onclick=()=>{round=0;score=0;kStep=1;newPair();kids()}}
+else if(kStep===1){const mx=Math.max(pair[0][1],pair[1][1]);vis.innerHTML=`<div class="years">${pair.map((p,i)=>`<button class="yr" data-i="${i}"><span class="v">${(p[1]/1000).toFixed(1)} ${mb}</span><span class="col" style="--h:${Math.round(p[1]/mx*200)}px"></span><b>${p[0]}</b></button>`).join("")}</div>`;
+ b.innerHTML=`<span class="who">${SA}</span><div>${T(`الجولة ${round+1} من 3: المس السنة التي تظن أنها أنتجت <b>أكثر</b>.`,`Round ${round+1} of 3: tap the year you think produced <b>more</b>.`)}</div>`;
+ vis.querySelectorAll(".yr").forEach(y=>y.onclick=()=>reveal(+y.dataset.i))}
+else if(kStep===2){const Y=years(),last=Y[Y.length-1],pools=last[1]*1000*159/32000;vis.innerHTML=`<div class="card"><p class="pmeta">${last[0]} · ${T("متوسط يومي","daily average")}</p><div class="fig" style="justify-content:center"><strong>${(last[1]/1000).toFixed(1)}</strong><em>${mb}</em></div><div class="pools" aria-hidden="true">${Array.from({length:12},(_, i)=>`<svg viewBox="0 0 84 44" style="animation-delay:${i*.06}s"><rect x="2" y="8" width="56" height="22" rx="11" fill="#e9f0f6"/><rect x="2" y="8" width="56" height="7" rx="3.5" fill="#fff" opacity=".7"/><path d="M30 14c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#22b6f2"/><path d="M60 14h12l8 9v9H60z" fill="#f7a83a"/><rect x="66" y="17" width="8" height="6" rx="1" fill="#0c1e37"/><rect x="2" y="30" width="78" height="4" fill="#5f6f7d"/><circle cx="14" cy="37" r="6" fill="#232325" stroke="#a7bbd2" stroke-width="2"/><circle cx="46" cy="37" r="6" fill="#232325" stroke="#a7bbd2" stroke-width="2"/><circle cx="70" cy="37" r="6" fill="#232325" stroke="#a7bbd2" stroke-width="2"/></svg>`).join("")}</div><p class="pmeta" style="margin-top:10px;text-align:center">${T("كل وايت مرسوم = "+fmt(pools/12)+" وايت حقيقي","Each tanker drawn = "+fmt(pools/12)+" real tankers")}</p></div>`;
+ b.innerHTML=`<span class="who">${NO}</span><div>${T(`في سنة ${last[0]} أنتجت المملكة كل يوم نحو <b>${(last[1]/1000).toFixed(1)} مليون برميل</b>. هذا يكفي لملء نحو <b>${fmt(pools)} وايت</b> كبير كل يوم! لو اصطفت هذه الوايتات لامتدت نحو <b>${fmt(pools*12/1000)} كيلومترا</b>.`,`In ${last[0]} the Kingdom produced about <b>${(last[1]/1000).toFixed(1)} million barrels</b> every day. That would fill about <b>${fmt(pools)}</b> big tanker trucks every day! Lined up, those trucks would stretch about <b>${fmt(pools*12/1000)} kilometres</b>.`)}</div><div class="choices"><button class="go" id="kN">${T("وماذا عن الشمس والرياح؟","What about the sun and wind?")}</button></div>`;$("kN").onclick=()=>{kStep=3;kids()}}
+else{vis.innerHTML=`<div class="card"><div class="grow">${RE.map(r=>`<div><b>${r[1]}</b><i data-h="${Math.round(r[1]/18.8*200)}"></i><small>${Math.floor(r[0])}</small></div>`).join("")}</div><p class="pmeta" style="text-align:center">${T("جيجاواط من الشمس والرياح","Gigawatts from sun and wind")}</p></div>`;
+ requestAnimationFrame(()=>vis.querySelectorAll(".grow i").forEach(i=>i.style.height=i.dataset.h+"px"));
+ b.innerHTML=`<span class="who">${SA}</span><div>${T("الشمس والرياح تكبر بسرعة! من <b>0.3</b> جيجاواط في 2020 إلى <b class=\"w\">18.8</b> جيجاواط في 2026. وتريد المملكة أن يأتي <b>نصف</b> كهربائها من الطاقة المتجددة.","Sun and wind are growing fast! From <b>0.3</b> gigawatts in 2020 to <b class=\"w\">18.8</b> gigawatts in 2026. And the Kingdom wants <b>half</b> of its electricity to come from renewables.")}</div><div class="choices"><button class="go" id="kE">${T("انتهيت","I'm done")}</button><button class="glass" id="kR">${T("من البداية","Start again")}</button></div>`;$("kE").onclick=kEnd;$("kR").onclick=()=>{kStep=0;kids()}}}
+let kT;function kEnd(){$("kVis").innerHTML="";const b=$("kBubble");b.innerHTML=`<span class="who">${T("نورة وسامي","Noura and Sami")}</span><div>${T("شكرا لأنك لعبت معنا! النفط والشمس والرياح كلها طاقة للمملكة. هل تستطيع أن تبني شبكة كهرباء 2030؟ جرب <b>التحديات</b>!","Thanks for playing with us! Oil, sun and wind are all energy for the Kingdom. Can you build the 2030 power grid? Try the <b>Challenges</b>!")}</div><div class="choices"><button class="go" id="kG">${T("التحديات","Challenges")}</button><button class="glass" id="kR">${T("من البداية","Start again")}</button></div>`;$("kG").onclick=()=>MX.openGames();$("kR").onclick=()=>{clearTimeout(kT);kStep=0;kids()};clearTimeout(kT);kT=setTimeout(()=>{if(cur==="kids")show("attract")},20000)}
+function reveal(i){const vis=$("kVis"),win=pair[0][1]>pair[1][1]?0:1,ok=i===win;if(ok)score++;
+vis.querySelectorAll(".yr").forEach((y,j)=>{y.classList.add("show");y.disabled=true;if(j===win)y.classList.add("win");const c=y.querySelector(".col");c.style.height=getComputedStyle(c).getPropertyValue("--h").trim()});
+const b=$("kBubble"),last=round===2;b.innerHTML=`<span class="who">${ok?T("نورة","Noura"):T("سامي","Sami")}</span><div>${ok?T("صح! أحسنت.","Right! Well done."):T("قريب! ليست هذه المرة.","Close! Not this time.")} ${T(`سنة <b>${pair[win][0]}</b> أنتجت أكثر: <b>${(pair[win][1]/1000).toFixed(1)}</b> مليون برميل يوميا.`,`<b>${pair[win][0]}</b> produced more: <b>${(pair[win][1]/1000).toFixed(1)}</b> million barrels a day.`)}${last?T(` نتيجتك <b>${score} من 3</b>.`,` Your score: <b>${score} out of 3</b>.`):""}</div><div class="choices"><button class="go" id="kN">${last?T("التالي","Next"):T("جولة أخرى","Another round")}</button></div>`;
+$("kN").onclick=()=>{if(last){kStep=2}else{round++;newPair()}kids()}}
+/* ---------- adults ---------- */
+function chart(){const el=$("chart"),W=el.clientWidth||700,H=el.clientHeight||400,m={l:48,r:12,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,mn=6000,mx=12500,n=S.length;
+const X=i=>m.l+i*iw/(n-1),Y=v=>m.t+ih-(v-mn)/(mx-mn)*ih;let d="";S.forEach((p,i)=>d+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(p[1]).toFixed(1));
+let g=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7bff" stop-opacity=".35"/><stop offset="1" stop-color="#9b7bff" stop-opacity="0"/></linearGradient></defs>`;
+[7000,8000,9000,10000,11000,12000].forEach(t=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#1f3b5e"/><text x="${m.l-6}" y="${Y(t)+4}" fill="#a7bbd2" font-size="11" text-anchor="end">${t/1000}M</text>`);
+const step=W<520?6:3;for(let y=2002;y<=2026;y+=step){const i=S.findIndex(p=>p[0]===y+"-01");if(i>=0)g+=`<text x="${X(i)}" y="${H-8}" fill="#a7bbd2" font-size="11" text-anchor="middle">${y}</text>`}
+g+=`<path d="${d}L${X(n-1)} ${Y(mn)}L${X(0)} ${Y(mn)}Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#9b7bff" stroke-width="2" stroke-linejoin="round"/>`;
+NOTES.forEach(nt=>{const i=S.findIndex(p=>p[0]===nt[0]);if(i>=0)g+=`<circle cx="${X(i)}" cy="${Y(S[i][1])}" r="5" fill="#071427" stroke="#ffd27a" stroke-width="2"/>`});
+const x=X(idx),y=Y(S[idx][1]);g+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ih}" stroke="#f7682a" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="8" fill="#f7682a" stroke="#fff" stroke-width="3"/>`;
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("خط إنتاج النفط الخام الشهري من 2002 إلى 2026","Monthly crude oil output, 2002 to 2026")}">${g}</svg>`;
+const sv=el.firstChild;sv.style.direction="ltr";sv.onpointerdown=e=>{const r=sv.getBoundingClientRect();setIdx(Math.round((e.clientX-r.left-m.l)/iw*(n-1)))}}
+function panel(){const[k,v]=S[idx];$("mo").textContent=lab(k);$("val").textContent=fmt(v);$("mb").textContent=T("نحو "+(v/1000).toFixed(2)+" مليون برميل يوميا","About "+(v/1000).toFixed(2)+" million barrels a day");
+const pk=(+k.slice(0,4)-1)+k.slice(4),pr=S.find(p=>p[0]===pk);$("chg").textContent=pr?((v>=pr[1]?"▲ ":"▼ ")+Math.abs((v-pr[1])/pr[1]*100).toFixed(1)+"% "+T("عن ","from ")+lab(pk)):"";
+const pools=v*1000*159/32000;$("pic").textContent=T("هذا الإنتاج يملأ نحو "+fmt(pools)+" وايت كبير (32 ألف لتر) كل يوم، ولو اصطفت لامتدت نحو "+fmt(pools*12/1000)+" كيلومترا. أي نحو "+fmt(v*1000*159/1e6)+" مليون لتر.","This output would fill about "+fmt(pools)+" big tanker trucks (32,000 litres each) every day. Lined up, they would stretch about "+fmt(pools*12/1000)+" kilometres. That is about "+fmt(v*1000*159/1e6)+" million litres.");
+const nt=NOTES.find(n=>n[0]===k);$("noteCard").hidden=!nt;if(nt){$("noteH").textContent=L(nt[1]);$("noteP").textContent=L(nt[2])}
+$("slider").value=idx}
+function setIdx(i){idx=Math.max(0,Math.min(S.length-1,i));chart();panel()}
+function mix(){const el=$("mix"),W=el.clientWidth||700,H=el.clientHeight||280,m={l:48,r:48,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,y0=2002,y1=2030;
+const X=y=>m.l+(y-y0)/(y1-y0)*iw,Yo=v=>m.t+ih-(v-6000)/(12000-6000)*ih,Yr=g=>m.t+ih-g/130*ih;let g="";
+for(let y=y0;y<=y1;y+=(W<520?7:4))g+=`<text x="${X(y)}" y="${H-8}" fill="#a7bbd2" font-size="11" text-anchor="middle">${y}</text>`;
+[0,65,130].forEach(t=>g+=`<text x="${W-m.r+6}" y="${Yr(t)+4}" fill="#ffb23c" font-size="11">${t} GW</text>`);[6000,9000,12000].forEach(t=>g+=`<text x="${m.l-6}" y="${Yo(t)+4}" fill="#9b7bff" font-size="11" text-anchor="end">${t/1000}M</text><line x1="${m.l}" x2="${W-m.r}" y1="${Yo(t)}" y2="${Yo(t)}" stroke="#1f3b5e"/>`);
+const Yy=years();let d="";Yy.forEach((p,i)=>d+=(i?"L":"M")+X(p[0]+.5).toFixed(1)+" "+Yo(p[1]).toFixed(1));g+=`<path d="${d}" fill="none" stroke="#9b7bff" stroke-width="2.5"/>`;
+const bw=Math.max(6,iw/(y1-y0)*.7);RE.forEach(r=>g+=`<rect x="${X(r[0]+.5)-bw/2}" y="${Yr(r[1])}" width="${bw}" height="${Yr(0)-Yr(r[1])}" rx="3" fill="#ffb23c"/><text x="${X(r[0]+.5)}" y="${Yr(r[1])-6}" fill="#ffd27a" font-size="11" text-anchor="middle">${r[1]}</text>`);
+g+=`<rect x="${X(2030)-bw}" y="${Yr(130)}" width="${bw}" height="${Yr(0)-Yr(130)}" rx="3" fill="none" stroke="#a7bbd2" stroke-dasharray="5 4"/><text x="${X(2030)-bw/2}" y="${Yr(130)-6}" fill="#a7bbd2" font-size="11" text-anchor="middle">130</text>`;
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("متوسط إنتاج النفط السنوي مع قدرة الطاقة المتجددة المركبة","Yearly average oil output with installed renewable capacity")}" style="direction:ltr">${g}</svg>`}
+function marks(){$("marks").innerHTML=NOTES.map(n=>`<button class="glass" data-k="${n[0]}">${L(n[1])}</button>`).join("");$("marks").querySelectorAll("button").forEach(b=>b.onclick=()=>{stop();setIdx(S.findIndex(p=>p[0]===b.dataset.k))})}
+function stop(){clearInterval(playing);playing=null}
+$("play").onclick=()=>{if(playing){stop();return}if(idx>=S.length-1)idx=0;playing=setInterval(()=>{if(idx>=S.length-1){stop();return}setIdx(idx+1)},70)};
+$("slider").oninput=e=>{stop();setIdx(+e.target.value)};
+function init(){$("slider").max=S.length-1;$("tagT").textContent=mode==="live"?T("أحدث بيانات كابسارك","Latest KAPSARC data"):T("آخر تحديث للبيانات: ","Data last updated: ")+MX.L(SNAP_AT);
+$("srcLine").innerHTML=T("المصدر: بوابة بيانات كابسارك (JODI)، تحدث سنويا · أحدث شهر: ","Source: KAPSARC data portal (JODI), updated yearly · Latest month: ")+lab(S[S.length-1][0])+" · <button id=\"how2\">"+T("كيف حسبنا هذا؟","How did we work this out?")+"</button>";$("how2").onclick=()=>open_("how");
+$("staffPre").textContent="mode: "+mode+"\nmonths: "+S.length+" ("+S[0][0]+" to "+S[S.length-1][0]+")\nembedded snapshot: "+SNAP_AT.en+"\n\nrequest:\n"+URL_;marks();if(cur==="adults"){chart();panel();mix()}}
+/* ---------- navigation ---------- */
+let cur="attract";function show(id){cur=id;["attract","age","kids","adults"].forEach(s=>$(s).classList.toggle("on",s===id));$("top").hidden=!(id==="kids"||id==="adults");if(id==="kids"){kStep=0;kids()}if(id==="adults"){chart();panel();mix()}else stop();if(id==="kids"||id==="adults")MX.enter(id)}
+function open_(id){$(id).classList.add("on");const x=$(id).querySelector("[data-close]");x&&x.focus()}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("on"));
+document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on"));if(cur==="adults"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&e.target.tagName!=="INPUT"){stop();setIdx(idx+(e.key==="ArrowRight"?1:-1))}});
+$("attract").onclick=()=>{MX.setLang(MX.startLang());show("age")};$("goKids").onclick=()=>show("kids");$("goAdults").onclick=()=>show("adults");$("ageBtn").onclick=()=>show("age");$("howBtn").onclick=()=>open_("how");
+let lp;$("logo").addEventListener("pointerdown",()=>{lp=setTimeout(()=>open_("staff"),1500)});["pointerup","pointerleave"].forEach(t=>$("logo").addEventListener(t,()=>clearTimeout(lp)));
+let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on"));show("attract")},120000)};["pointerdown","keydown"].forEach(t=>document.addEventListener(t,poke));poke();
+const ro=new ResizeObserver(()=>{if(cur==="adults"){chart();mix()}});ro.observe($("chart"));
+MX.init({id:"energy",title:{ar:"طاقة المملكة عبر الزمن",en:"The Kingdom's energy across time"},games:window.MX_GAMES,
+ tour:{kids:[
+  {sel:"#kBubble",t:{ar:"نورة وسامي يرافقانك",en:"Noura and Sami are your guides"},d:{ar:"اقرأ كلامهما، ثم المس الأزرار لتلعب.",en:"Read what they say, then tap the buttons to play."}},
+  {sel:"#kVis",t:{ar:"مكان اللعب",en:"The play area"},d:{ar:"هنا تظهر السنوات والأرقام. المس السنة التي تختارها.",en:"Years and numbers show up here. Tap the year you choose."}},
+  {sel:"[data-a=games]",t:{ar:"التحديات",en:"Challenges"},d:{ar:"ابن شبكة كهرباء المملكة حتى 2030 بالشمس والرياح.",en:"Build the Kingdom's power grid up to 2030 with sun and wind."}},
+  {sel:"[data-a=qr]",t:{ar:"خذ التجربة معك",en:"Take it home"},d:{ar:"امسح الرمز بجوالك لتكمل من البيت.",en:"Scan the code with your phone to carry on at home."}}],
+ adults:[
+  {sel:"#tmCard",t:{ar:"آلة الزمن",en:"The time machine"},d:{ar:"حرك المؤشر أو اضغط تشغيل لتعبر 24 سنة من إنتاج النفط شهرا بشهر.",en:"Move the slider or press play to travel through 24 years of oil output, month by month."}},
+  {sel:"#marks",t:{ar:"محطات زمنية",en:"Moments in time"},d:{ar:"المس أي محطة لتقفز إليها وتقرأ ما حدث.",en:"Tap any moment to jump there and read what happened."}},
+  {sel:"#moCard",t:{ar:"الشهر المختار",en:"The chosen month"},d:{ar:"الإنتاج في الشهر المختار ومقارنته بالسنة السابقة.",en:"Output in the chosen month, compared with a year earlier."}},
+  {sel:"#mixCard",t:{ar:"مزيج الطاقة",en:"The energy mix"},d:{ar:"النفط بجانب الطاقة المتجددة التي تكبر بسرعة نحو هدف 2030.",en:"Oil beside renewables, which are growing fast toward the 2030 goal."}}]}});
+MX.onLang(()=>{init();if(cur==="kids")kids()});
+idx=S.length-1;init();load();
+
+}
+</script>
+</body>
+</html>

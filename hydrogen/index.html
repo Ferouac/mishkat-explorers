@@ -1,0 +1,698 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>رحلة جزيء الهيدروجين</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* Layout: a full-height exhibit kiosk. A 3D stage fills the screen; a story panel sits beside it
+   (below it on phones). Single dark theme by choice: it reads well under exhibition lighting. */
+:root{
+  --bg:#071427;--panel:#0c1e37;--panel-2:#10284a;--line:#1f3b5e;--fg:#edf3fb;--muted:#a7bbd2;
+  --lantern:#f7a83a;--lantern-ink:#1b1204;--orange:#f7682a;--blue:#22b6f2;--gold:#ffd27a;--ktext:#ffc36b;--atext:#8fdcff;
+  --font-display:"Helvetica Neue LT Arabic","IBM Plex Sans Arabic","Helvetica Neue",system-ui,sans-serif;
+  --font-body:"Helvetica Neue LT Arabic","IBM Plex Sans Arabic","Helvetica Neue",system-ui,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,monospace;
+  --font:var(--font-body);--ink:var(--fg);--deep:#4cb6f0;--raised:var(--panel-2);
+  --ease:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.3,1.45,.5,1);
+  --gl-bg:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));--gl-hi:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 55%);--gl-bd:rgba(255,255,255,.24);--gl-sh:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.28),0 6px 16px rgba(0,8,24,.28);
+  --g-card:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 50%,rgba(255,255,255,.07));--g-bd:rgba(255,255,255,.17);--g-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 26px rgba(0,8,24,.22);
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.6;overflow:hidden}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--lantern);outline-offset:2px}
+
+#app{height:100%;display:flex;flex-direction:column;padding-inline:16px;padding-block:10px 12px;gap:10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:wrap}
+.brand b{font-family:var(--font-display);font-weight:600;font-size:1.25rem;letter-spacing:.01em}
+.brand span{color:var(--muted);font-size:.85rem}
+.pill{border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:6px 14px;font-size:.85rem;line-height:1.3}
+.pill[aria-pressed="true"]{background:var(--lantern);color:var(--lantern-ink);border-color:var(--lantern)}
+.pill:hover{border-color:var(--lantern)}
+
+#main{flex:1;min-height:0;display:flex;gap:14px}
+#stage{position:relative;flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 35%,#16294a 0%,#0c172b 55%,#080f1c 100%)}
+#gl{display:block;width:100%;height:100%;touch-action:none}
+#hots{position:absolute;inset:0;pointer-events:none}
+.hot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;background:transparent;pointer-events:auto;padding:0}
+.hot i{position:absolute;inset:9px;border-radius:50%;background:var(--lantern);box-shadow:0 0 0 2px rgba(10,19,34,.8)}
+.hot::after{content:"";position:absolute;inset:2px;border-radius:50%;border:2px solid var(--lantern);opacity:.0;animation:ping 2.4s ease-out infinite}
+.hot[aria-pressed="true"] i{background:#fff}
+.hot[aria-pressed="true"]::after{opacity:.9;animation:none;inset:3px}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.hot .lbl{position:absolute;top:50%;inset-inline-start:34px;transform:translateY(-50%);white-space:nowrap;background:rgba(10,19,34,.92);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.78rem;opacity:0;pointer-events:none;transition:opacity .15s}
+.hot:hover .lbl,.hot:focus-visible .lbl,.hot[aria-pressed="true"] .lbl{opacity:1}
+
+.tools{position:absolute;inset-block-start:10px;inset-inline-start:10px;display:flex;gap:8px;flex-wrap:wrap}
+.hint{position:absolute;inset-inline:0;bottom:62px;text-align:center;color:var(--muted);font-size:.85rem;pointer-events:none}
+.chips{position:absolute;inset-inline:0;bottom:0;display:flex;gap:8px;padding:10px;overflow-x:auto;scrollbar-width:thin;background:linear-gradient(to top,rgba(8,15,28,.9),rgba(8,15,28,0))}
+.chip{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(22,37,63,.92);border-radius:10px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+.chip .d{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+
+#panel{flex:none;width:min(410px,38%);min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+#panel h2{font-family:var(--font-display);font-weight:600;font-size:1.65rem;line-height:1.2;margin:0;text-wrap:balance}
+#panel h3{font-size:.95rem;font-weight:600;margin:0 0 2px;color:var(--lantern)}
+#panel p{margin:0;max-width:62ch}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--lantern))}
+.what{font-size:1.02rem}
+.why{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.facts div{background:var(--panel-2);border-radius:10px;padding:10px 12px;min-width:0}
+.facts dt{color:var(--muted);font-size:.78rem}
+.facts dd{margin:2px 0 0;font-family:var(--font-body);font-weight:600;font-size:.95rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#app[lang="en"] .facts dd,#app[lang="en"] .flow{font-family:var(--font-data);font-weight:500}
+.nav{display:flex;gap:8px;margin-top:auto}
+.nav .pill{flex:1}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:.85rem}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:18px;height:4px;border-radius:2px;background:var(--c)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--font-body);font-size:.95rem;color:var(--fg)}
+.flow em{font-style:normal;color:var(--lantern)}
+.note{color:var(--muted);font-size:.74rem;border-top:1px solid var(--line);padding-top:10px}
+
+@media (max-width:820px){
+  body{overflow:auto}
+  #app{height:auto;min-height:100%}
+  #main{flex-direction:column}
+  #stage{flex:none;height:min(68vh,520px)}
+  #panel{width:auto;overflow:visible}
+  .brand span{display:none}
+  .hint{bottom:58px}
+}
+@media (prefers-reduced-motion:reduce){.hot::after{animation:none;opacity:.6}}
+
+/* ===== Mishkat Explorers layer: glass controls, attract, age gate, kids journey ===== */
+[hidden]{display:none!important}
+#app{padding:0;gap:0}
+header{padding:10px max(16px,2vw);background:rgba(7,20,39,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .logo{height:44px;cursor:pointer;flex:none}
+.brand b{font:700 clamp(18px,2vw,26px)/1.2 var(--font-display)}
+#main{padding:12px max(12px,1.5vw) 14px}
+.pill,.chip,.ib{background:var(--gl-hi),var(--gl-bg)!important;border:1px solid var(--gl-bd)!important;box-shadow:var(--gl-sh);transition:transform .14s var(--ease)}
+.pill{min-height:44px;padding:8px 16px;font-weight:700}.pill:active,.chip:active,.ib:active{transform:scale(.94)}
+.pill[aria-pressed="true"]{background:var(--gl-hi),linear-gradient(180deg,rgba(60,180,255,.32),rgba(16,112,192,.18))!important;color:var(--fg);border-color:rgba(120,205,255,.55)!important}
+.chip{min-height:44px;border-radius:999px;font-size:.9rem}.chip[aria-pressed="true"]{border-color:var(--c)!important;box-shadow:inset 0 0 0 2px var(--c),var(--gl-sh)}
+#stage{border-radius:20px;border-color:#173253;background:radial-gradient(120% 90% at 50% 35%,#0b2a4b 0%,#071d35 55%,#051428 100%)}
+#panel{background:var(--g-card);border:1px solid var(--g-bd);box-shadow:var(--g-sh);border-radius:20px;backdrop-filter:blur(10px)}
+#panel h3{color:var(--ktext)}
+.tag{text-transform:none;letter-spacing:0}
+.facts div{background:rgba(255,255,255,.06);border:1px solid var(--g-bd)}
+.hot i{background:var(--lantern)}
+.ib{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:700;flex:none}.ib svg{width:22px;height:22px}
+.spec{border:1px solid var(--g-bd);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.spec h3{margin:0 0 8px!important}.spec .facts{margin:0}
+.neom{border-radius:16px;padding:14px;background:linear-gradient(135deg,rgba(247,168,58,.18),rgba(34,182,242,.1));border:1px solid rgba(247,168,58,.4)}
+.neom h3{color:var(--fg)!important}.neom p{font-size:.92rem}
+.verify{font-size:.8rem;color:var(--ktext)}
+.scr{position:fixed;inset:0;z-index:50;display:none;overflow:auto;background:radial-gradient(1200px 800px at 62% 52%,#0e2f52,#061525 70%)}.scr.on{display:block}
+#attract{cursor:pointer}
+#attract .car{position:absolute;left:50%;top:36%;width:min(70vw,620px);translate:-50% -50%}
+#attract .dots{position:absolute;inset:auto 0 0 0;height:42%;background-image:radial-gradient(rgba(150,203,234,.35) 1.4px,transparent 1.6px);background-size:14px 14px;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+#attract .txt{position:absolute;inset-inline:0;bottom:9vh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 24px}
+#attract img{height:clamp(56px,7vw,92px)}
+#attract h1{font:700 clamp(28px,3.6vw,58px)/1.3 var(--font-display);margin:6px 0 0;color:#fff;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+#attract p{margin:0;color:#bcd7ee;font-size:clamp(15px,1.3vw,22px);direction:ltr}
+.start{margin-top:8px;border:0;background:var(--orange);color:#fff;font:700 clamp(17px,1.4vw,26px) var(--font-display);padding:14px 30px;border-radius:999px;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(247,104,42,.6)}80%,100%{box-shadow:0 0 0 22px rgba(247,104,42,0)}}
+.drop{animation:drip 2.4s ease-in infinite}@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+#age .in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,44px);padding:32px 20px}
+#age h2{font:700 clamp(30px,3.6vw,64px)/1.2 var(--font-display);color:#fff;margin:0}
+.ages{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);width:min(1000px,100%)}
+.agc{display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(18px,2.6vw,34px);border-radius:32px;border:2px solid;color:#fff;transition:transform .16s var(--ease)}
+.agc:active{transform:scale(.97)}.agc b{font:700 clamp(22px,2.3vw,40px)/1.2 var(--font-display)}
+.agc .face{width:110px;height:110px;border-radius:50%;display:grid;place-items:center}
+.agc.k{border-color:rgba(247,168,58,.55);background:linear-gradient(180deg,rgba(247,168,58,.18),rgba(247,104,42,.05))}.agc.k b{color:var(--ktext)}
+.agc.k .face{background:radial-gradient(circle at 50% 40%,#ffe2a6,var(--lantern) 70%);box-shadow:0 0 0 6px rgba(247,168,58,.25)}
+.agc.a{border-color:rgba(39,195,246,.5);background:linear-gradient(180deg,rgba(39,195,246,.16),rgba(16,112,192,.05))}.agc.a b{color:var(--atext)}
+.agc.a .face{background:radial-gradient(circle at 50% 40%,#9fdcff,#1f6fae 72%);box-shadow:0 0 0 6px rgba(39,195,246,.25)}
+@media(max-width:600px){.ages{grid-template-columns:1fr}.agc{flex-direction:row;padding:14px 18px;border-radius:24px}.agc .face{width:72px;height:72px}}
+#app.kids #panel,#app.kids #langBtn,#app.kids .chips,#app.kids .tools,#app.kids .hint,#app.kids #hots{display:none}
+#kid{position:absolute;inset-inline:16px;bottom:16px;display:none;gap:14px;align-items:flex-end;z-index:5}#app.kids #kid{display:flex}
+.sami{flex:none;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#9fdcff,#1f6fae 72%);box-shadow:0 0 0 6px rgba(39,195,246,.25);display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bubble{flex:1;max-width:760px;background:linear-gradient(180deg,rgba(16,40,72,.86),rgba(8,22,44,.92));color:#f2f7fd;border:4px solid var(--gold);border-radius:30px;padding:16px 22px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(0,0,0,.35);font:500 clamp(17px,1.45vw,23px)/1.65 var(--font-body);animation:pop .35s var(--spring)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.who{display:inline-block;background:var(--orange);color:#fff;font:700 13px var(--font-display);padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.bubble b{color:var(--atext)}.bubble b.h{color:#ffd166}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.choices button{min-height:54px;padding:0 20px;border-radius:16px;font:700 18px var(--font-display);color:#f2f8ff}
+.choices button.go{background:var(--orange)!important;border:0!important;box-shadow:0 7px 0 rgba(0,0,0,.18)}.choices button.go:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.steps{display:flex;gap:6px;margin-top:10px}.steps i{width:28px;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.steps i.on{background:var(--gold)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(2,8,18,.7);display:none;place-items:center;padding:16px}.modal.on{display:grid}
+.modal .card{max-width:640px;max-height:86vh;overflow:auto;position:relative;background:#0c1e37;border:1px solid var(--g-bd);border-radius:20px;padding:20px}
+.modal h2{margin:0 0 10px;font-size:22px;padding-inline-end:50px}.modal li{font-size:15px;line-height:1.7}
+.modal .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:12px}
+#staff pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#003a5c;color:#e3f1fa;border-radius:12px;padding:12px;font:12px/1.6 var(--font-data)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+
+<section class="scr on" dir="rtl" lang="ar" id="attract" aria-label="شاشة البداية"><svg class="car" viewBox="0 0 600 220" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7bff"/><stop offset="1" stop-color="#1f55e8"/></linearGradient></defs><path d="M40 150 Q50 110 120 100 L200 60 Q300 30 400 52 L480 92 Q560 104 568 140 L568 160 L40 160 Z" fill="url(#cb)" opacity=".92"/><path d="M215 68 Q300 44 390 60 L450 94 L200 96 Z" fill="#9db7d6" opacity=".35"/><g fill="#f7a83a"><rect x="250" y="120" width="120" height="22" rx="11"/></g><g fill="#232325" stroke="#a7bbd2" stroke-width="6"><circle cx="150" cy="162" r="34"/><circle cx="460" cy="162" r="34"/></g><rect x="560" y="146" width="30" height="7" rx="3" fill="#6d737a"/><path class="drop" d="M592 160c-5 8-7 12-7 15a7 7 0 0 0 14 0c0-3-2-7-7-15z" fill="#22b6f2"/></svg><div class="dots"></div>
+  <div class="txt"><img src="/logo.png" alt="مشكاة"><h1 data-ar="رحلة جزيء الهيدروجين" data-en="The journey of a hydrogen molecule">رحلة جزيء الهيدروجين</h1><p data-ar="The journey of a hydrogen molecule" data-en="رحلة جزيء الهيدروجين">The journey of a hydrogen molecule</p><button class="start" id="startBtn" type="button">ابدأ</button></div>
+</section>
+<section class="scr" dir="rtl" lang="ar" id="age" aria-label="كم عمرك">
+  <div class="in"><h2 data-ar="كم عمرك؟" data-en="How old are you?">كم عمرك؟</h2>
+  <div class="ages">
+    <button class="agc k" id="goKids" type="button"><span class="face"><svg width="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 3c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z"/></svg></span><b data-ar="أقل من 15 سنة" data-en="Under 15">أقل من 15 سنة</b></button>
+    <button class="agc a" id="goAdults" type="button"><span class="face"><svg width="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 15l2-5h11l3 4h2v3H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><b data-ar="15 سنة وأكثر" data-en="15 and over">15 سنة وأكثر</b></button>
+  </div></div>
+</section>
+<div class="modal" dir="rtl" lang="ar" id="how" role="dialog" aria-modal="true" aria-labelledby="howH"><div class="card"><button class="x pill" type="button" data-close data-ar-label="إغلاق" data-en-label="Close" aria-label="إغلاق">×</button>
+<h2 id="howH" data-ar="من أين جاءت هذه الأرقام؟" data-en="Where do these numbers come from?">من أين جاءت هذه الأرقام؟</h2>
+<ul data-only="ar">
+<li><b>المواصفات</b> من الأرقام المنشورة لتويوتا ميراي الجيل الثاني، وهي تقريبية. تراجع مع المواصفات الرسمية لتويوتا عبر مكتب إدارة البيانات قبل النشر.</li>
+<li><b>المجسم</b> مبسط ومبني من صور المعروضة في مؤتمر الطاقة العالمي.</li>
+<li><b>محطة نيوم للهيدروجين الأخضر:</b> قدرتها الشمسية 2.2 جيجاواط وقدرة الرياح 1.6 جيجاواط، من متتبع الطاقة المتجددة في مشكاة (مصدره كابسارك ووزارة الطاقة).</li>
+</ul>
+<ul data-only="en">
+<li><b>Specifications</b> follow the published figures for the second-generation Toyota Mirai and are approximate. They are checked against Toyota's official specifications through the Data Management Office before publishing.</li>
+<li><b>The model</b> is simplified and built from photos of the exhibit at the World Petroleum Congress (WPC Energy).</li>
+<li><b>NEOM Green Hydrogen plant:</b> 2.2 GW of solar and 1.6 GW of wind capacity, from Mishkat's Renewables Tracker (sourced from KAPSARC and the Ministry of Energy).</li>
+</ul></div></div>
+<div class="modal" dir="rtl" id="staff" role="dialog" aria-modal="true" aria-labelledby="stH"><div class="card"><button class="x pill" type="button" data-close data-ar-label="إغلاق" data-en-label="Close" aria-label="إغلاق">×</button><h2 id="stH">وضع الموظفين · Staff</h2><pre id="staffPre"></pre></div></div>
+<div id="app" dir="rtl" lang="ar">
+  <header>
+    <img class="logo" id="logo" src="/logo.png" alt="مشكاة، اضغط مطولا لوضع الموظفين">
+    <div class="brand" style="flex:1"><b id="ttl"></b><span id="sub"></span></div>
+    <button class="pill" id="langBtn" type="button" hidden></button>
+    <button class="ib" id="howBtn" type="button" data-ar-label="من أين جاءت هذه الأرقام؟" data-en-label="Where do these numbers come from?" aria-label="من أين جاءت هذه الأرقام؟"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/></svg></button>
+    <button class="ib" id="ageBtn" type="button" data-ar-label="العودة إلى اختيار العمر" data-en-label="Back to choosing your age" aria-label="العودة إلى اختيار العمر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.9.3 5.5 2.7 5.5 5.8"/></svg></button>
+  </header>
+  <div id="main">
+    <section id="stage" aria-label="3D model">
+      <canvas id="gl"></canvas>
+      <div id="hots"></div>
+      <div class="tools">
+        <button class="pill" id="flowBtn" type="button" aria-pressed="false"></button>
+        <button class="pill" id="seeBtn" type="button" aria-pressed="false"></button>
+        <button class="pill" id="resetBtn" type="button"></button>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="chips" id="chips"></div>
+      <div id="kid"><div class="sami" aria-hidden="true"><svg width="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 12v10M12 12l-6-6M12 12l7-3M12 12l-1 7"/></svg></div><div class="bubble" id="kB" aria-live="polite"></div></div>
+    </section>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+</div>
+
+<script src="/kit.js"></script>
+<script src="/hydrogen/games.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- Content (Arabic first, English second) ---------- */
+var UI={
+  ar:{title:"رحلة جزيء الهيدروجين",sub:"تويوتا ميراي · سيارة تعمل بالهيدروجين",lang:"English",flow:"تدفق الطاقة",see:"هيكل شفاف",reset:"إعادة الضبط",
+      hint:"المس أي نقطة مضيئة أو اسحب لتدوير السيارة",next:"التالي",prev:"السابق",overview:"نظرة عامة",
+      note:"الأرقام من المواصفات المنشورة لتويوتا ميراي الجيل الثاني وهي تقريبية، وتراجع مع المواصفات الرسمية قبل النشر. المجسم مبسط ومبني من صور المعروضة.",
+      introTag:"سيارة تويوتا ميراي",introH:"سيارة تصنع كهرباءها بنفسها",
+      introP:"تحمل ميراي الهيدروجين في خزانات، وتأخذ الأكسجين من الهواء، وتحولهما داخل خلايا الوقود إلى كهرباء تدير المحرك. الناتج الوحيد من العادم هو الماء.",
+      legendH:"أربعة مسارات داخل السيارة",
+      lg:{h2:"هيدروجين",air:"هواء",el:"كهرباء",w:"ماء"},
+      equation:"هيدروجين + هواء ← كهرباء ← حركة"},
+  en:{title:"The journey of a hydrogen molecule",sub:"Toyota Mirai · hydrogen car",lang:"عربي",flow:"Energy flow",see:"See-through",reset:"Reset view",
+      hint:"Tap a glowing dot, or drag to turn the car",next:"Next",prev:"Previous",overview:"Overview",
+      note:"Figures follow published specifications for the second-generation Toyota Mirai and are approximate. The model is simplified and built from exhibit photos.",
+      introTag:"Toyota Mirai",introH:"A car that makes its own electricity",
+      introP:"The Mirai carries hydrogen in tanks, takes oxygen from the air, and turns both into electricity inside fuel cells. That electricity drives the motor. The only thing coming out of the exhaust is water.",
+      legendH:"Four paths inside the car",
+      lg:{h2:"Hydrogen",air:"Air",el:"Electricity",w:"Water"},
+      equation:"Hydrogen + air → electricity → motion"}
+};
+var PARTS=[
+{id:"tank",c:"#ffb340",
+ name:{ar:"خزانات الهيدروجين",en:"Hydrogen tanks"},tag:{ar:"مخزن الوقود",en:"The fuel store"},
+ what:{ar:"ثلاثة خزانات ملفوفة بألياف الكربون تحفظ الهيدروجين بضغط 700 بار، أي نحو 700 ضعف ضغط الهواء العادي. تتسع معا لنحو 5.6 كجم، وهو ما يكفي لمدى يقارب 650 كم.",
+       en:"Three tanks wound from carbon fibre hold the hydrogen at 700 bar, about 700 times normal air pressure. Together they carry roughly 5.6 kg, enough for a range of about 650 km."},
+ why:[{q:{ar:"لماذا هو بهذا الحجم؟",en:"Why so big?"},
+       a:{ar:"الهيدروجين أخف غاز في الكون. وحتى بعد ضغطه إلى 700 بار، يحمل اللتر الواحد نحو 40 غراما فقط، أي ما يعادل 1.3 كيلوواط ساعة من الطاقة تقريبا. أما لتر البنزين فيحمل نحو 9 كيلوواط ساعة. فللحصول على الطاقة نفسها يحتاج الهيدروجين إلى مساحة أكبر بنحو سبع مرات.",
+            en:"Hydrogen is the lightest gas there is. Even squeezed to 700 bar, a litre holds only about 40 g, around 1.3 kWh of energy. A litre of petrol holds about 9 kWh. For the same energy, hydrogen needs roughly seven times the volume."}},
+      {q:{ar:"ولماذا لا يصغر أكثر؟",en:"Why not make it smaller?"},
+       a:{ar:"رفع الضغط أكثر يتطلب جدرانا أسمك، فيزيد الوزن والتكلفة، و700 بار هو الحد العملي اليوم. والشكل الأسطواني يوزع الضغط بالتساوي، لذلك وزعت ثلاثة خزانات تحت أرضية المقصورة وخلف المقعد الخلفي كي يبقى للركاب والأمتعة مكان.",
+            en:"Higher pressure needs thicker walls, which add weight and cost, and 700 bar is the practical limit today. Round tanks spread the pressure evenly, so three of them are laid under the cabin floor and behind the rear seat to leave room for people and luggage."}},
+      {q:{ar:"مم يتكون الخزان؟",en:"What is a tank made of?"},
+       a:{ar:"بطانة بلاستيكية تمنع تسرب الغاز، ثم طبقة ألياف كربون تتحمل الضغط، ثم غلاف من ألياف الزجاج يحميها من الصدمات.",
+            en:"A plastic liner keeps the gas in, a carbon-fibre layer takes the pressure, and a glass-fibre shell protects it from knocks."}}],
+ facts:[{k:{ar:"الضغط",en:"Pressure"},v:{ar:"700 بار",en:"700 bar"}},
+        {k:{ar:"الهيدروجين المخزن",en:"Hydrogen stored"},v:{ar:"≈ 5.6 كجم",en:"≈ 5.6 kg"}},
+        {k:{ar:"المدى",en:"Range"},v:{ar:"≈ 650 كم",en:"≈ 650 km"}},
+        {k:{ar:"زمن التعبئة",en:"Refuelling"},v:{ar:"≈ 3–5 دقائق",en:"≈ 3–5 min"}}]},
+{id:"battery",c:"#5ee0a0",
+ name:{ar:"البطارية",en:"Battery"},tag:{ar:"الوسيط",en:"The buffer"},
+ what:{ar:"بطارية ليثيوم أيون صغيرة تخزن الكهرباء التي تستعيدها السيارة عند الفرملة، وتطلقها دفعة واحدة حين تسرع.",
+       en:"A small lithium-ion battery stores the electricity the car recovers when braking and releases it in bursts when you accelerate."},
+ why:[{q:{ar:"لماذا هي صغيرة؟",en:"Why so small?"},
+       a:{ar:"البطارية ليست مخزن الوقود الرئيسي، فهذا دور خزانات الهيدروجين. وظيفتها تنعيم الطلب على القدرة، لذلك تكفي سعة نحو 1.24 كيلوواط ساعة، مقارنة بما بين 60 و100 كيلوواط ساعة في سيارة كهربائية بالكامل.",
+            en:"The battery is not the main fuel store. The hydrogen tanks are. It only smooths out power demand, so about 1.24 kWh is enough, compared with 60 to 100 kWh in a fully electric car."}},
+      {q:{ar:"ماذا تفعل بالضبط؟",en:"What does it actually do?"},
+       a:{ar:"تتيح لخلايا الوقود العمل بثبات عند أفضل كفاءة، بينما تغطي البطارية الذروات المفاجئة، وتوفر الطاقة عند التشغيل.",
+            en:"It lets the fuel cell run steadily at its efficient point while the battery covers sudden peaks, and it supplies power at start-up."}}],
+ facts:[{k:{ar:"السعة",en:"Capacity"},v:{ar:"≈ 1.24 ك.و.س",en:"≈ 1.24 kWh"}},
+        {k:{ar:"النوع",en:"Type"},v:{ar:"ليثيوم أيون",en:"Lithium-ion"}},
+        {k:{ar:"الدور",en:"Role"},v:{ar:"استعادة الفرملة وقدرة الذروة",en:"Braking recovery, peak power"}}]},
+{id:"stack",c:"#8ecbff",
+ name:{ar:"حزمة خلايا الوقود",en:"Fuel cell stack"},tag:{ar:"محطة الطاقة",en:"The power plant"},
+ what:{ar:"مئات الخلايا الرقيقة المرصوصة كأوراق الكتاب. يدخل الهيدروجين من جانب والهواء من الجانب الآخر، وتخرج الكهرباء.",
+       en:"Hundreds of thin cells stacked like pages in a book. Hydrogen goes in on one side, air on the other, and electricity comes out."},
+ why:[{q:{ar:"كيف تنتج الكهرباء؟",en:"How does it make electricity?"},
+       a:{ar:"يفصل محفز من البلاتين كل جزيء هيدروجين إلى بروتونات وإلكترونات. تعبر البروتونات غشاء خاصا، أما الإلكترونات فلا تستطيع، فتسلك دائرة خارجية، وهذا الجريان هو الكهرباء. وعند الطرف الآخر تلتقي بالأكسجين والبروتونات فتكون الماء.",
+            en:"A platinum catalyst splits each hydrogen molecule into protons and electrons. Protons pass through a membrane. Electrons cannot, so they travel around an outside circuit, and that flow is the electricity. At the far side they meet oxygen and the protons and form water."}},
+      {q:{ar:"لماذا هذا العدد الكبير من الخلايا؟",en:"Why so many cells?"},
+       a:{ar:"الخلية الواحدة تعطي أقل من فولت واحد. ورص مئات الخلايا على التوالي يجمع الجهد حتى يبلغ ما يحتاجه المحرك.",
+            en:"One cell gives under 1 volt. Stacking hundreds in series adds the voltages up to what a motor needs."}}],
+ facts:[{k:{ar:"القدرة",en:"Output"},v:{ar:"≈ 128 ك.و",en:"≈ 128 kW"}},
+        {k:{ar:"عدد الخلايا",en:"Cells"},v:{ar:"≈ 330",en:"≈ 330"}},
+        {k:{ar:"جهد الخلية",en:"Cell voltage"},v:{ar:"أقل من 1 فولت",en:"under 1 V"}},
+        {k:{ar:"الناتج الثانوي",en:"By-product"},v:{ar:"ماء",en:"Water"}}]},
+{id:"pcu",c:"#ff7a45",
+ name:{ar:"وحدة التحكم بالطاقة",en:"Power control unit"},tag:{ar:"العقل المدبر",en:"The brain"},
+ what:{ar:"تقرر وجهة كل واط: من خلايا الوقود والبطارية إلى المحرك، ثم من المحرك إلى البطارية عند الفرملة.",
+       en:"Decides where every watt goes: from the fuel cell and battery to the motor, and back into the battery when you brake."},
+ why:[{q:{ar:"لماذا الكوابل البرتقالية وملصقات التحذير؟",en:"Why the orange cables and warning labels?"},
+       a:{ar:"اللون البرتقالي علامة الكوابل عالية الجهد في السيارات الكهربائية. تعمل الوحدة بمئات الفولتات، لذا هي مغلقة بإحكام وتحمل تحذيرات بعدة لغات.",
+            en:"Orange marks high-voltage cables on electrified cars. The unit works at hundreds of volts, so it is sealed and carries danger labels in several languages."}},
+      {q:{ar:"ماذا بداخلها؟",en:"What is inside?"},
+       a:{ar:"محول رافع للجهد، ومموج يحول التيار المستمر إلى التيار المتردد الذي يستخدمه المحرك.",
+            en:"A boost converter raises the voltage, and an inverter turns direct current into the alternating current the motor uses."}}],
+ facts:[{k:{ar:"المهام",en:"Jobs"},v:{ar:"رفع وتحويل وإدارة",en:"Boost, invert, manage"}},
+        {k:{ar:"الجهد",en:"Voltage"},v:{ar:"مئات الفولتات",en:"Hundreds of volts"}}]},
+{id:"conv",c:"#f06292",
+ name:{ar:"محول طاقة خلايا الوقود",en:"FC power converter"},tag:{ar:"المعزز",en:"The booster"},
+ what:{ar:"محول تيار مستمر إلى تيار مستمر يرفع جهد خلايا الوقود إلى المستوى الذي يستخدمه بقية النظام.",
+       en:"A DC-to-DC converter that raises the fuel cell's voltage to the level the rest of the system uses."},
+ why:[{q:{ar:"لماذا نحتاجه؟",en:"Why is it needed?"},
+       a:{ar:"جهد حزمة الخلايا يرتفع وينخفض مع الحمل. يثبت المحول الجهد الخارج منه، فيصل إلى المحرك والبطارية تيار مستقر دائما.",
+            en:"The stack's voltage rises and falls with load. The converter holds the output steady so the motor and battery always receive a stable supply."}}],
+ facts:[{k:{ar:"النوع",en:"Type"},v:{ar:"رافع DC–DC",en:"DC–DC boost"}},
+        {k:{ar:"موقعه",en:"Position"},v:{ar:"بين الحزمة والوحدة",en:"Between stack and PCU"}}]},
+{id:"air",c:"#a5b4fc",
+ name:{ar:"منقي الهواء",en:"Air cleaner"},tag:{ar:"الرئتان",en:"The lungs"},
+ what:{ar:"ينظف الهواء قبل وصوله إلى الحزمة. تحتاج الخلايا إلى الأكسجين الموجود في الهواء بنسبة نحو 21٪، ولا تريد غيره.",
+       en:"Cleans the air before it reaches the stack. The cells need the oxygen in air, about 21 percent of it, and nothing else."},
+ why:[{q:{ar:"لماذا هو مهم؟",en:"Why does it matter?"},
+       a:{ar:"الغبار والملوثات الكيميائية قد تغطي المحفز وتضعفه بشكل دائم. وفي بيئة مغبرة مثل الرياض يعمل هذا المرشح عملا حقيقيا. بعدها يدفع ضاغط الهواء النظيف إلى الحزمة.",
+            en:"Dust and chemical pollutants can coat the catalyst and weaken it permanently. In a dusty place like Riyadh the filter does real work. A compressor then pushes the clean air into the stack."}}],
+ facts:[{k:{ar:"الأكسجين في الهواء",en:"Oxygen in air"},v:{ar:"≈ 21٪",en:"≈ 21%"}},
+        {k:{ar:"الخطوة التالية",en:"Next step"},v:{ar:"ضاغط ثم الحزمة",en:"Compressor, then stack"}}]},
+{id:"rad",c:"#4dd0e1",
+ name:{ar:"مبرد التبريد",en:"Cooling radiator"},tag:{ar:"طرد الحرارة",en:"Heat removal"},
+ what:{ar:"يحمل الحرارة بعيدا عن الحزمة. تحول خلايا الوقود نحو نصف طاقتها إلى كهرباء، والباقي إلى حرارة.",
+       en:"Carries heat away from the stack. A fuel cell turns roughly half of its energy into electricity and the rest into heat."},
+ why:[{q:{ar:"لماذا هو كبير؟",en:"Why is it so large?"},
+       a:{ar:"محرك البنزين يطرد جزءا كبيرا من حرارته عبر العادم، أما العادم هنا فبخار ماء يحمل حرارة قليلة. وتعمل الحزمة عند نحو 70 إلى 80 درجة مئوية، فيلزم مبرد أكبر ليصرف الحرارة بفارق حرارة صغير.",
+            en:"A petrol engine throws much of its heat out of the exhaust. Here the exhaust is water vapour and carries little heat. The stack runs at only about 70 to 80 °C, so the radiator must move heat across a small temperature difference."}}],
+ facts:[{k:{ar:"حرارة الحزمة",en:"Stack temperature"},v:{ar:"≈ 70–80 °م",en:"≈ 70–80 °C"}},
+        {k:{ar:"الكفاءة",en:"Efficiency"},v:{ar:"نحو النصف",en:"About half"}}]},
+{id:"filler",c:"#ffd166",
+ name:{ar:"فوهة تعبئة الوقود",en:"Fuel filler"},tag:{ar:"المدخل",en:"The inlet"},
+ what:{ar:"تنغلق الفوهة على السيارة، وتتبادل المحطة والسيارة المعلومات قبل أن يبدأ تدفق الهيدروجين.",
+       en:"The nozzle locks onto the car, and the station and the car exchange data before any hydrogen flows."},
+ why:[{q:{ar:"لماذا تستغرق التعبئة دقائق قليلة فقط؟",en:"Why does filling take only a few minutes?"},
+       a:{ar:"الغاز المضغوط يتدفق بسرعة. ولأن ضغط الهيدروجين يسخنه، تبرده المحطة مسبقا إلى نحو 40 درجة تحت الصفر حتى لا ترتفع حرارة الخزانات.",
+            en:"Gas at 700 bar flows fast. Because compressing hydrogen heats it, stations pre-cool it to about −40 °C so the tanks never overheat."}},
+      {q:{ar:"هل هي آمنة؟",en:"Is it safe?"},
+       a:{ar:"يحكم الوصل قبل بدء التدفق، وتتوقف التعبئة تلقائيا عند اكتشاف تسرب أو هبوط في الضغط.",
+            en:"The connection seals before flow starts, and filling stops automatically if a leak or a pressure drop is detected."}}],
+ facts:[{k:{ar:"زمن التعبئة",en:"Fill time"},v:{ar:"≈ 3–5 دقائق",en:"≈ 3–5 min"}},
+        {k:{ar:"حرارة الغاز عند الفوهة",en:"Gas at nozzle"},v:{ar:"≈ −40 °م",en:"≈ −40 °C"}},
+        {k:{ar:"الضغط",en:"Pressure"},v:{ar:"700 بار",en:"700 bar"}}]},
+{id:"exhaust",c:"#b8f0e6",
+ name:{ar:"أنبوب العادم",en:"Exhaust pipe"},tag:{ar:"المخرج",en:"The outlet"},
+ what:{ar:"الشيء الوحيد الذي يخرج هو الماء. تسحب السيارة الهواء وتزفر بخار الماء.",
+       en:"The only thing that leaves is water. The car takes in air and breathes out water vapour."},
+ why:[{q:{ar:"من أين يأتي الماء؟",en:"Where does the water come from?"},
+       a:{ar:"من التفاعل نفسه: الهيدروجين مع الأكسجين يكونان H₂O. ويستخدم جزء قليل منه لإبقاء أغشية الخلايا رطبة، والباقي يتقطر أو يتبخر أسفل السيارة.",
+            en:"From the reaction itself: hydrogen plus oxygen makes H₂O. A little is used to keep the cell membranes damp, and the rest drips or vents out under the car."}},
+      {q:{ar:"وماذا عن ثاني أكسيد الكربون؟",en:"What about CO₂?"},
+       a:{ar:"لا تنبعث أي كمية منه من السيارة. أما الأثر الكلي فيتوقف على طريقة إنتاج الهيدروجين: الهيدروجين الأخضر من الطاقة المتجددة يبقي السلسلة كلها نظيفة.",
+            en:"None comes from the car itself. The full picture depends on how the hydrogen was made: green hydrogen from renewables keeps the whole chain clean."}}],
+ facts:[{k:{ar:"ثاني أكسيد الكربون من العادم",en:"Tailpipe CO₂"},v:{ar:"صفر",en:"Zero"}},
+        {k:{ar:"الناتج",en:"Output"},v:{ar:"بخار ماء",en:"Water vapour"}},
+        {k:{ar:"التفاعل",en:"Reaction"},v:{ar:"2H₂ + O₂ → 2H₂O",en:"2H₂ + O₂ → 2H₂O"}}]},
+{id:"motor",c:"#c792ea",
+ name:{ar:"المحرك الكهربائي",en:"Electric motor"},tag:{ar:"العضلات",en:"The muscle"},
+ what:{ar:"يحول الكهرباء إلى حركة في العجلات الخلفية. يصل العزم فورا، فتنطلق السيارة بسلاسة وهدوء.",
+       en:"Turns electricity into motion at the rear wheels. Torque arrives instantly, so the car pulls away smoothly and quietly."},
+ why:[{q:{ar:"أين هو في هذا المجسم؟",en:"Where is it on this display?"},
+       a:{ar:"لا تضع العارضة لوحة عليه. في ميراي الإنتاجية يقع عند المحور الخلفي، لذلك يظهر هنا في موضع تقريبي.",
+            en:"The exhibit does not label it. In the production Mirai it sits at the rear axle, so it is shown here in an approximate position."}}],
+ facts:[{k:{ar:"القدرة",en:"Power"},v:{ar:"≈ 134 ك.و",en:"≈ 134 kW"}},
+        {k:{ar:"العزم",en:"Torque"},v:{ar:"≈ 300 نيوتن.م",en:"≈ 300 N·m"}},
+        {k:{ar:"الدفع",en:"Drive"},v:{ar:"خلفي",en:"Rear wheels"}}]}
+];
+var BYID={}; PARTS.forEach(function(p){BYID[p.id]=p;});
+
+/* ---------- Scene ---------- */
+var L=4.975;
+function M(x,y,z){return new THREE.Vector3(y,z,L/2-x);} // model(x front->rear, y left, z up) -> three
+var stage=document.getElementById("stage"),canvas=document.getElementById("gl");
+var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}catch(e){renderer={setPixelRatio:function(){},setSize:function(){},render:function(){}};stage.insertAdjacentHTML("beforeend",'<p style="position:absolute;inset:40% 0 auto;text-align:center;color:#a7bbd2">هذا الجهاز لا يدعم العرض ثلاثي الأبعاد · This device cannot show 3D</p>');}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(38,1,0.1,80);
+scene.add(new THREE.HemisphereLight(0xbcd4ff,0x1a2233,0.8));
+var key=new THREE.DirectionalLight(0xffffff,0.9);key.position.set(3,6,4);scene.add(key);
+var rim=new THREE.DirectionalLight(0x6aa0ff,0.4);rim.position.set(-4,3,-5);scene.add(rim);
+var warm=new THREE.PointLight(0xffc880,0.7,5);warm.position.copy(M(2.4,0,1.3));scene.add(warm);
+
+var car=new THREE.Group();scene.add(car);
+var parts={};PARTS.forEach(function(p){parts[p.id]={meshes:[],color:new THREE.Color(p.c)};});
+var pickables=[];
+function reg(id,mesh){mesh.userData.part=id;parts[id].meshes.push(mesh);pickables.push(mesh);car.add(mesh);return mesh;}
+function mat(hex,o){o=o||{};return new THREE.MeshStandardMaterial({color:hex,metalness:o.m==null?.2:o.m,roughness:o.r==null?.55:o.r,side:THREE.DoubleSide,transparent:!!o.t,opacity:o.o==null?1:o.o});}
+function addMesh(g,m,pos){var me=new THREE.Mesh(g,m);me.position.copy(pos);car.add(me);return me;}
+function boxM(x0,x1,y0,y1,z0,z1,m){var me=new THREE.Mesh(new THREE.BoxGeometry(y1-y0,z1-z0,x1-x0),m);me.position.copy(M((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));return me;}
+function cylX(r,x0,x1,y,z,m){var g=new THREE.CylinderGeometry(r,r,x1-x0,36);g.rotateX(Math.PI/2);var me=new THREE.Mesh(g,m);me.position.copy(M((x0+x1)/2,y,z));return me;}
+function cylY(r,y0,y1,x,z,m){var g=new THREE.CylinderGeometry(r,r,y1-y0,36);g.rotateZ(Math.PI/2);var me=new THREE.Mesh(g,m);me.position.copy(M(x,(y0+y1)/2,z));return me;}
+function tankGroup(id,axis,r,a0,a1,fixed,z,mk){
+  var g=new THREE.Group();
+  var body=axis==="x"?cylX(r,a0,a1,fixed,z,mk()):cylY(r,a0,a1,fixed,z,mk());g.add(body);
+  [a0,a1].forEach(function(e){
+    var s=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),mk());
+    s.scale.set(1,1,1);
+    s.position.copy(axis==="x"?M(e,fixed,z):M(fixed,e,z));g.add(s);
+  });
+  g.children.forEach(function(c){reg(id,c);});
+}
+function loftHalf(st,n,k){ // intact (right, -y) half only, open surface
+  var pos=[],idx=[];
+  st.forEach(function(s){
+    var x=s[0],hw=s[1],zb=s[2],zt=s[3],zc=(zb+zt)/2,hh=(zt-zb)/2;
+    for(var j=0;j<=k;j++){
+      var t=Math.PI/2+Math.PI*j/k,c=Math.cos(t),sn=Math.sin(t);
+      var y=hw*Math.sign(c)*Math.pow(Math.abs(c),2/n);
+      var z=zc+hh*Math.sign(sn)*Math.pow(Math.abs(sn),2/n);
+      var v=M(x,y,z);pos.push(v.x,v.y,v.z);
+    }
+  });
+  for(var i=0;i<st.length-1;i++)for(var j2=0;j2<k;j2++){
+    var a=i*(k+1)+j2,b=a+1,c2=a+(k+1),d=c2+1;
+    idx.push(a,c2,b,b,c2,d);
+  }
+  var g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(idx);g.computeVertexNormals();return g;
+}
+
+/* floor, shadow, platform ring */
+var floor=new THREE.Mesh(new THREE.CircleGeometry(3.6,64),new THREE.MeshStandardMaterial({color:0x0e1a2f,roughness:.9,metalness:0}));
+floor.rotation.x=-Math.PI/2;scene.add(floor);
+var ringM=new THREE.Mesh(new THREE.RingGeometry(3.52,3.56,96),new THREE.MeshBasicMaterial({color:0xf4a63c,transparent:true,opacity:.7}));
+ringM.rotation.x=-Math.PI/2;ringM.position.y=.004;scene.add(ringM);
+(function(){var c=document.createElement("canvas");c.width=c.height=128;var x=c.getContext("2d");
+ var g=x.createRadialGradient(64,64,6,64,64,62);g.addColorStop(0,"rgba(0,0,0,.65)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,128,128);
+ var sh=new THREE.Mesh(new THREE.PlaneGeometry(3.4,6.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+ sh.rotation.x=-Math.PI/2;sh.position.y=.006;scene.add(sh);})();
+
+/* body */
+var BODY_BLUE=0x1f55e8,G=0.14;
+var bodyMat=new THREE.MeshPhysicalMaterial({color:BODY_BLUE,metalness:.45,roughness:.28,clearcoat:1,clearcoatRoughness:.12,side:THREE.DoubleSide});
+var glassMat=new THREE.MeshPhysicalMaterial({color:0x9db7d6,metalness:.1,roughness:.1,transparent:true,opacity:.32,side:THREE.DoubleSide,depthWrite:false});
+var lower=[[0,.6,.4,.62],[.1,.8,.3,.7],[.45,.9,G,.78],[1,.94,G,.88],[1.45,.94,G,.95],[2.2,.94,G,.97],[3.6,.94,G,.98],[4.3,.92,G,.99],[4.75,.82,.25,.94],[L,.66,.34,.8]];
+var green=[[1.3,.74,.96,1],[1.75,.76,.96,1.28],[2.3,.77,.96,1.46],[3,.76,.96,1.47],[3.7,.72,.96,1.3],[4.3,.62,.96,1.05]];
+var bodyMesh=new THREE.Mesh(loftHalf(lower,3.4,28),bodyMat);car.add(bodyMesh);
+var glassMesh=new THREE.Mesh(loftHalf(green,3,24),glassMat);car.add(glassMesh);
+car.add(boxM(.55,4.55,-.88,.88,.17,.21,mat(0x16327f,{m:.4,r:.5})));
+car.add(boxM(1.3,4.1,.86,.94,.17,.3,mat(BODY_BLUE,{m:.4,r:.4})));
+car.add(boxM(.05,.2,-.72,.72,.35,.5,mat(0xaeb4bb,{m:.6,r:.4})));
+
+/* wheels */
+[[.96],[.96+2.92]].forEach(function(a){[-.81,.81].forEach(function(y){
+  car.add(cylY(.375,y-.1225,y+.1225,a[0],.375,mat(0x17171a,{r:.9,m:0})));
+  car.add(cylY(.255,y-.13,y+.13,a[0],.375,mat(0x8a8782,{m:.8,r:.35})));
+});});
+
+/* interior */
+var dark=function(){return mat(0x25262b,{r:.7,m:.1});};
+car.add(boxM(1.3,1.65,-.78,.78,.78,.98,dark()));
+car.add(boxM(1.55,1.58,-.3,.42,.88,1,mat(0x07090d,{r:.2,m:.5})));
+var sw=new THREE.Mesh(new THREE.TorusGeometry(.17,.016,10,32),dark());sw.position.copy(M(1.66,-.38,.93));sw.rotation.x=-.3;car.add(sw);
+[[-.62,-.12],[.12,.62]].forEach(function(r){
+  car.add(boxM(2.05,2.55,r[0],r[1],.54,.64,mat(0x34353b,{r:.8})));
+  car.add(boxM(2.45,2.58,r[0],r[1],.62,1.14,mat(0x34353b,{r:.8})));
+});
+car.add(boxM(1.75,3.1,-.1,.1,.56,.74,dark()));
+car.add(boxM(3.3,3.78,-.72,.72,.56,.66,mat(0x34353b,{r:.8})));
+car.add(boxM(3.72,3.84,-.72,.72,.64,1,mat(0x34353b,{r:.8})));
+
+/* clickable parts */
+var silver=function(){return mat(0xb9bec4,{m:.65,r:.35});};
+tankGroup("tank","x",.17,1.95,3.25,0,.32,function(){return mat(0xc77a2e,{m:.15,r:.4});});
+tankGroup("tank","y",.17,-.45,.45,3.45,.34,function(){return mat(0xc77a2e,{m:.15,r:.4});});
+tankGroup("tank","y",.15,-.38,.38,3.92,.62,function(){return mat(0xc77a2e,{m:.15,r:.4});});
+reg("battery",boxM(4.05,4.5,-.35,.35,.4,.78,silver()));
+reg("stack",boxM(.7,1.3,-.3,.3,.3,.6,mat(0x9aa4ae,{m:.7,r:.4})));
+reg("pcu",boxM(.95,1.32,-.28,.05,.62,.84,silver()));
+reg("conv",boxM(.72,.98,.1,.45,.62,.8,mat(0xa8b0b8,{m:.7,r:.35})));
+reg("air",boxM(.4,.68,.4,.65,.5,.75,mat(0x2a2b30,{r:.8,m:.1})));
+reg("rad",boxM(.18,.32,-.55,.55,.38,.76,mat(0x8c969f,{m:.6,r:.5})));
+var fl=cylY(.09,-.955,-.92,4.05,.86,mat(0x2f6bff,{m:.5,r:.25}));reg("filler",fl);
+reg("exhaust",cylX(.035,3.9,4.9,.42,.24,mat(0x6d737a,{m:.7,r:.4})));
+reg("motor",cylY(.14,-.2,.2,3.88,.34,mat(0x8f95a0,{m:.7,r:.35})));
+/* orange HV cables (decorative) */
+[[.75,1.3,.28,.8],[.9,1.4,-.1,.9]].forEach(function(c){car.add(cylX(.016,c[0],c[1],c[2],c[3],mat(0xff5a14,{r:.6,m:0})));});
+car.add(cylY(.016,-.6,.1,1.05,.88,mat(0xff5a14,{r:.6,m:0})));
+
+/* each part gets its own material instance so highlights are independent */
+pickables.forEach(function(m){m.material=m.material.clone();});
+var allMeshes=[];
+car.traverse(function(o){if(o.isMesh){allMeshes.push(o);o.material.userData.base=o.material.opacity;}});
+/* focus mode: when a part is selected, everything else fades back so the part is never hidden */
+function applyFocus(){
+  allMeshes.forEach(function(o){
+    var m=o.material,id=o.userData.part,f=1;
+    if(sel){f=(id===sel)?1:(id?0.28:0.1);}
+    var op=m.userData.base*f;
+    m.opacity=op;m.transparent=op<0.999;m.depthWrite=op>=0.999;m.needsUpdate=true;
+  });
+}
+
+/* ---------- Energy flows ---------- */
+var FLOWS=[
+ {k:"h2",col:0xffd166,pts:[[4.05,-.88,.86],[4,-.38,.62],[3.6,-.1,.45],[3.25,0,.32],[1.95,0,.32],[1.3,0,.45]]},
+ {k:"air",col:0x8ecbff,pts:[[0,.5,.5],[.4,.5,.62],[.68,.4,.55],[.9,.25,.45]]},
+ {k:"el",col:0xff7a45,pts:[[1,0,.55],[.85,.2,.7],[1.1,-.1,.8],[1.5,.3,.26],[3.7,.3,.26],[3.88,.15,.34]]},
+ {k:"w",col:0xb8f0e6,pts:[[1,0,.4],[1.5,.3,.24],[3,.42,.24],[4.9,.42,.24]]}
+];
+var DOT=(function(){var c=document.createElement("canvas");c.width=c.height=32;var x=c.getContext("2d");x.fillStyle="#fff";x.beginPath();x.arc(16,16,14,0,Math.PI*2);x.fill();return new THREE.CanvasTexture(c);})();
+var flowGroup=new THREE.Group();flowGroup.visible=false;scene.add(flowGroup);
+FLOWS.forEach(function(f){
+  f.v=f.pts.map(function(p){return M(p[0],p[1],p[2]);});
+  f.cum=[0];for(var i=1;i<f.v.length;i++)f.cum.push(f.cum[i-1]+f.v[i].distanceTo(f.v[i-1]));
+  f.len=f.cum[f.cum.length-1];f.n=Math.max(8,Math.round(f.len*5));
+  var lg=new THREE.BufferGeometry().setFromPoints(f.v);
+  var line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:f.col,transparent:true,opacity:.35,depthTest:false}));line.renderOrder=9;flowGroup.add(line);
+  var pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(f.n*3),3));
+  f.points=new THREE.Points(pg,new THREE.PointsMaterial({color:f.col,size:.1,map:DOT,alphaTest:.4,sizeAttenuation:true,transparent:true,opacity:.95,depthTest:false}));
+  f.points.renderOrder=10;f.points.frustumCulled=false;flowGroup.add(f.points);
+});
+function posAt(f,t){var d=t*f.len,i=1;while(i<f.cum.length-1&&f.cum[i]<d)i++;
+  var a=f.cum[i-1],b=f.cum[i],k=b>a?(d-a)/(b-a):0;return f.v[i-1].clone().lerp(f.v[i],k);}
+function updateFlows(time){
+  FLOWS.forEach(function(f){var arr=f.points.geometry.attributes.position.array;
+    for(var i=0;i<f.n;i++){var t=((time*0.00006*(f.k==="el"?2.2:1.2))+i/f.n)%1;var p=posAt(f,t);arr[i*3]=p.x;arr[i*3+1]=p.y;arr[i*3+2]=p.z;}
+    f.points.geometry.attributes.position.needsUpdate=true;});
+}
+
+/* ---------- Camera, controls ---------- */
+var controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;
+controls.minDistance=1.2;controls.maxDistance=9;controls.maxPolarAngle=Math.PI*.49;
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var VIEWS={
+ home:{t:[2.45,0,.6],c:[-1.9,4.3,2.5]},
+ tank:{t:[2.6,0,.4],c:[1.5,2.7,1.7]},
+ battery:{t:[4.25,0,.6],c:[6.1,2.3,1.9]},
+ stack:{t:[.95,.1,.55],c:[-.8,1.8,1.5]},
+ pcu:{t:[1.1,0,.75],c:[-.5,1.5,1.7]},
+ conv:{t:[.85,.25,.72],c:[-.3,1.5,1.4]},
+ air:{t:[.55,.5,.65],c:[-.6,1.7,1.2]},
+ rad:{t:[.25,0,.58],c:[-1.2,1.1,1.3]},
+ filler:{t:[4.05,-.9,.8],c:[4.7,-2.7,1.3]},
+ exhaust:{t:[4.3,.4,.3],c:[5.8,1.9,.8]},
+ motor:{t:[3.88,0,.4],c:[3.9,2.4,1.1]}
+};
+function setView(name,instant){
+  var v=VIEWS[name]||VIEWS.home,wide=camera.aspect<.9;
+  var tgt=M(v.t[0],v.t[1],v.t[2]),cp=M(v.c[0],v.c[1],v.c[2]);
+  if(wide){cp=tgt.clone().add(cp.clone().sub(tgt).multiplyScalar(1.25));}
+  if(instant){camera.position.copy(cp);controls.target.copy(tgt);controls.update();tw=null;return;}
+  tw={t0:performance.now(),ms:reduce?1:1000,fp:camera.position.clone(),ft:controls.target.clone(),tp:cp,tt:tgt};
+}
+var tw=null,lastInteract=performance.now();
+controls.addEventListener("start",function(){tw=null;lastInteract=performance.now();controls.autoRotate=false;});
+controls.addEventListener("end",function(){lastInteract=performance.now();});
+
+function resize(){
+  var w=Math.max(stage.clientWidth,10),h=Math.max(stage.clientHeight,10);
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=camera.aspect<.9?50:38;camera.updateProjectionMatrix();
+}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);window.addEventListener("resize",resize);
+resize();setView("home",true);
+
+/* ---------- UI ---------- */
+var lang=MX.lang,sel=null,flowOn=false,seeOn=false;
+var $=function(id){return document.getElementById(id);};
+var app=$("app"),panel=$("panel"),chipsEl=$("chips"),hotsEl=$("hots");
+var hotEls={};
+var ANCH={tank:[2.6,0,.5],battery:[4.28,0,.85],stack:[1,.3,.5],pcu:[1.15,-.1,.88],conv:[.85,.3,.84],air:[.54,.52,.78],rad:[.25,.4,.8],filler:[4.05,-.95,.95],exhaust:[4.7,.42,.3],motor:[3.88,.2,.45]};
+
+PARTS.forEach(function(p){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.style.setProperty("--c",p.c);b.dataset.id=p.id;
+  b.innerHTML='<span class="d"></span><span class="t"></span>';b.addEventListener("click",function(){select(p.id);});chipsEl.appendChild(b);
+  var h=document.createElement("button");h.type="button";h.className="hot";h.dataset.id=p.id;h.innerHTML='<i></i><span class="lbl"></span>';
+  h.addEventListener("click",function(){select(sel===p.id?null:p.id);});hotsEl.appendChild(h);hotEls[p.id]=h;
+});
+
+function L10(o){return o[lang];}
+function esc(s){s=String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  if(lang==="ar"){s=s.replace(/(\d+)\u2013(\d+)/g,"\u2066$1\u2013$2\u2069").replace(/2H\u2082 \+ O\u2082 \u2192 2H\u2082O/g,"\u20662H\u2082 + O\u2082 \u2192 2H\u2082O\u2069");}
+  return s;}
+function renderStatic(){
+  var u=UI[lang];
+  app.dir=lang==="ar"?"rtl":"ltr";app.lang=lang;
+  $("ttl").textContent=u.title;$("sub").textContent=u.sub;$("langBtn").textContent=u.lang;
+  $("flowBtn").textContent=u.flow;$("seeBtn").textContent=u.see;$("resetBtn").textContent=u.reset;$("hint").textContent=u.hint;
+  document.title=u.title;
+  PARTS.forEach(function(p){
+    chipsEl.querySelector('[data-id="'+p.id+'"] .t').textContent=L10(p.name);
+    hotEls[p.id].querySelector(".lbl").textContent=L10(p.name);hotEls[p.id].setAttribute("aria-label",L10(p.name));
+  });
+}
+function renderPanel(){
+  var u=UI[lang],html="",ar=lang==="ar"?"\u2190":"\u2192";
+  if(!sel){
+    html='<span class="tag">'+esc(u.introTag)+'</span><h2>'+esc(u.introH)+'</h2><p class="what">'+esc(u.introP)+'</p>'+
+      '<div class="flow"><em>H₂</em> + O₂ <em>'+ar+'</em> '+(lang==="ar"?"كهرباء":"electricity")+' <em>'+ar+'</em> '+(lang==="ar"?"حركة":"motion")+'</div>'+
+      '<div class="why"><h3>'+esc(u.legendH)+'</h3><div class="legend">'+
+      [["h2","#ffd166"],["air","#8ecbff"],["el","#ff7a45"],["w","#b8f0e6"]].map(function(x){return '<span style="--c:'+x[1]+'"><i></i>'+esc(u.lg[x[0]])+'</span>';}).join("")+
+      '</div></div>'+specHTML()+neomHTML()+'<div class="nav"><button class="pill" type="button" data-go="first">'+esc(u.next)+' ›</button></div><p class="note">'+esc(u.note)+'</p>';
+  }else{
+    var p=BYID[sel];
+    html='<span class="tag" style="--c:'+p.c+'">'+esc(L10(p.tag))+'</span><h2>'+esc(L10(p.name))+'</h2><p class="what">'+esc(L10(p.what))+'</p>'+
+      '<div class="why">'+p.why.map(function(w){return '<div><h3>'+esc(L10(w.q))+'</h3><p>'+esc(L10(w.a))+'</p></div>';}).join("")+'</div>'+
+      '<dl class="facts">'+p.facts.map(function(f){return '<div><dt>'+esc(L10(f.k))+'</dt><dd>'+esc(L10(f.v))+'</dd></div>';}).join("")+'</dl>'+
+      '<div class="nav"><button class="pill" type="button" data-go="prev">‹ '+esc(u.prev)+'</button><button class="pill" type="button" data-go="home">'+esc(u.overview)+'</button><button class="pill" type="button" data-go="next">'+esc(u.next)+' ›</button></div><p class="note">'+esc(u.note)+'</p>';
+  }
+  panel.innerHTML=html;panel.scrollTop=0;
+}
+panel.addEventListener("click",function(e){
+  var b=e.target.closest("[data-go]");if(!b)return;
+  var i=sel?PARTS.findIndex(function(p){return p.id===sel;}):-1,g=b.dataset.go;
+  if(g==="first")select(PARTS[0].id);
+  else if(g==="home")select(null);
+  else if(g==="next")select(PARTS[(i+1)%PARTS.length].id);
+  else if(g==="prev")select(PARTS[(i-1+PARTS.length)%PARTS.length].id);
+});
+function select(id){
+  sel=id;applyFocus();lastInteract=performance.now();controls.autoRotate=false;
+  chipsEl.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.id===id));});
+  Object.keys(hotEls).forEach(function(k){hotEls[k].setAttribute("aria-pressed",String(k===id));});
+  if(id){var c=chipsEl.querySelector('[data-id="'+id+'"]');if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest",inline:"center"});}
+  renderPanel();setView(id||"home");
+}
+$("langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";renderStatic();renderPanel();});
+$("flowBtn").addEventListener("click",function(){flowOn=!flowOn;flowGroup.visible=flowOn;this.setAttribute("aria-pressed",String(flowOn));});
+$("seeBtn").addEventListener("click",function(){
+  seeOn=!seeOn;this.setAttribute("aria-pressed",String(seeOn));
+  bodyMat.userData.base=seeOn?.22:1;applyFocus();
+});
+$("resetBtn").addEventListener("click",function(){select(null);});
+
+/* picking: tap without dragging */
+var down=null,ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+canvas.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY};});
+canvas.addEventListener("pointerup",function(e){
+  if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){down=null;return;}down=null;
+  var r=canvas.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);var hit=ray.intersectObjects(pickables,false)[0];
+  select(hit?hit.object.userData.part:null);
+});
+
+/* ---------- Loop ---------- */
+var tmp=new THREE.Vector3();
+function frame(now){
+  requestAnimationFrame(frame);
+  if(tw){var k=Math.min(1,(now-tw.t0)/tw.ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    camera.position.lerpVectors(tw.fp,tw.tp,e);controls.target.lerpVectors(tw.ft,tw.tt,e);if(k>=1)tw=null;}
+  if(!sel&&!tw&&!reduce&&now-lastInteract>6000)controls.autoRotate=true;
+  if(sel&&now-lastInteract>90000)select(null);
+  controls.autoRotateSpeed=.8;controls.update();
+  var pulse=.35+.25*Math.sin(now/260);
+  PARTS.forEach(function(p){var on=p.id===sel;parts[p.id].meshes.forEach(function(m){
+    if(on){m.material.emissive.copy(parts[p.id].color);m.material.emissiveIntensity=pulse;}else{m.material.emissiveIntensity=0;}});});
+  if(flowOn)updateFlows(now);
+  var w=stage.clientWidth,h=stage.clientHeight;
+  PARTS.forEach(function(p){var a=ANCH[p.id];tmp.copy(M(a[0],a[1],a[2])).project(camera);var el=hotEls[p.id];
+    if(tmp.z>1||tmp.z<-1){el.style.display="none";}else{el.style.display="";el.style.left=((tmp.x*.5+.5)*w)+"px";el.style.top=((-tmp.y*.5+.5)*h)+"px";}});
+  renderer.render(scene,camera);
+}
+
+/* ===== Mishkat Explorers layer: specs, NEOM link, attract, age gate, kids journey ===== */
+var SPECS=[[{ar:"المدى",en:"Range"},{ar:"≈ 650 كم",en:"≈ 650 km"}],[{ar:"الخزان الممتلئ",en:"Full tank"},{ar:"≈ 5.6 كجم هيدروجين",en:"≈ 5.6 kg hydrogen"}],[{ar:"ضغط الخزانات",en:"Tank pressure"},{ar:"700 بار",en:"700 bar"}],[{ar:"زمن التعبئة",en:"Refuelling"},{ar:"≈ 3–5 دقائق",en:"≈ 3–5 min"}],[{ar:"قدرة خلايا الوقود",en:"Fuel cell output"},{ar:"≈ 128 ك.و",en:"≈ 128 kW"}],[{ar:"قدرة المحرك",en:"Motor power"},{ar:"≈ 134 ك.و",en:"≈ 134 kW"}]];
+function specHTML(){var ar=lang==="ar";return '<div class="spec"><h3>'+(ar?"المواصفات الأساسية":"Key specifications")+'</h3><dl class="facts">'+SPECS.map(function(s){return '<div><dt>'+esc(L10(s[0]))+'</dt><dd>'+esc(L10(s[1]))+'</dd></div>';}).join("")+'</dl><p class="verify" style="margin-top:8px">'+(ar?"تراجع مع المواصفات الرسمية لتويوتا قبل النشر.":"To be checked against Toyota's official specifications before publishing.")+'</p></div>';}
+function neomHTML(){var ar=lang==="ar";return '<div class="neom"><h3>'+(ar?"من أين يأتي هيدروجين هذه السيارة في المملكة؟":"Where would this car's hydrogen come from in the Kingdom?")+'</h3><p>'+(ar?"من محطة نيوم للهيدروجين الأخضر، أكبر محطة تعمل في متتبع الطاقة المتجددة: 2.2 جيجاواط من الشمس و1.6 جيجاواط من الرياح تصنع الهيدروجين من الماء دون حرق أي وقود.":"From the NEOM Green Hydrogen plant, the largest operating station in the Renewables Tracker: 2.2 GW of solar and 1.6 GW of wind make hydrogen from water without burning any fuel.")+'</p></div>';}
+var KS=[
+ {v:"home",t:['هذه سيارة <b class="h">ميراي</b>. لا تحرق البنزين أبدا! خمن: <b>ماذا يخرج من عادمها؟</b>','This is a <b class="h">Mirai</b> car. It never burns petrol! Guess: <b>what comes out of its exhaust?</b>'],q:1},
+ {v:"tank",p:"tank",t:['رحلتنا تبدأ هنا! جزيء <b class="h">الهيدروجين</b> ينتظر في هذه الخزانات المضغوطة بقوة تعادل 700 مرة ضغط الهواء حولنا.','Our journey starts here! A <b class="h">hydrogen</b> molecule waits in these tanks, squeezed 700 times harder than the air around us.']},
+ {v:"air",p:"air",t:['في المقدمة تتنفس السيارة <b>الهواء</b>، فيدخل <b>الأكسجين</b> بعد أن ينظفه هذا المرشح من الغبار.','At the front the car breathes in <b>air</b>, and <b>oxygen</b> comes in after this filter cleans out the dust.']},
+ {v:"stack",p:"stack",t:['هنا يلتقي <b class="h">الهيدروجين</b> مع <b>الأكسجين</b> داخل خلايا الوقود، فتولد <b class="h">الكهرباء</b>! مئات الخلايا الرقيقة مثل صفحات كتاب.','Here <b class="h">hydrogen</b> meets <b>oxygen</b> inside the fuel cells, and they make <b class="h">electricity</b>! Hundreds of thin cells, like the pages of a book.']},
+ {v:"motor",p:"motor",t:['تسري الكهرباء إلى <b>المحرك</b> فتدور العجلات، وتنطلق السيارة بهدوء.','Electricity flows to the <b>motor</b>, the wheels turn, and the car glides off quietly.']},
+ {v:"exhaust",p:"exhaust",t:['وفي النهاية يخرج من العادم... <b>قطرة ماء</b>! لا دخان ولا رائحة.','And at the end, out of the exhaust comes... <b>a drop of water</b>! No smoke and no smell.']},
+ {v:"home",t:['ومن أين يأتي الهيدروجين في المملكة؟ من <b class="h">نيوم</b>! هناك تصنعه طاقة <b class="h">الشمس</b> و<b>الرياح</b> من الماء.','And where does hydrogen come from in the Kingdom? From <b class="h">NEOM</b>! There, <b class="h">sun</b> and <b>wind</b> power make it from water.'],end:1}
+];
+var TT=function(a,e){return lang==="en"?e:a},KT=function(s){return s.t[lang==="en"?1:0]},SAMI=function(){return TT("سامي","Sami")};
+var kStep=0,kT=null;
+function kids(){var s=KS[kStep],b=$("kB");flowOn=kStep>0;flowGroup.visible=flowOn;
+ select(s.p||null);if(!s.p)setView(s.v);
+ var dots='<div class="steps" aria-hidden="true">'+KS.map(function(_,i){return '<i class="'+(i<=kStep?"on":"")+'"></i>';}).join("")+'</div>';
+ if(s.q){b.innerHTML='<span class="who">'+SAMI()+'</span><div>'+KT(s)+'</div><div class="choices">'+[[TT("دخان أسود","Black smoke"),0],[TT("ماء","Water"),1],[TT("هواء ساخن","Hot air"),0],[TT("لا شيء","Nothing"),0]].map(function(c,i){return '<button class="pill" type="button" data-a="'+c[1]+'">'+c[0]+'</button>';}).join("")+'</div>'+dots;
+  b.querySelectorAll("[data-a]").forEach(function(x){x.onclick=function(){var ok=x.dataset.a==="1";b.innerHTML='<span class="who">'+SAMI()+'</span><div>'+(ok?TT('صح! أحسنت.','Right! Well done.'):TT('قريب! الجواب هو <b>الماء</b>.','Close! The answer is <b>water</b>.'))+' '+TT('هذه السيارة لا يخرج منها إلا <b>الماء</b>. تعال نتبع جزيء الهيدروجين لنعرف كيف!','Only <b>water</b> comes out of this car. Come and follow a hydrogen molecule to find out how!')+'</div><div class="choices"><button class="pill go" type="button" id="kN">'+TT('يلا نبدأ الرحلة','Start the journey')+'</button></div>'+dots;$("kN").onclick=function(){kStep=1;kids();};};});return;}
+ b.innerHTML='<span class="who">'+SAMI()+'</span><div>'+KT(s)+'</div><div class="choices">'+(s.end?'<button class="pill go" type="button" id="kE">'+TT("انتهيت","I'm done")+'</button><button class="pill" type="button" id="kR">'+TT("من البداية","Start again")+'</button>':'<button class="pill go" type="button" id="kN">'+TT("التالي","Next")+'</button>')+'</div>'+dots;
+ if(s.end){$("kE").onclick=kEnd;$("kR").onclick=function(){kStep=0;kids();};}else $("kN").onclick=function(){kStep++;kids();};
+}
+function kEnd(){var b=$("kB");flowOn=false;flowGroup.visible=false;select(null);b.innerHTML='<span class="who">'+SAMI()+'</span><div>'+TT('شكرا لأنك رافقت جزيء الهيدروجين معي! تذكر: الهيدروجين مع الأكسجين يصنعان الكهرباء والماء. هل تستطيع أن تركب السيارة بنفسك؟ جرب <b>التحديات</b>!','Thanks for following the hydrogen molecule with me! Remember: hydrogen and oxygen make electricity and water. Can you build the car yourself? Try the <b>Challenges</b>!')+'</div><div class="choices"><button class="pill go" type="button" id="kG">'+TT("التحديات","Challenges")+'</button><button class="pill" type="button" id="kR">'+TT("من البداية","Start again")+'</button></div>';$("kG").onclick=function(){MX.openGames()};$("kR").onclick=function(){clearTimeout(kT);kStep=0;kids();};clearTimeout(kT);kT=setTimeout(function(){if(app.classList.contains("kids"))screen("attract");},20000);}
+function screen(id){
+ $("attract").classList.toggle("on",id==="attract");$("age").classList.toggle("on",id==="age");
+ app.classList.toggle("kids",id==="kids");clearTimeout(kT);
+ if(id==="kids"){kStep=0;kids();resize();}
+ else if(id==="adults"){flowOn=false;flowGroup.visible=false;$("flowBtn").setAttribute("aria-pressed","false");select(null);resize();}
+ if(id==="kids"||id==="adults")MX.enter(id);MX.refreshCorner&&MX.refreshCorner();
+}
+$("attract").addEventListener("click",function(){MX.setLang(MX.startLang());screen("age");});
+$("goKids").addEventListener("click",function(){screen("kids");});
+$("goAdults").addEventListener("click",function(){screen("adults");});
+$("ageBtn").addEventListener("click",function(){screen("age");});
+$("howBtn").addEventListener("click",function(){$("how").classList.add("on");});
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){b.closest(".modal").classList.remove("on");});});
+document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("on");});});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".modal.on").forEach(function(m){m.classList.remove("on");});});
+var lp;$("logo").addEventListener("pointerdown",function(){lp=setTimeout(function(){$("staffPre").textContent="parts: "+PARTS.length+"\nthree.js 0.128.0 (jsDelivr)\nspecs: Toyota Mirai 2nd gen, published figures, to be verified\nkids steps: "+KS.length;$("staff").classList.add("on");},1500);});
+["pointerup","pointerleave"].forEach(function(t){$("logo").addEventListener(t,function(){clearTimeout(lp);});});
+var idleT;function poke(){clearTimeout(idleT);idleT=setTimeout(function(){document.querySelectorAll(".modal.on").forEach(function(m){m.classList.remove("on");});screen("attract");},120000);}
+["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,poke);});poke();
+function dirs(){["attract","age","how","staff"].forEach(function(id){var n=$(id);n.dir=lang==="en"?"ltr":"rtl";n.lang=lang})}
+MX.init({id:"hydrogen",header:"#app>header",before:"#howBtn",title:{ar:"رحلة جزيء الهيدروجين",en:"The journey of a hydrogen molecule"},games:window.MX_GAMES,
+ cornerVisible:function(){return $("attract").classList.contains("on")||$("age").classList.contains("on")},
+ tour:{kids:[
+  {sel:"#stage",t:{ar:"السيارة",en:"The car"},d:{ar:"هذه سيارة ميراي التي تعمل بالهيدروجين. اسحب لتديرها.",en:"This is the Mirai, a car that runs on hydrogen. Drag to turn it."}},
+  {sel:"#kB",t:{ar:"سامي يرافقك",en:"Sami is your guide"},d:{ar:"اقرأ كلام سامي ثم المس التالي لتتبع جزيء الهيدروجين.",en:"Read what Sami says, then tap Next to follow the hydrogen molecule."}},
+  {sel:"[data-a=games]",t:{ar:"التحديات",en:"Challenges"},d:{ar:"ركب السيارة بنفسك، واكتشف الهيدروجين الأخضر.",en:"Build the car yourself, and find out about green hydrogen."}},
+  {sel:"[data-a=qr]",t:{ar:"خذ التجربة معك",en:"Take it home"},d:{ar:"امسح الرمز بجوالك لتكمل من البيت.",en:"Scan the code with your phone to carry on at home."}}],
+ adults:[
+  {sel:"#stage",t:{ar:"المجسم ثلاثي الأبعاد",en:"The 3D model"},d:{ar:"اسحب لتدير السيارة، وقرب بإصبعين. المس أي نقطة مضيئة لتعرف القطعة.",en:"Drag to turn the car and pinch to zoom. Tap any glowing dot to learn about that part."}},
+  {sel:".tools",t:{ar:"أدوات العرض",en:"View tools"},d:{ar:"شغل تدفق الطاقة لترى الهيدروجين والهواء والكهرباء والماء تتحرك، أو اجعل الهيكل شفافا.",en:"Turn on energy flow to watch hydrogen, air, electricity and water move, or make the body see-through."}},
+  {sel:"#panel",t:{ar:"لوحة الشرح",en:"The explainer"},d:{ar:"هنا تقرأ ماذا تفعل كل قطعة ولماذا صممت هكذا.",en:"Read here what each part does and why it is designed that way."}},
+  {sel:"[data-a=games]",t:{ar:"التحديات",en:"Challenges"},d:{ar:"اختبر ما تعلمته في لعبتين قصيرتين.",en:"Test what you learned in two short games."}}]}});
+MX.onLang(function(l){lang=l;dirs();renderStatic();renderPanel();if(app.classList.contains("kids"))kids()});
+dirs();renderStatic();renderPanel();select(null);requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

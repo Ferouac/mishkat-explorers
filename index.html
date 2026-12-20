@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مستكشفات مشكاة · Mishkat Explorers</title>
+<style>html[data-theme=light] body{background:radial-gradient(1200px 800px at 62% 20%,#ffffff,#dbe8f5 70%) fixed}html[data-theme=light] .card{background:#fff}html[data-theme=light] .tag{color:#0b2342}</style>
+<meta name="description" content="Mishkat interactive explorers: the sun over the Kingdom now, the Kingdom's energy across time, and the journey of a hydrogen molecule.">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#071427;--ink:#edf3fb;--muted:#a7bbd2;--line:#1f3b5e;--orange:#f7682a;--amber:#f7a83a;--blue:#22b6f2;--gold:#ffd27a;
+--g-card:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 50%,rgba(255,255,255,.07));
+--g-bd:rgba(255,255,255,.17);--g-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 26px rgba(0,8,24,.22);
+--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 800px at 62% 20%,#0e2f52,#061525 70%) fixed,var(--bg);color:var(--ink);font-family:"Helvetica Neue LT Arabic","IBM Plex Sans Arabic","Helvetica Neue",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header img{height:56px}
+.lang{display:inline-flex;border:1px solid var(--g-bd);border-radius:999px;overflow:hidden;background:var(--g-card);box-shadow:var(--g-sh)}
+.lang button{border:0;background:none;color:var(--muted);font:700 15px inherit;font-family:inherit;padding:9px 16px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:#071427;background:var(--amber)}
+.hero{padding:48px 0 32px}
+.eyebrow{color:var(--amber);font-weight:700;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.2;margin:0 0 14px}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:720px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:24px;background:var(--g-card);border:1px solid var(--g-bd);box-shadow:var(--g-sh);color:inherit;text-decoration:none;transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(255,255,255,.35);outline:none}
+.icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center}
+.sun .icon{background:radial-gradient(circle at 50% 40%,#ffe2a6,var(--amber) 70%)}
+.energy .icon{background:radial-gradient(circle at 50% 40%,#ffb08a,var(--orange) 72%)}
+.hydrogen .icon{background:radial-gradient(circle at 50% 40%,#9fdcff,#1f6fae 72%)}
+.card h2{font-size:24px;line-height:1.3;margin:0}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tag{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid var(--g-bd);color:var(--ink)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700;font-size:17px;padding:0 22px}
+.hydrogen .go{background:#1f6fae}
+footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="/logo.png" alt="مشكاة · Mishkat">
+<div id="hubBar"></div>
+</header>
+
+<section class="hero">
+<p class="eyebrow" data-ar="مستكشفات مشكاة التفاعلية" data-en="Mishkat Interactive Explorers">مستكشفات مشكاة التفاعلية</p>
+<h1 data-ar="الطاقة بين يديك، من أي مكان" data-en="Energy in your hands, from anywhere">الطاقة بين يديك، من أي مكان</h1>
+<p class="lead" data-ar="تجارب قصيرة تفتحها من جوالك أو حاسبك. اختر تجربة، ثم اختر عمرك: مسار قصصي لمن هم أقل من 15 سنة، واستكشاف حر لمن هم 15 سنة وأكثر. وفي كل تجربة تحديات تلعبها." data-en="Short experiences you can open on your phone or computer. Pick one, then pick your age: a guided story for under 15, and free exploration for 15 and over. Each one has challenges to play.">تجارب قصيرة تفتحها من جوالك أو حاسبك. اختر تجربة، ثم اختر عمرك: مسار قصصي لمن هم أقل من 15 سنة، واستكشاف حر لمن هم 15 سنة وأكثر. وفي كل تجربة تحديات تلعبها.</p>
+</section>
+
+<main class="grid">
+<a class="card sun" href="/sun/">
+<span class="icon" aria-hidden="true"><svg width="34" viewBox="0 0 24 24" fill="none" stroke="#071427" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></span>
+<h2 data-ar="أين الشمس الآن؟" data-en="Where is the sun right now?">أين الشمس الآن؟</h2>
+<p data-ar="قوة الشمس فوق المملكة في هذه اللحظة، بمصابيح وهواتف تستطيع تخيلها، وخريطة لمحطات الطاقة الشمسية." data-en="How strong the sun is over the Kingdom right now, in bulbs and phones you can picture, plus a map of its solar plants.">قوة الشمس فوق المملكة في هذه اللحظة، بمصابيح وهواتف تستطيع تخيلها، وخريطة لمحطات الطاقة الشمسية.</p>
+<div class="tags"><span class="tag" data-ar="بيانات مباشرة" data-en="Live data">بيانات مباشرة</span><span class="tag" data-ar="3 إلى 5 دقائق" data-en="3 to 5 min">3 إلى 5 دقائق</span></div>
+<span class="go" data-ar="ابدأ" data-en="Start">ابدأ</span>
+</a>
+
+<a class="card energy" href="/energy/">
+<span class="icon" aria-hidden="true"><svg width="34" viewBox="0 0 24 24" fill="none" stroke="#071427" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 17l4-6 4 3 6-8"/></svg></span>
+<h2 data-ar="طاقة المملكة عبر الزمن" data-en="The Kingdom's energy across time">طاقة المملكة عبر الزمن</h2>
+<p data-ar="آلة زمن عبر أكثر من 20 سنة من إنتاج النفط، ونمو الطاقة المتجددة بجانبه." data-en="A time machine through more than 20 years of oil output, and the renewables growing beside it.">آلة زمن عبر أكثر من 20 سنة من إنتاج النفط، ونمو الطاقة المتجددة بجانبه.</p>
+<div class="tags"><span class="tag" data-ar="بيانات كابسارك" data-en="KAPSARC data">بيانات كابسارك</span><span class="tag" data-ar="3 إلى 5 دقائق" data-en="3 to 5 min">3 إلى 5 دقائق</span></div>
+<span class="go" data-ar="ابدأ" data-en="Start">ابدأ</span>
+</a>
+
+<a class="card hydrogen" href="/hydrogen/">
+<span class="icon" aria-hidden="true"><svg width="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z"/></svg></span>
+<h2 data-ar="رحلة جزيء الهيدروجين" data-en="The journey of a hydrogen molecule">رحلة جزيء الهيدروجين</h2>
+<p data-ar="تابع جزيء هيدروجين داخل سيارة تويوتا ميراي، من الخزان حتى قطرة الماء التي تخرج من العادم." data-en="Follow a hydrogen molecule through a Toyota Mirai, from the tank to the drop of water at the exhaust.">تابع جزيء هيدروجين داخل سيارة تويوتا ميراي، من الخزان حتى قطرة الماء التي تخرج من العادم.</p>
+<div class="tags"><span class="tag" data-ar="مجسم ثلاثي الأبعاد" data-en="3D model">مجسم ثلاثي الأبعاد</span><span class="tag" data-ar="4 إلى 6 دقائق" data-en="4 to 6 min">4 إلى 6 دقائق</span></div>
+<span class="go" data-ar="ابدأ" data-en="Start">ابدأ</span>
+</a>
+</main>
+
+<footer data-ar="مركز مشكاة التفاعلي للطاقة الذرية والمتجددة" data-en="Mishkat Interactive Center for Atomic and Renewable Energy">مركز مشكاة التفاعلي للطاقة الذرية والمتجددة</footer>
+</div>
+<script src="/kit.js"></script>
+<script>
+MX.init({id:"hub",title:{ar:"مستكشفات مشكاة",en:"Mishkat Explorers"},cornerVisible:function(){return false}});
+(function(){var bar=document.getElementById("mxCorner").firstChild;document.getElementById("hubBar").appendChild(bar);
+function links(){document.querySelectorAll("a.card").forEach(function(a){a.href=a.getAttribute("href").split("?")[0]+"?lang="+MX.lang})}
+MX.onLang(links);links();document.title=MX.t("مستكشفات مشكاة","Mishkat Explorers")+" · "+MX.t("Mishkat Explorers","مستكشفات مشكاة")})();
+</script>
+</body>
+</html>
