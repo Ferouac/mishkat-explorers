@@ -25,6 +25,20 @@ html[data-theme=light] .bg-gauge{background:#e3ecf6}
 .bg-gauge s{position:absolute;top:-4px;bottom:-4px;left:50%;width:3px;background:#ffd27a}
 .bg-city{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.bg-city svg{width:30px;height:30px}
 .bg-msg{font-size:17px;line-height:1.6;min-height:2em}.bg-msg b{color:var(--ktext)}
+.bg-b[disabled]{opacity:1}.bg-b:hover{border-color:rgba(255,210,122,.6)}
+.bg-b .plus{font:700 13px var(--font);color:#1b1204;background:#ffd27a;border-radius:999px;padding:2px 10px;margin-top:2px}
+.bg-step{font-size:16px;line-height:1.6;margin:0 0 10px}.bg-step b{color:var(--ktext)}
+.bg-slots{display:flex;gap:10px;justify-content:center;margin:0 0 12px}
+.bg-slot{width:58px;height:58px;border-radius:18px;border:2px dashed rgba(255,255,255,.35);display:grid;place-items:center;background:none;padding:0;cursor:pointer;position:relative}
+html[data-theme=light] .bg-slot{border-color:rgba(11,35,66,.35)}
+.bg-slot.on{border-style:solid;border-color:transparent}.bg-slot.on svg{width:34px;height:34px}
+.bg-slot.on::after{content:"×";position:absolute;top:-8px;inset-inline-end:-8px;width:22px;height:22px;border-radius:50%;background:#0b2342;color:#fff;font:700 15px/22px var(--font);border:2px solid #fff}
+.bg-slots.shake{animation:bgshake .45s}@keyframes bgshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.bg-need{display:grid;gap:8px;margin:4px 0 6px}.bg-need div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
+html[data-theme=light] .bg-need div{background:#eef3f9}
+.bg-need .ok{color:#3fbf6a;font-weight:700}.bg-need .no{color:#ff7b6b;font-weight:700}.bg-need span{direction:ltr;unicode-bidi:isolate}
+.bg-goals{display:grid;gap:6px;font-size:15px}.bg-goals div{display:flex;gap:8px;align-items:center}.bg-goals i{font-style:normal;font-weight:700;width:22px;text-align:center}
+.gw.busy{pointer-events:none}
 `;
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var COL={sol:"#ffb23c",win:"#22b6f2",bat:"#3fbf6a",gas:"#8a93a0"};
@@ -51,13 +65,18 @@ function grid(body,api){
   return '<div class="bg-row"><b>☀ '+T("نهار","Day")+'</b>'+tr(r.day,r.d.day)+'</div><div class="bg-row"><b>☾ '+T("ليل","Night")+'</b>'+tr(r.night,r.d.night)+'</div>'}
  function city(r){var n=12,dl=r.okDay?n:Math.floor(n*((r.day.sol+r.day.win+r.day.gas)/r.d.day)),nl=r.okNight?n:Math.floor(n*((r.night.win+r.night.bat+r.night.gas)/r.d.night));
   return '<div class="bg-city" aria-label="'+T("بيوت النهار","Daytime homes")+'">'+Array.from({length:n},function(_,i){return house(i<dl,false)}).join("")+'</div><div class="bg-city" aria-label="'+T("بيوت الليل","Night-time homes")+'">'+Array.from({length:n},function(_,i){return house(i<nl,true)}).join("")+'</div>'}
- function draw(){var y=YEARS[turn],r=sim(turn),left=PTS-added.length;
-  body.innerHTML='<div class="gw"><div class="gtop"><span class="gpill">'+T("السنة","Year")+' <b>'+y+'</b></span><span class="gpill">'+T("مشاريع متبقية","Projects left")+' <b>'+left+'</b></span><span class="gpill">'+T("الطاقة المتجددة","Renewables")+' <b>'+Math.round(r.share*100)+'%</b></span></div>'+
-  '<div class="bg-grid"><div class="gcard"><div class="bg-build">'+["sol","win","bat","gas"].map(function(k){return '<button class="bg-b" data-k="'+k+'"'+(left?"":" disabled")+'><span class="ic" style="background:'+COL[k]+'">'+IC[k]+'</span><b>'+MX.L({ar:NAME[k][0],en:NAME[k][1]})+'</b><small>'+MX.L({ar:DESC[k][0],en:DESC[k][1]})+'</small><span class="cnt">× '+have[k]+'</span></button>'}).join("")+'</div><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="gsec" id="bgU"'+(added.length?"":" disabled")+'>'+T("تراجع","Undo")+'</button><button class="gbig" id="bgRun">'+(y===2030?T("شغل سنة 2030","Run 2030"):T("شغل السنة","Run the year"))+'</button></div></div>'+
-  '<div class="gcard bg-bars"><div class="bg-msg" id="bgMsg">'+msg(r)+'</div>'+bars(r)+'<div class="bg-leg"><span><i style="background:'+COL.sol+'"></i>'+T("شمس","Sun")+'</span><span><i style="background:'+COL.win+'"></i>'+T("رياح","Wind")+'</span><span><i style="background:'+COL.bat+'"></i>'+T("بطارية","Battery")+'</span><span><i style="background:'+COL.gas+'"></i>'+T("غاز","Gas")+'</span><span><i style="background:#fff;width:4px"></i>'+T("حاجة البيوت","What homes need")+'</span></div>'+
-  '<div><small style="color:var(--muted)">'+T("الهدف 50% متجددة في 2030","Goal: 50% renewable in 2030")+'</small><div class="bg-gauge"><i style="width:'+(r.share*100)+'%"></i><s></s></div></div>'+city(r)+'</div></div></div>';
-  body.querySelectorAll(".bg-b").forEach(function(b){b.onclick=function(){if(added.length>=PTS)return;var k=b.dataset.k;have[k]++;added.push(k);draw()}});
-  body.querySelector("#bgU").onclick=function(){var k=added.pop();if(k){have[k]--;draw()}};
+ function draw(){var y=YEARS[turn],r=sim(turn),left=PTS-added.length,lit=r.okDay&&r.okNight,p=Math.round(r.share*100);
+  var dayHave=Math.round(r.day.sol+r.day.win+r.day.gas),nightHave=Math.round(r.night.win+r.night.bat+r.night.gas);
+  var slots=[0,1,2].map(function(i){var k=added[i];return k?'<button class="bg-slot on" data-i="'+i+'" style="background:'+COL[k]+'" aria-label="'+T("إزالة","Remove")+'">'+IC[k]+'</button>':'<button class="bg-slot" data-i="'+i+'" aria-label="'+T("مكان فارغ","Empty slot")+'"></button>'}).join("");
+  var step=left?T("<b>1.</b> اختر <b>"+left+"</b> "+(left===1?"مشروعا":"مشاريع")+" من البطاقات. <b>2.</b> اضغط <b>شغل السنة</b>.","<b>1.</b> Tap <b>"+left+"</b> more "+(left===1?"project":"projects")+" below. <b>2.</b> Press <b>Run the year</b>."):T("اخترت 3 مشاريع. اضغط <b>شغل السنة</b>، أو المس مشروعا في الأعلى لتغييره.","You picked 3 projects. Press <b>Run the year</b>, or tap a project above to swap it.");
+  body.innerHTML='<div class="gw"><div class="gtop"><span class="gpill">'+T("السنة","Year")+' <b>'+y+'</b></span><span class="gpill">'+T("الطاقة المتجددة","Renewables")+' <b>'+p+'%</b></span><span class="gpill">'+T("الهدف","Goal")+' <b>50%</b> '+T("في 2030","by 2030")+'</span></div>'+
+  '<div class="bg-grid"><div class="gcard"><p class="bg-step">'+step+'</p><div class="bg-slots" id="bgSlots">'+slots+'</div><div class="bg-build">'+["sol","win","bat","gas"].map(function(k){return '<button class="bg-b" data-k="'+k+'"><span class="ic" style="background:'+COL[k]+'">'+IC[k]+'</span><b>'+MX.L({ar:NAME[k][0],en:NAME[k][1]})+'</b><small>'+MX.L({ar:DESC[k][0],en:DESC[k][1]})+'</small><span class="cnt">'+T("لديك","You have")+' '+have[k]+'</span><span class="plus">+ '+T("أضف","Add")+'</span></button>'}).join("")+'</div><div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="gbig" id="bgRun">'+(y===2030?T("شغل سنة 2030","Run 2030"):T("شغل السنة","Run the year"))+'</button></div></div>'+
+  '<div class="gcard bg-bars"><div class="bg-msg" id="bgMsg">'+msg(r)+'</div>'+
+  '<div class="bg-need"><div><b>☀ '+T("النهار","Daytime")+'</b><span>'+dayHave+' / '+r.d.day+'</span><em class="'+(r.okDay?"ok":"no")+'" style="font-style:normal">'+(r.okDay?T("يكفي ✓","Enough ✓"):T("لا يكفي ✗","Not enough ✗"))+'</em></div><div><b>☾ '+T("الليل","Night")+'</b><span>'+nightHave+' / '+r.d.night+'</span><em class="'+(r.okNight?"ok":"no")+'" style="font-style:normal">'+(r.okNight?T("يكفي ✓","Enough ✓"):T("لا يكفي ✗","Not enough ✗"))+'</em></div></div>'+
+  bars(r)+'<div class="bg-leg"><span><i style="background:'+COL.sol+'"></i>'+T("شمس","Sun")+'</span><span><i style="background:'+COL.win+'"></i>'+T("رياح","Wind")+'</span><span><i style="background:'+COL.bat+'"></i>'+T("بطارية","Battery")+'</span><span><i style="background:'+COL.gas+'"></i>'+T("غاز","Gas")+'</span><span><i style="background:#fff;width:4px;outline:1px solid #888"></i>'+T("حاجة البيوت","What homes need")+'</span></div>'+
+  '<div><small style="color:var(--muted)">'+T("الطاقة المتجددة: "+p+"% من 50% المطلوبة","Renewables: "+p+"% of the 50% goal")+'</small><div class="bg-gauge"><i style="width:'+Math.min(100,r.share*100)+'%"></i><s></s></div></div>'+city(r)+'</div></div></div>';
+  body.querySelectorAll(".bg-b").forEach(function(b){b.onclick=function(){if(added.length>=PTS){var sl=body.querySelector("#bgSlots");sl.classList.remove("shake");void sl.offsetWidth;sl.classList.add("shake");MX.toast(T("لديك 3 مشاريع فقط كل سنة. المس مشروعا في الأعلى لإزالته، أو اضغط شغل السنة.","You get 3 projects a year. Tap one above to remove it, or press Run the year."));return}var k=b.dataset.k;have[k]++;added.push(k);draw()}});
+  body.querySelectorAll(".bg-slot.on").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,k=added[i];added.splice(i,1);have[k]--;draw()}});
   body.querySelector("#bgRun").onclick=function(){run(r)}}
  function msg(r){if(!r.okNight&&!r.okDay)return T("<b>انتبه!</b> بعض البيوت ستبقى مظلمة في النهار والليل.","<b>Careful!</b> Some homes will be dark by day and by night.");
   if(!r.okDay)return T("<b>انتبه!</b> كهرباء النهار لا تكفي كل البيوت.","<b>Careful!</b> Daytime power is not enough for every home.");
@@ -65,8 +84,8 @@ function grid(body,api){
   return T("كل البيوت مضاءة. الخط الأبيض هو ما تحتاجه البيوت.","Every home is lit. The white line is what homes need.")}
  function run(r){if(!r.okDay||!r.okNight)black++;lastRes=r;
   var m=body.querySelector("#bgMsg");m.innerHTML=(r.okDay&&r.okNight?T("<b>سنة ناجحة!</b> ","<b>A good year!</b> "):T("<b>انقطاع!</b> ","<b>Blackout!</b> "))+T("نسبة الطاقة المتجددة "+Math.round(r.share*100)+"%.","Renewables were "+Math.round(r.share*100)+"%.");
-  body.querySelectorAll(".bg-b,#bgRun,#bgU").forEach(function(b){b.disabled=true});
-  setTimeout(function(){turn++;added=[];if(turn>=YEARS.length)end();else{have.gas=Math.max(0,have.gas-1);draw();var mm=body.querySelector('#bgMsg');mm.innerHTML=T('<b>خبر:</b> أغلقت محطة غاز قديمة، والبيوت تزيد. ','<b>News:</b> an old gas plant has closed, and there are more homes. ')+mm.innerHTML}},1600)}
+  body.querySelector(".gw").classList.add("busy");
+  setTimeout(function(){var w=body.querySelector(".gw");if(w)w.classList.remove("busy");turn++;added=[];if(turn>=YEARS.length)end();else{have.gas=Math.max(0,have.gas-1);draw();var mm=body.querySelector('#bgMsg');mm.innerHTML=T('<b>خبر:</b> أغلقت محطة غاز قديمة، والبيوت تزيد. ','<b>News:</b> an old gas plant has closed, and there are more homes. ')+mm.innerHTML}},1600)}
  function end(){var r=lastRes,p=Math.round(r.share*100),lit=r.okDay&&r.okNight,stars=(p>=50&&lit?3:p>=40&&lit?2:1);if(black>2&&stars>1)stars--;
   MX.result(body,{stars:stars,title:p>=50&&lit?T("وصلت إلى هدف 2030!","You hit the 2030 goal!"):T("وصلت إلى "+p+"% متجددة","You reached "+p+"% renewables"),
    text:T("في 2030 جاءت <b>"+p+"%</b> من الكهرباء من الشمس والرياح"+(lit?"، وكل البيوت مضاءة.":"، لكن بعض البيوت أظلمت.")+(black?" مرات الانقطاع: "+black+".":""),"In 2030, <b>"+p+"%</b> of the electricity came from sun and wind"+(lit?", and every home was lit.":", but some homes went dark.")+(black?" Blackouts: "+black+".":"")),
@@ -74,7 +93,7 @@ function grid(body,api){
  intro();
 }
 window.MX_GAMES=[
- {id:"grid",name:{ar:"ابن شبكة 2030",en:"Build the 2030 grid"},desc:{ar:"اختر بين الشمس والرياح والبطاريات والغاز لتصل إلى 50% طاقة متجددة دون أن تظلم البيوت.",en:"Choose sun, wind, batteries and gas to reach 50% renewables without any home going dark."},
+ {id:"grid",name:{ar:"أنشئ شبكة 2030",en:"Build the 2030 grid"},desc:{ar:"اختر بين الشمس والرياح والبطاريات والغاز لتصل إلى 50% طاقة متجددة دون أن تظلم البيوت.",en:"Choose sun, wind, batteries and gas to reach 50% renewables without any home going dark."},
   icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#1b1204" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',start:function(b,api){return grid(b,api)}}
 ];
 })();
