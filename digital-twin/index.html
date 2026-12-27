@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Energy Explorers virtual tour</title>
+<meta name="claude:search" content="An interactive virtual walk through the Energy Explorers gallery (مستكشفو الطاقة) at Mishkat Interactive Center. A visitor picks Arabic or English, walks between real photos of the hall, steps up to 25 hands-on energy exhibits, opens close-ups, and answers quick questions. It looks like a full-screen photo walkthrough with glowing points, a floor map and a progress ring. Also known as a virtual museum tour or digital twin.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030918">
+<link rel="icon" href="/digital-twin/img/logo-white.png">
+<link rel="preload" as="image" href="/digital-twin/img/s_top.webp">
+<style>@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/digital-twin/fonts/plex-arabic-1.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/digital-twin/fonts/plex-arabic-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/digital-twin/fonts/plex-arabic-3.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/digital-twin/fonts/plex-arabic-4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/digital-twin/fonts/plex-arabic-5.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/digital-twin/fonts/plex-arabic-6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}/* Mishkat colours: navy, blue, deep blue, orange, amber, gray. */
+:root{color-scheme:dark;--navy:#030918;--deep:#081a36;--line:#1c3357;--ink:#f3f7fc;--soft:#b4c4d9;--blue:#0098df;--sky:#5cc8ff;--orange:#f7682a;--amber:#f7a83a;
+--out:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1);--panel:440px;--sheet:0px;
+--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--navy);overscroll-behavior:none}
+body{color:var(--ink);font:17px/1.65 "Helvetica Neue LT Arabic","Helvetica Neue","IBM Plex Sans Arabic",Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol{margin:0;padding:0}h1,h2,h3{line-height:1.25;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .14s var(--out),background-color .16s ease,color .16s ease,opacity .2s ease}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+[inert]{pointer-events:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#030918b8,#0309180d 20%,#0309180d 74%,#030918b3);transition:opacity .5s ease}
+[data-view=exhibit] #shade{opacity:.55}
+
+/* welcome */
+#welcome{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:calc(24px + var(--t)) 24px calc(24px + var(--b));background:radial-gradient(ellipse at 50% 45%,#030918c4,#0309188c 55%,#03091866);transition:opacity .5s ease,visibility 0s .5s;overflow:auto}
+body:not([data-view=welcome]) #welcome{opacity:0;visibility:hidden}
+#logo{width:min(300px,62vw);height:auto;flex:none}
+#welcome h1{display:grid;gap:2px;font-weight:700;font-size:clamp(34px,5.4vw,54px)}
+#welcome h1 [lang=en]{font-size:.62em;font-weight:500;color:var(--amber)}
+#welcome p{display:grid;color:var(--ink);font-size:17px}
+#langs{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(440px,100%);margin-top:12px}
+#langs button{min-height:64px;border-radius:14px;font-size:21px;font-weight:700;background:var(--orange);color:#1a0800}
+#langs button+button{background:var(--blue);color:#00131f}
+#langs button.wait{opacity:.7}
+
+/* top bar */
+#bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:calc(12px + var(--t)) calc(16px + var(--r)) 0 calc(16px + var(--l));transition:opacity .3s ease;pointer-events:none;z-index:4}
+#bar img{height:52px;width:auto;margin-inline-end:auto;filter:drop-shadow(0 2px 8px #030918)}
+#bar button{pointer-events:auto;height:48px;border-radius:24px;background:#030918d9;padding:0 16px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px}
+#bar svg{width:22px;height:22px;flex:none}
+#progress{padding:0 14px 0 8px!important}[dir=rtl] #progress{padding:0 8px 0 14px!important}
+#progress svg{width:34px;height:34px}#progress b{font-variant-numeric:tabular-nums}
+body[data-view=welcome] :is(#bar,#walkbar){opacity:0}
+
+/* hall navigation */
+#walkbar{position:fixed;bottom:calc(18px + var(--b));left:50%;translate:-50%;display:flex;align-items:center;gap:4px;background:#030918e0;border-radius:32px;padding:6px;max-width:calc(100vw - 32px);transition:opacity .25s ease,transform .35s var(--out);z-index:3}
+#walkbar button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--blue);color:#00131f}
+#walkbar svg{width:24px;height:24px;stroke-width:2.400}
+#place{padding:0 14px;min-width:min(210px,44vw);text-align:center;font-weight:700;font-size:18px;line-height:1.3}
+[dir=rtl] :is(#prev,#next,.pager button) svg{transform:scaleX(-1)}
+body:not([data-view=hall]) #walkbar{opacity:0;visibility:hidden;transform:translateY(20px)}
+#hint{position:fixed;top:calc(76px + var(--t));left:50%;translate:-50%;width:max-content;max-width:calc(100vw - 40px);padding:8px 18px;border-radius:22px;background:#030918d9;font-size:15px;text-align:center;opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:3}
+#hint.on{opacity:1}
+
+/* points on the photo */
+#spots{position:fixed;inset:0;overflow:hidden;overflow:clip;pointer-events:none;transition:opacity .2s ease}
+#spots.off{opacity:0}#spots.off *{pointer-events:none!important}
+.spot{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px;pointer-events:auto;display:grid;place-items:center;will-change:transform;transition:none}
+.spot:active i{scale:.9}
+.spot i{width:22px;height:22px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 2px 10px #0309188c;position:relative}
+.spot i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #fff;animation:pulse 2.6s var(--out) infinite}
+.spot:nth-child(3n) i::after{animation-delay:.8s}.spot:nth-child(3n+1) i::after{animation-delay:1.5s}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(2.2);opacity:0}}
+.spot.seen i{background:var(--blue)}.spot.seen i::after{display:none}
+.spot span{position:absolute;top:41px;left:50%;translate:calc(-50% + var(--dx,0px));white-space:nowrap;font-size:15px;font-weight:700;line-height:1.3;padding:3px 10px;border-radius:12px;background:#030918d9;transition:opacity .16s ease}
+.spot.up span{top:auto;bottom:41px}
+.spot.quiet:not(:hover,:focus-visible) span{opacity:0}
+.spot:is(:hover,:focus-visible){z-index:2}
+.spot.walk i{width:40px;height:40px;border-radius:50%;background:#030918d9;border:2px solid var(--sky);display:grid;place-items:center;color:var(--sky);box-shadow:none}
+.spot.walk i::after{display:none}.spot.walk svg{width:22px;height:22px;stroke-width:2.600}
+.spot.walk span{color:var(--sky)}.spot.walk:not(.up) span{top:46px}
+.spot.part i{width:18px;height:18px;background:var(--amber)}
+.spot.busy i{animation:busy .7s ease-in-out infinite alternate}@keyframes busy{to{opacity:.35}}
+
+/* points and their labels appear from right to left */
+.spot i{animation:dot-in .4s var(--out) backwards;animation-delay:calc(var(--i)*90ms)}
+.spot span{animation:label-in .45s var(--out) backwards;animation-delay:calc(var(--i)*90ms + 80ms)}
+@keyframes dot-in{from{opacity:0;scale:.5}}
+@keyframes label-in{from{opacity:0;clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.spot.zone i{width:44px;height:44px;background:var(--orange);border:3px solid #fff;color:#fff}.spot.zone svg{transform:scaleY(-1)}
+.spot.zone span{color:#fff;font-size:16px}
+#zones{position:fixed;inset-inline:0;bottom:calc(94px + var(--b));display:none;gap:8px;overflow-x:auto;padding:4px 16px;z-index:3;scrollbar-width:none;overscroll-behavior:contain}
+#zones button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#030918e6;border:1px solid var(--line);font-size:15px;font-weight:700}
+
+/* exhibit panel */
+#panel{position:fixed;inset-block:0;inset-inline-start:0;width:var(--panel);background:var(--navy);overflow-y:auto;overscroll-behavior:contain;border-top:calc(80px + var(--t)) solid var(--navy);padding:4px 28px calc(28px + var(--b));transition:transform .42s var(--drawer),visibility 0s .42s;transform:translateX(-102%);visibility:hidden;scrollbar-color:var(--line) transparent;z-index:3}
+[dir=rtl] #panel{transform:translateX(102%)}
+[data-view=exhibit] #panel{transform:none!important;visibility:visible;transition-delay:0s}
+#panel h2{font-size:32px;font-weight:700;outline:0}
+#panel .code{color:var(--soft);font-size:14px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+#panel .hook{font-size:21px;line-height:1.45;font-weight:500;color:var(--amber);margin-top:8px;text-wrap:balance}
+#panel .text{margin-top:16px}
+#panel h3{font-size:19px;font-weight:700;margin-top:34px;margin-bottom:12px}
+#panel .home{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--sky);font-weight:500;font-size:16px;margin-bottom:6px}
+.home svg{width:20px;height:20px}[dir=rtl] .home svg{transform:scaleX(-1)}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:10px 0;align-items:center;font-size:15px;font-weight:500}
+.flow li{display:flex;align-items:center}
+.flow li b{font-weight:500;padding:4px 10px;border-radius:18px;border:2px solid var(--c)}
+.flow li+li::before{content:"";width:18px;height:6px;margin-inline:3px;background:radial-gradient(circle,var(--c) 2.500px,transparent 3px) 0 0/9px 6px;animation:flow .7s linear infinite}
+@keyframes flow{to{background-position:9px 0}}[dir=rtl] .flow li+li::before{animation-direction:reverse}
+.steps{list-style:none;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps li b{width:34px;height:34px;border-radius:50%;background:var(--deep);border:1px solid var(--line);display:grid;place-items:center;color:var(--sky);line-height:1}
+.steps li span{padding-top:3px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.parts.n4,.parts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.parts button{text-align:start;font-size:15px;line-height:1.35;font-weight:500;align-self:start}
+.parts img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:6px;background:var(--deep);outline:3px solid transparent;outline-offset:-3px;transition:outline-color .16s ease}
+.parts .on img{outline-color:var(--amber)}
+.fact{margin-top:34px;background:var(--deep);border-radius:14px;padding:18px 20px}
+.fact h3{margin:0 0 6px!important;color:var(--sky)}
+.answers{display:grid;gap:8px;margin-top:12px}
+.answers button{min-height:50px;text-align:start;padding:10px 16px;border-radius:12px;border:1.500px solid #41608c;font-weight:500}
+.answers .ok{background:var(--blue);border-color:var(--blue);color:#00131f}
+.answers .no{border-color:var(--orange);color:#ffb594}
+.why{margin-top:10px;min-height:1.6em}
+.pager{margin-top:34px;display:grid}
+.pager button{min-height:56px;border-radius:14px;background:var(--orange);color:#1a0800;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;text-align:start;line-height:1.3}
+.pager svg{width:24px;height:24px;flex:none;stroke-width:2.400}
+
+/* controls over the exhibit photo */
+#angles{position:fixed;display:flex;gap:2px;background:#030918e0;border-radius:26px;padding:4px;transition:opacity .2s ease;z-index:2;translate:-50%}
+#angles button{min-height:44px;padding:0 16px;border-radius:22px;font-size:15px;font-weight:500;white-space:nowrap}
+#angles [aria-pressed=true]{background:var(--ink);color:var(--navy)}
+#caption{position:fixed;display:flex;gap:12px;align-items:start;background:#030918ed;border-radius:16px;padding:14px 18px;transition:opacity .2s ease,transform .25s var(--out);z-index:2;translate:-50%}
+#caption h3{font-size:18px}#caption p{font-size:16px;line-height:1.55}#caption div{flex:1}
+#caption button{width:44px;height:44px;margin:-6px;margin-inline-end:-10px;flex:none;display:grid;place-items:center}#caption svg{width:22px;height:22px}
+body:not([data-view=hall]) #hint.on:not(.err){opacity:0}
+body:not([data-view=exhibit]) #angles,[data-part] #angles,body:not([data-part]) #caption{opacity:0;visibility:hidden;pointer-events:none}
+body:not([data-part]) #caption{transform:translateY(10px)}
+
+/* map and finale */
+dialog{border:0;color:inherit;background:var(--navy);padding:0;margin:auto;max-width:none;max-height:none}
+dialog::backdrop{background:#030918cc}
+#map{width:min(1120px,100vw - 40px);max-height:min(760px,100dvh - 40px);border-radius:20px;overflow:auto;border:1px solid var(--line)}
+#map[open]{animation:pop .25s var(--out)}@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:24px 28px 28px}
+.mapwrap header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.mapwrap h2{font-size:26px}.mapwrap header button{width:48px;height:48px;display:grid;place-items:center;margin-inline-end:-12px}.mapwrap header svg{width:26px;height:26px}
+.plan{position:relative;aspect-ratio:1.25;align-self:start;direction:ltr;border-radius:12px;overflow:hidden;background:var(--deep)}
+.plan img{position:absolute;inset:0 0 auto;width:100%;height:83.340%;object-fit:cover}
+.strip{position:absolute;inset:auto 0 0;height:6.500%;margin:0;text-align:center;font-size:13px;line-height:1;color:var(--soft)}
+.here{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid var(--amber);background:#f7a83a40;box-shadow:0 0 0 2px #03091880}
+.dot{position:absolute;width:32px;height:32px;margin:-16px;display:grid;place-items:center;border-radius:50%}
+.dot::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--orange);border:2px solid #fff;transition:transform .14s var(--out)}
+.dot.seen::before{background:var(--blue)}.dot.hot::before,.dot:focus-visible::before{transform:scale(1.500)}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+.list{list-style:none;margin:0;padding:0;align-self:start}
+.list button{width:100%;min-height:44px;text-align:start;display:flex;align-items:center;gap:10px;font-weight:500;font-size:16px;line-height:1.3;border-bottom:1px solid #13294a}
+.list button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--orange);flex:none}.list .seen::before{background:var(--blue)}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.places button{min-height:44px;padding:0 14px;border-radius:22px;background:var(--deep);border:1px solid var(--line);font-size:15px;font-weight:500}
+.places [aria-current]{background:var(--blue);color:#00131f;border-color:var(--blue)}
+#finale{border-radius:20px;padding:36px 32px;width:min(460px,100vw - 40px);text-align:center;border:1px solid var(--line)}
+#finale svg{width:150px;height:150px}#finale h2{font-size:32px;margin:14px 0 8px}
+#finale button{min-height:56px;width:100%;border-radius:14px;background:var(--orange);color:#1a0800;font-weight:700;margin-top:24px}
+#finale .seg{animation:lit .5s var(--out) backwards}@keyframes lit{from{opacity:0}}
+
+@media(hover:hover) and (pointer:fine){#bar button:hover{background:#0c2347}.home:hover{color:#fff}#walkbar button:hover,#langs button:hover,.pager button:hover{filter:brightness(1.1)}.list button:hover,.places button:not([aria-current]):hover,.answers button:not(.ok):hover{background:#0c2347}.spot:hover i{transform:scale(1.150)}}
+
+/* phones held upright: the panel becomes a sheet under the photo */
+@media(max-width:760px) and (orientation:portrait){
+  #bar{padding-inline:12px}#bar img{height:44px}#bar button{height:44px;padding:0 13px}#open-map span{display:none}
+  #panel{inset:auto 0 0;width:auto;height:58%;border-radius:20px 20px 0 0;border-top:0;padding:16px 20px calc(24px + var(--b));transform:translateY(102%)!important}
+  #panel h2{font-size:28px}#panel .hook{font-size:19px}
+  #angles button{padding:0 11px;font-size:14px}
+  .spot span,.spot.zone span{font-size:14px;padding:2px 9px}
+  [data-view=hall][data-scene=top] #zones{display:flex}.dot::before{width:12px;height:12px}.dot{width:26px;height:26px;margin:-13px}.strip{font-size:11px}
+  #map{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}
+  .mapwrap{grid-template-columns:minmax(0,1fr);gap:18px;padding:calc(14px + var(--t)) 18px calc(24px + var(--b))}
+  #caption{padding:10px 14px}#caption p{font-size:15px;line-height:1.45}#caption h3{font-size:16px}
+}
+/* short screens, such as a phone on its side */
+@media(max-height:520px) and (orientation:landscape){
+  :root{--panel:46vw}#bar img{height:38px}#bar button{height:44px}#panel{border-top-width:calc(60px + var(--t));padding-inline-start:calc(20px + max(var(--l),var(--r)))}
+  #welcome{gap:8px;justify-content:safe center}#logo{width:130px}#welcome h1{font-size:28px}#langs button{min-height:52px}#angles button{padding:0 10px;font-size:14px}
+  #walkbar{bottom:calc(8px + var(--b))}#walkbar button{width:44px;height:44px}#hint{top:calc(60px + var(--t))}
+}
+@media(min-width:761px) and (max-width:1100px){:root{--panel:min(400px,46vw)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-view="welcome">
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="spots"></div>
+
+<main id="welcome">
+  <img id="logo" src="/digital-twin/img/logo-white.png" width="534" height="363" alt="مشكاة Mishkat">
+  <h1><span lang="ar" dir="rtl">مستكشفو الطاقة</span><span lang="en" dir="ltr">Energy Explorers</span></h1>
+  <p><span lang="ar" dir="rtl">جولة افتراضية في مركز مشكاة التفاعلي</span><span lang="en" dir="ltr">A virtual visit to Mishkat Interactive Center</span></p>
+  <div id="langs">
+    <button id="go-ar" lang="ar" dir="rtl">العربية</button>
+    <button id="go-en" lang="en" dir="ltr">English</button>
+  </div>
+</main>
+
+<header id="bar" inert>
+  <img src="/digital-twin/img/logo-white.png" width="534" height="363" alt="">
+  <button id="progress" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"></svg><b></b></button>
+  <button id="open-map" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6.5v13L9 17l6 2.5 5.5-2.5V4L15 6.500zM9 4v13M15 6.500v13"/></svg><span></span></button>
+  <button id="swap" type="button"></button>
+</header>
+
+<nav id="walkbar" inert>
+  <button id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <strong id="place" aria-live="polite"></strong>
+  <button id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
+<div id="zones" role="group"></div>
+<p id="hint" role="status"></p>
+
+<div id="angles" role="group"></div>
+<section id="caption" aria-live="polite"><div><h3></h3><p></p></div><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></section>
+<aside id="panel" inert></aside>
+
+<dialog id="map"></dialog>
+<dialog id="finale"></dialog>
+
+<script>const IMG={"EP4_E3_right45": "/digital-twin/img/EP4_E3_right45.webp", "EP4_E1_close2": "/digital-twin/img/EP4_E1_close2.webp", "EP3_E3_close1": "/digital-twin/img/EP3_E3_close1.webp", "EP1_E10_hero": "/digital-twin/img/EP1_E10_hero.webp", "EP3_E1_close1": "/digital-twin/img/EP3_E1_close1.webp", "EP_X2_right45": "/digital-twin/img/EP_X2_right45.webp", "EP_X1_hero": "/digital-twin/img/EP_X1_hero.webp", "EP4_E4_close2": "/digital-twin/img/EP4_E4_close2.webp", "EP3_E8_close3": "/digital-twin/img/EP3_E8_close3.webp", "EP1_E10_close4": "/digital-twin/img/EP1_E10_close4.webp", "EP3_E8_close1": "/digital-twin/img/EP3_E8_close1.webp", "EP3_E4_right45": "/digital-twin/img/EP3_E4_right45.webp", "EP_X2_left45": "/digital-twin/img/EP_X2_left45.webp", "EP3_E7_hero": "/digital-twin/img/EP3_E7_hero.webp", "EP1_E11_close5": "/digital-twin/img/EP1_E11_close5.webp", "EP3_E5_right45": "/digital-twin/img/EP3_E5_right45.webp", "EP3_E8_close2": "/digital-twin/img/EP3_E8_close2.webp", "s_bikes": "/digital-twin/img/s_bikes.webp", "EP4-2_E6_hero": "/digital-twin/img/EP4-2_E6_hero.webp", "EP3_E7_close3": "/digital-twin/img/EP3_E7_close3.webp", "EP4_E5_close1": "/digital-twin/img/EP4_E5_close1.webp", "EP3_E2_hero": "/digital-twin/img/EP3_E2_hero.webp", "EP1_E10_close2": "/digital-twin/img/EP1_E10_close2.webp", "s_rocket": "/digital-twin/img/s_rocket.webp", "EP3_E7_close1": "/digital-twin/img/EP3_E7_close1.webp", "depth": "/digital-twin/img/depth.webp", "EP3_E3_left45": "/digital-twin/img/EP3_E3_left45.webp", "EP2_E1_hero": "/digital-twin/img/EP2_E1_hero.webp", "EP3_E3_right45": "/digital-twin/img/EP3_E3_right45.webp", "EP1_E1_close1": "/digital-twin/img/EP1_E1_close1.webp", "EP3_E5_close1": "/digital-twin/img/EP3_E5_close1.webp", "EP4-2_E6_close2": "/digital-twin/img/EP4-2_E6_close2.webp", "EP3_E1_left45": "/digital-twin/img/EP3_E1_left45.webp", "EP1_E11_close1": "/digital-twin/img/EP1_E11_close1.webp", "EP4_E4_hero": "/digital-twin/img/EP4_E4_hero.webp", "s_launch": "/digital-twin/img/s_launch.webp", "EP3_E9_hero": "/digital-twin/img/EP3_E9_hero.webp", "EP_X1_close5": "/digital-twin/img/EP_X1_close5.webp", "EP4-2_E6_close3": "/digital-twin/img/EP4-2_E6_close3.webp", "EP1_E5_right45": "/digital-twin/img/EP1_E5_right45.webp", "EP_X2_close1": "/digital-twin/img/EP_X2_close1.webp", "EP3_E6_close4": "/digital-twin/img/EP3_E6_close4.webp", "EP3_E4_close1": "/digital-twin/img/EP3_E4_close1.webp", "EP3_E1_close3": "/digital-twin/img/EP3_E1_close3.webp", "s_west": "/digital-twin/img/s_west.webp", "EP1_E1_close4": "/digital-twin/img/EP1_E1_close4.webp", "EP3_E7_close4": "/digital-twin/img/EP3_E7_close4.webp", "EP4_E4_right45": "/digital-twin/img/EP4_E4_right45.webp", "EP4-2_E6_close1": "/digital-twin/img/EP4-2_E6_close1.webp", "s_top": "/digital-twin/img/s_top.webp", "EP3_E8_left45": "/digital-twin/img/EP3_E8_left45.webp", "EP3_E4_left45": "/digital-twin/img/EP3_E4_left45.webp", "EP3_E10_left45": "/digital-twin/img/EP3_E10_left45.webp", "EP3_E3_hero": "/digital-twin/img/EP3_E3_hero.webp", "EP2_E1_right45": "/digital-twin/img/EP2_E1_right45.webp", "EP1_E5_close4": "/digital-twin/img/EP1_E5_close4.webp", "EP3_E2_close2": "/digital-twin/img/EP3_E2_close2.webp", "EP4_E1_hero": "/digital-twin/img/EP4_E1_hero.webp", "EP3_E9_right45": "/digital-twin/img/EP3_E9_right45.webp", "EP4-2_E6_left45": "/digital-twin/img/EP4-2_E6_left45.webp", "EP3_E2_left45": "/digital-twin/img/EP3_E2_left45.webp", "EP1_E1_right45": "/digital-twin/img/EP1_E1_right45.webp", "EP1_E5_left45": "/digital-twin/img/EP1_E5_left45.webp", "EP1_E1_close3": "/digital-twin/img/EP1_E1_close3.webp", "EP3_E12_close2": "/digital-twin/img/EP3_E12_close2.webp", "EP3_E5_close2": "/digital-twin/img/EP3_E5_close2.webp", "EP3_E3_close2": "/digital-twin/img/EP3_E3_close2.webp", "s_hall": "/digital-twin/img/s_hall.webp", "EP3_E6_right45": "/digital-twin/img/EP3_E6_right45.webp", "EP4_E4_close1": "/digital-twin/img/EP4_E4_close1.webp", "EP3_E10_hero": "/digital-twin/img/EP3_E10_hero.webp", "EP4_E3_close4": "/digital-twin/img/EP4_E3_close4.webp", "EP1_E10_close1": "/digital-twin/img/EP1_E10_close1.webp", "EP1_E4_hero": "/digital-twin/img/EP1_E4_hero.webp", "EP4_E5_hero": "/digital-twin/img/EP4_E5_hero.webp", "EP1_E1_left45": "/digital-twin/img/EP1_E1_left45.webp", "EP3_E5_close3": "/digital-twin/img/EP3_E5_close3.webp", "EP3_E9_close4": "/digital-twin/img/EP3_E9_close4.webp", "EP4_E5_right45": "/digital-twin/img/EP4_E5_right45.webp", "EP4_E1_left45": "/digital-twin/img/EP4_E1_left45.webp", "EP3_E10_close3": "/digital-twin/img/EP3_E10_close3.webp", "EP3_E12_close5": "/digital-twin/img/EP3_E12_close5.webp", "EP3_E8_hero": "/digital-twin/img/EP3_E8_hero.webp", "EP4_E5_close3": "/digital-twin/img/EP4_E5_close3.webp", "EP3_E4_hero": "/digital-twin/img/EP3_E4_hero.webp", "EP1_E11_right45": "/digital-twin/img/EP1_E11_right45.webp", "EP1_E5_close1": "/digital-twin/img/EP1_E5_close1.webp", "EP3_E7_right45": "/digital-twin/img/EP3_E7_right45.webp", "EP1_E1_hero": "/digital-twin/img/EP1_E1_hero.webp", "EP3_E7_left45": "/digital-twin/img/EP3_E7_left45.webp", "EP1_E11_close4": "/digital-twin/img/EP1_E11_close4.webp", "EP1_E7_hero": "/digital-twin/img/EP1_E7_hero.webp", "EP2_E1_close5": "/digital-twin/img/EP2_E1_close5.webp", "EP_X1_close3": "/digital-twin/img/EP_X1_close3.webp", "EP3_E2_right45": "/digital-twin/img/EP3_E2_right45.webp", "EP4_E3_left45": "/digital-twin/img/EP4_E3_left45.webp", "EP3_E1_hero": "/digital-twin/img/EP3_E1_hero.webp", "EP4_E3_hero": "/digital-twin/img/EP4_E3_hero.webp", "EP1_E7_left45": "/digital-twin/img/EP1_E7_left45.webp", "EP1_E7_close4": "/digital-twin/img/EP1_E7_close4.webp", "EP1_E4_close4": "/digital-twin/img/EP1_E4_close4.webp", "EP3_E2_close3": "/digital-twin/img/EP3_E2_close3.webp", "EP3_E9_close2": "/digital-twin/img/EP3_E9_close2.webp", "EP1_E7_close1": "/digital-twin/img/EP1_E7_close1.webp", "EP3_E12_hero": "/digital-twin/img/EP3_E12_hero.webp", "EP4_E1_right45": "/digital-twin/img/EP4_E1_right45.webp", "EP3_E4_close4": "/digital-twin/img/EP3_E4_close4.webp", "EP_X1_close4": "/digital-twin/img/EP_X1_close4.webp", "EP1_E5_close5": "/digital-twin/img/EP1_E5_close5.webp", "EP3_E6_left45": "/digital-twin/img/EP3_E6_left45.webp", "EP4_E1_close5": "/digital-twin/img/EP4_E1_close5.webp", "s_east": "/digital-twin/img/s_east.webp", "EP1_E4_right45": "/digital-twin/img/EP1_E4_right45.webp", "EP3_E10_right45": "/digital-twin/img/EP3_E10_right45.webp", "EP3_E2_close5": "/digital-twin/img/EP3_E2_close5.webp", "EP_X2_close3": "/digital-twin/img/EP_X2_close3.webp", "EP3_E6_close1": "/digital-twin/img/EP3_E6_close1.webp", "s_room": "/digital-twin/img/s_room.webp", "EP3_E1_right45": "/digital-twin/img/EP3_E1_right45.webp", "EP3_E4_close5": "/digital-twin/img/EP3_E4_close5.webp", "EP1_E4_close3": "/digital-twin/img/EP1_E4_close3.webp", "s_windows": "/digital-twin/img/s_windows.webp", "EP4_E5_left45": "/digital-twin/img/EP4_E5_left45.webp", "EP_X1_left45": "/digital-twin/img/EP_X1_left45.webp", "EP4_E4_left45": "/digital-twin/img/EP4_E4_left45.webp", "EP4_E5_close2": "/digital-twin/img/EP4_E5_close2.webp", "EP_X2_close2": "/digital-twin/img/EP_X2_close2.webp", "EP_X1_right45": "/digital-twin/img/EP_X1_right45.webp", "EP_X2_hero": "/digital-twin/img/EP_X2_hero.webp", "EP3_E9_left45": "/digital-twin/img/EP3_E9_left45.webp", "EP3_E5_hero": "/digital-twin/img/EP3_E5_hero.webp", "EP3_E6_hero": "/digital-twin/img/EP3_E6_hero.webp", "EP1_E11_hero": "/digital-twin/img/EP1_E11_hero.webp", "EP1_E5_hero": "/digital-twin/img/EP1_E5_hero.webp", "EP4-2_E6_right45": "/digital-twin/img/EP4-2_E6_right45.webp", "EP1_E10_left45": "/digital-twin/img/EP1_E10_left45.webp", "EP3_E8_right45": "/digital-twin/img/EP3_E8_right45.webp", "EP1_E10_right45": "/digital-twin/img/EP1_E10_right45.webp", "EP2_E1_left45": "/digital-twin/img/EP2_E1_left45.webp", "EP3_E12_right45": "/digital-twin/img/EP3_E12_right45.webp", "s_control": "/digital-twin/img/s_control.webp", "EP1_E4_close2": "/digital-twin/img/EP1_E4_close2.webp", "EP3_E9_close3": "/digital-twin/img/EP3_E9_close3.webp", "EP4_E3_close1": "/digital-twin/img/EP4_E3_close1.webp", "EP1_E4_left45": "/digital-twin/img/EP1_E4_left45.webp", "EP3_E5_left45": "/digital-twin/img/EP3_E5_left45.webp", "s_planes": "/digital-twin/img/s_planes.webp", "EP2_E1_close4": "/digital-twin/img/EP2_E1_close4.webp", "EP3_E12_left45": "/digital-twin/img/EP3_E12_left45.webp", "EP3_E10_close5": "/digital-twin/img/EP3_E10_close5.webp", "EP3_E12_close1": "/digital-twin/img/EP3_E12_close1.webp", "EP1_E7_right45": "/digital-twin/img/EP1_E7_right45.webp"};
+</script>
+<script>/* All tour content lives here. ar = Arabic, en = English.
+   Exhibit: map [x,y] = place on the photo from above in % (y over 100 = behind the camera), chain = energy forms in order, steps = how to use it,
+   parts = [photo name, title, text], q = optional quick question (ok = index of the right answer). */
+window.TOUR = {
+  energy: {
+    chem:  { ar: 'كيميائية', en: 'Chemical', c: '#7FB069' },
+    mus:   { ar: 'حركة جسمك', en: 'Your movement', c: '#F7A83A' },
+    kin:   { ar: 'حركية', en: 'Kinetic', c: '#C9CDD2' },
+    pot:   { ar: 'وضع', en: 'Potential', c: '#5CC8FF' },
+    elec:  { ar: 'كهربائية', en: 'Electrical', c: '#0098DF' },
+    light: { ar: 'ضوئية', en: 'Light', c: '#FFD36B' },
+    heat:  { ar: 'حرارية', en: 'Heat', c: '#F7682A' },
+    sound: { ar: 'صوتية', en: 'Sound', c: '#9FB4C7' },
+    nuc:   { ar: 'نووية', en: 'Nuclear', c: '#F7A83A' }
+  },
+
+  /* viewpoints, in walking order. The first one is the photo from above */
+  scenes: [
+    { id: 'top', name: { ar: 'القاعة من الأعلى', en: 'The hall from above' }, focus: [.5, .62] },
+    { id: 'hall', name: { ar: 'الجانب الغربي', en: 'The west side' }, focus: [.5, .5] },
+    { id: 'windows', name: { ar: 'الجانب الشرقي', en: 'The east side' }, focus: [.5, .38] },
+    { id: 'planes', name: { ar: 'منطقة الطائرات الشمسية', en: 'The solar airplane area' }, focus: [.5, .55] },
+    { id: 'west', name: { ar: 'المدخل الجنوبي', en: 'The south entrance' }, focus: [.6, .5] },
+    { id: 'rocket', name: { ar: 'ركن صاروخ الهيدروجين', en: 'The hydrogen rocket corner' }, focus: [.5, .5] },
+    { id: 'bikes', name: { ar: 'جهة النوافذ', en: 'By the glass wall' }, focus: [.5, .5] },
+    { id: 'control', name: { ar: 'ركن الكهرباء', en: 'The electricity corner' }, focus: [.52, .5] },
+    { id: 'launch', name: { ar: 'منطقة الانطلاقة', en: 'The Launch' }, focus: [.52, .5] },
+    { id: 'room', name: { ar: 'داخل الانطلاقة', en: 'Inside The Launch' }, focus: [.42, .5] },
+    { id: 'east', name: { ar: 'المدخل الشمالي', en: 'The north entrance' }, focus: [.5, .5] }
+  ],
+
+  /* spots: exhibit positions on each hall photo, in % of the photo */
+  spots: {
+    top: {}, launch: {}, room: {},
+    hall:    { EP4_E1: [17, 83], EP2_E1: [32, 69], EP1_E4: [41, 60], EP3_E12: [49, 69], EP3_E7: [48.6, 85], 'EP4-2_E6': [55.8, 60], EP1_E1: [62.5, 54], EP3_E9: [92, 71] },
+    windows: { EP3_E5: [30, 40.5], EP3_E2: [70, 40.5], EP3_E12: [48.5, 52] },
+    planes:  { EP3_E2: [6, 62], EP3_E8: [43, 60], EP4_E3: [70, 60], EP3_E6: [47, 76] },
+    west:    { EP4_E3: [96.5, 47], EP3_E6: [53, 78], EP4_E1: [45, 64], EP3_E12: [55, 55], EP3_E7: [63, 59], EP3_E9: [69.6, 51.5], EP1_E1: [46.5, 42] },
+    rocket:  { EP1_E5: [62, 73], EP4_E5: [28.6, 63], EP4_E4: [49.5, 57], EP3_E10: [56, 51.5], EP1_E4: [33.7, 47], EP1_E11: [42, 45], EP3_E3: [48.7, 43], EP1_E1: [42.5, 28] },
+    bikes:   { EP_X2: [48, 82], EP1_E11: [48.5, 48], EP1_E1: [21, 45], EP3_E4: [35.3, 47], EP3_E8: [61.7, 47], EP2_E1: [70, 60], EP3_E10: [91, 63] },
+    control: { EP_X1: [57, 91], EP1_E10: [39, 56], EP3_E3: [44.4, 51], EP1_E11: [50.7, 51], EP1_E7: [53, 63.5], EP_X2: [58.8, 59], 'EP4-2_E6': [69, 60] },
+    east:    { EP3_E1: [69, 57], EP3_E9: [38, 55], EP3_E7: [28.5, 51], EP3_E6: [24.8, 36], EP3_E4: [16.5, 62], EP1_E1: [56.8, 46] }
+  },
+  /* walk: floor arrows that lead to another viewpoint */
+  walk: {
+    /* where each area is on the photo from above; the map uses these too */
+    top: { hall: [50, 63], windows: [50, 92], planes: [22, 96], west: [4, 88], rocket: [29, 41], bikes: [49, 39], control: [70, 50], launch: [91, 70], east: [96, 86] },
+    hall: { rocket: [26, 91], control: [66, 82], launch: [85.5, 62] },
+    windows: { east: [12, 49], planes: [89, 49] },
+    planes: { windows: [11, 78], west: [87, 74] },
+    west: { hall: [70, 80] },
+    rocket: { bikes: [43, 84] },
+    bikes: { control: [8, 80], hall: [36, 72], rocket: [94, 84] },
+    control: { bikes: [62, 74] },
+    launch: { room: [53, 68], hall: [40, 92], east: [80, 88] },
+    room: { launch: [18, 88] },
+    east: { hall: [47, 72], launch: [84, 88] }
+  },
+
+  exhibits: [
+    { id: 'EP3_E7', map: [50, 97], name: { ar: 'استغلال طاقة الأمواج', en: 'Wave Energy Capture' },
+      hook: { ar: 'هل تستطيع موجة صغيرة أن تضيء مصباحا؟', en: 'Can a small wave light a lamp?' },
+      text: { ar: 'الموجة حركة، والحركة طاقة. عندما ترتفع العوامة الصفراء وتهبط مع الماء، يتحرك معها مغناطيس داخل ملف من النحاس، فيسري في الملف تيار كهربائي يضيء مصباحا صغيرا.',
+              en: 'A wave is movement, and movement is energy. As the yellow float rises and falls with the water, it moves a magnet inside a copper coil. That sends an electric current through the coil and lights a small lamp.' },
+      chain: ['mus', 'kin', 'elec', 'light'],
+      steps: { ar: ['حرك الذراع لتصنع موجة في الحوض.', 'راقب العوامات وهي ترتفع وتهبط.', 'ابحث عن المصباح الصغير الذي يضيء مع الموجة.'],
+               en: ['Move the handle to make a wave in the tank.', 'Watch the floats rise and fall.', 'Look for the small lamp that lights with the wave.'] },
+      parts: [
+        ['close1', { ar: 'ذراع الموج', en: 'Wave handle' }, { ar: 'حركة يدك تدفع كتلة صفراء في الماء، فتنطلق الموجة.', en: 'Your hand pushes a yellow block through the water, and a wave sets off.' }, [83, 78]],
+        ['close4', { ar: 'العوامة', en: 'Float' }, { ar: 'تطفو على سطح الماء وتنقل حركته إلى المغناطيس في الأعلى.', en: 'It rides the surface and passes that motion up to the magnet.' }, [43, 62]],
+        ['close3', { ar: 'الملف النحاسي', en: 'Copper coil' }, { ar: 'حركة المغناطيس قرب النحاس تولد تيارا كهربائيا.', en: 'A magnet moving near copper creates an electric current.' }, [24, 55]]],
+      fact: { ar: 'معظم أمواج البحر تصنعها الرياح، والرياح تحركها حرارة الشمس. لذلك تبدأ طاقة الموج من الشمس!', en: 'Most sea waves are made by wind, and wind is driven by the heat of the Sun. So wave energy starts with the Sun!' },
+      q: { ask: { ar: 'ماذا يحدث للمصباح إذا سكن الماء تماما؟', en: 'What happens to the lamp if the water goes completely still?' },
+           a: [{ ar: 'ينطفئ', en: 'It goes out' }, { ar: 'يبقى مضيئا', en: 'It stays lit' }], ok: 0,
+           why: { ar: 'لا حركة للمغناطيس، إذن لا تيار.', en: 'If the magnet stops moving, there is no current.' } } },
+
+    { id: 'EP3_E12', map: [50, 75], name: { ar: 'الطاقة من باطن الأرض', en: 'Energy from the Earth' },
+      hook: { ar: 'ماذا لو كانت تحت قدميك مدفأة عملاقة؟', en: 'What if there were a giant heater under your feet?' },
+      text: { ar: 'كلما تعمقنا في الأرض زادت الحرارة. في بعض الأماكن تسخن المياه الجوفية حتى تندفع بخارا وماء ساخنا، فنستخدم اندفاعها لتدوير التوربينات وتوليد الكهرباء، أو نستخدم حرارتها لتدفئة المباني.',
+              en: 'The deeper we go into the Earth, the hotter it gets. In some places underground water heats up until it bursts out as steam and hot water. We use that push to spin turbines and make electricity, or use the heat to warm buildings.' },
+      chain: ['heat', 'kin', 'elec'],
+      steps: { ar: ['صل الخرطوم بأحد المنافذ الثلاثة.', 'اضغط الزر وراقب ما يحدث داخل الصندوق.', 'ارفع رأسك وشاهد نموذج النبع الحار.'],
+               en: ['Connect the hose to one of the three ports.', 'Press the button and watch inside the box.', 'Look up to see the model geyser.'] },
+      parts: [
+        ['close5', { ar: 'قلب الأرض', en: "Earth's core" }, { ar: 'نصف كرة يبين طبقات الأرض، وتشتد ألوانه نحو المركز لأنه الأكثر حرارة.', en: 'A half globe showing Earth in layers. The colours intensify toward the centre, the hottest part.' }, [50, 47]],
+        ['close1', { ar: 'المنافذ الثلاثة', en: 'Three ports' }, { ar: 'كل منفذ يمثل عمقا مختلفا في القشرة الأرضية.', en: "Each port stands for a different depth in the Earth's crust." }, [52, 64]],
+        ['close2', { ar: 'الخرطوم والزر', en: 'Hose and button' }, { ar: 'اختر العمق بالخرطوم، ثم اضغط الزر الأخضر لتبدأ.', en: 'Choose a depth with the hose, then press the green button to start.' }, [71, 66]]],
+      fact: { ar: 'في معظم المناطق ترتفع حرارة القشرة الأرضية نحو 25 إلى 30 درجة مئوية مع كل كيلومتر نحو الأسفل.', en: "In most places the Earth's crust warms by about 25 to 30 °C for every kilometre you go down." } },
+
+    { id: 'EP3_E3', map: [50, 57], name: { ar: 'مضخة الطاقة', en: 'Energy Pump' },
+      hook: { ar: 'كيف نخزن الطاقة في الماء؟', en: 'How can water store energy?' },
+      text: { ar: 'عندما تضخ الماء إلى الخزان العلوي تمنحه طاقة وضع. وعندما يهبط تتحول هذه الطاقة إلى حركة تدير العجلة، فيولد المولد الكهرباء. بالفكرة نفسها تعمل محطات الكهرباء في السدود.',
+              en: 'When you pump water to the upper tank, you give it potential energy. As it falls, that energy becomes movement that turns the wheel, and the generator makes electricity. Power stations in dams work on the same idea.' },
+      chain: ['mus', 'pot', 'kin', 'elec'],
+      steps: { ar: ['حرك ذراع المضخة لترفع الماء.', 'راقب الخزان العلوي حتى يمتلئ.', 'شاهد الماء وهو يهبط ويدير العجلة.'],
+               en: ['Work the pump handle to lift the water.', 'Watch the upper tank fill.', 'See the falling water turn the wheel.'] },
+      parts: [
+        ['close2', { ar: 'الخزان العلوي', en: 'Upper tank' }, { ar: 'كلما ارتفع الماء زادت طاقة الوضع المخزنة فيه.', en: 'The higher the water, the more potential energy it stores.' }, [50, 24]],
+        ['close1', { ar: 'العجلة المائية', en: 'Water wheel' }, { ar: 'الماء الهابط يدفع الريش فتدور العجلة ومعها المولد.', en: 'Falling water pushes the blades, turning the wheel and the generator.' }, [50, 50]]],
+      fact: { ar: 'الماء من أكبر مصادر الكهرباء في العالم، ويولد نحو 14% منها.', en: "Water is one of the world's biggest sources of electricity, producing about 14% of it." } },
+
+    { id: 'EP1_E11', map: [51.3, 47.5], name: { ar: 'كرة الطاقة', en: 'Energy Ball' },
+      hook: { ar: 'أين تذهب الطاقة بعد أن تتوقف الكرة؟', en: 'Where does the energy go when the ball stops?' },
+      text: { ar: 'أدر المقبض فترفع طاقة عضلاتك كرة ثقيلة إلى الأعلى. ثم تسقط الكرة وتصطدم بالورقة، فتتحول حركتها إلى صوت وحرارة. الطاقة لم تختف، بل غيرت شكلها فقط.',
+              en: 'Turn the crank and the energy of your muscles lifts a heavy ball. Then the ball drops and hits the paper, and its motion turns into sound and heat. The energy has not vanished. It has only changed form.' },
+      chain: ['mus', 'pot', 'kin', 'heat'],
+      steps: { ar: ['أدخل ورقة في الفتحة.', 'أدر المقبض حتى تصل الكرة إلى القمة.', 'استمع إلى الاصطدام، ثم شم الورقة. هل تلاحظ أثر الحرارة؟'],
+               en: ['Slide a sheet of paper into the slot.', 'Turn the crank until the ball reaches the top.', 'Listen to the impact, then smell the paper. Can you notice the heat?'] },
+      parts: [
+        ['close1', { ar: 'المقبض وفتحة الورق', en: 'Crank and paper slot' }, { ar: 'هنا تبدأ الرحلة: ورقة في الفتحة، ويدك على المقبض.', en: 'The journey starts here, with paper in the slot and your hand on the crank.' }, [38, 71]],
+        ['close4', { ar: 'الرافعة', en: 'Lift' }, { ar: 'تحمل الكرة إلى الأعلى فتخزن فيها طاقة وضع.', en: 'It carries the ball up and stores potential energy in it.' }, [43, 34]],
+        ['close5', { ar: 'مسار السقوط', en: 'Drop path' }, { ar: 'تهبط الكرة فتتحول طاقة الوضع إلى طاقة حركية.', en: 'As the ball falls, potential energy becomes kinetic energy.' }, [33, 17]]],
+      fact: { ar: 'الطاقة لا تفنى ولا تستحدث، لكنها تتحول من شكل إلى آخر. هذا هو قانون حفظ الطاقة.', en: 'Energy is never created or destroyed. It only changes from one form to another. This is the law of conservation of energy.' },
+      q: { ask: { ar: 'متى تكون طاقة الوضع في الكرة أكبر؟', en: 'When does the ball have the most potential energy?' },
+           a: [{ ar: 'عند الاصطدام', en: 'At impact' }, { ar: 'في أعلى نقطة', en: 'At the highest point' }], ok: 1,
+           why: { ar: 'كلما ارتفعت الكرة زادت طاقة الوضع فيها.', en: 'The higher the ball, the greater its potential energy.' } } },
+
+    { id: 'EP_X2', map: [47.8, 41], name: { ar: 'عجلة الطاقة', en: 'Energy Bike' },
+      hook: { ar: 'كم جهازا يمكن أن تشغل بساقيك؟', en: 'How many appliances can your legs power?' },
+      text: { ar: 'هنا يصبح جسمك محطة كهرباء. حركة الدواسة تدير مولدا فيه مغناطيس وأسلاك من النحاس، فتتحول حركتك إلى تيار كهربائي. راقب الشاشة لترى كم واط تنتج.',
+              en: 'Here your body becomes a power station. The pedals turn a generator made of magnets and copper wire, which changes your movement into electric current. Watch the screen to see how many watts you produce.' },
+      chain: ['chem', 'kin', 'elec'],
+      steps: { ar: ['اجلس وابدأ الدوران بهدوء.', 'زد سرعتك وراقب المؤشر على الشاشة.', 'اضغط الزر الأحمر لتتعاون مع زميلك.'],
+               en: ['Sit down and start pedalling gently.', 'Speed up and watch the needle on the screen.', 'Press the red button to team up with a friend.'] },
+      parts: [
+        ['close1', { ar: 'الدواسات', en: 'Pedals' }, { ar: 'منها تنتقل حركة ساقيك إلى المولد.', en: 'They pass the motion of your legs to the generator.' }, [41, 73]],
+        ['close2', { ar: 'مقياس القدرة', en: 'Power meter' }, { ar: 'يبين القدرة بالواط، وأي الأجهزة يمكن تشغيلها.', en: 'It shows your power in watts and which appliances it could run.' }, [46, 43]],
+        ['close3', { ar: 'كيف يعمل المولد؟', en: 'How a generator works' }, { ar: 'سلك يتحرك بين قطبي مغناطيس، فيسري فيه تيار.', en: 'A wire moves between the poles of a magnet, and a current flows.' }, [56.5, 43]]],
+      fact: { ar: 'العامل القوي يستطيع أن ينتج نحو 75 واط طوال يوم عمل كامل. ومكيف الهواء يحتاج إلى أضعاف ذلك بكثير!', en: 'A fit worker can keep up about 75 watts through a full working day. An air conditioner needs many times more!' },
+      q: { ask: { ar: 'ماذا يحدث للقدرة عندما تسرع؟', en: 'What happens to the power when you pedal faster?' },
+           a: [{ ar: 'تقل', en: 'It drops' }, { ar: 'لا تتغير', en: 'It stays the same' }, { ar: 'تزيد', en: 'It rises' }], ok: 2,
+           why: { ar: 'حركة أسرع تعني طاقة أكثر في كل ثانية.', en: 'Faster movement means more energy every second.' } } },
+
+    { id: 'EP1_E7', map: [59.5, 50], name: { ar: 'البطارية البشرية', en: 'Human Battery' },
+      hook: { ar: 'هل يمكن أن تكون أنت البطارية؟', en: 'Could you be the battery?' },
+      text: { ar: 'ضع يديك على معدنين مختلفين وسيتحرك المؤشر. الرطوبة المالحة على جلدك تتفاعل مع المعدنين، فينتج تيار كهربائي صغير وآمن. البطارية العادية تعمل بالفكرة نفسها: مادتان مختلفتان بينهما وسط موصل.',
+              en: 'Put your hands on two different metals and the needle moves. The salty moisture on your skin reacts with the metals and makes a tiny, safe electric current. An ordinary battery uses the same idea: two different materials with a conductor between them.' },
+      chain: ['chem', 'elec'],
+      steps: { ar: ['ضع كل يد على قرص من معدن مختلف.', 'اقرأ المؤشر.', 'جرب معدنين متشابهين. ماذا تغير؟'],
+               en: ['Place each hand on a disc of a different metal.', 'Read the needle.', 'Now try two of the same metal. What changed?'] },
+      parts: [
+        ['close1', { ar: 'المقارنة بالبطارية', en: 'Compare with a battery' }, { ar: 'اضغط الزر الأخضر لتقارن ما أنتجته يداك ببطارية حقيقية.', en: 'Press the green button to compare your hands with a real battery.' }, [62, 43]],
+        ['close4', { ar: 'المقياس', en: 'Meter' }, { ar: 'يقيس الجهد بالملي فولت، أي بأجزاء من ألف من الفولت.', en: 'It measures voltage in millivolts, which are thousandths of a volt.' }, [46, 39]]],
+      fact: { ar: 'صنع العالم فولتا أول بطارية عام 1800 من أقراص معدنية بينها طبقات مبللة بماء مالح.', en: 'In 1800 the scientist Volta built the first battery from metal discs with layers soaked in salt water between them.' },
+      q: { ask: { ar: 'وضعت يديك على قرصين من المعدن نفسه. ماذا تتوقع؟', en: 'You put your hands on two discs of the same metal. What do you expect?' },
+           a: [{ ar: 'يكاد المؤشر لا يتحرك', en: 'The needle barely moves' }, { ar: 'يتحرك أكثر', en: 'It moves more' }], ok: 0,
+           why: { ar: 'اختلاف المعدنين هو ما يدفع التيار.', en: 'The difference between the metals is what drives the current.' } } },
+
+    { id: 'EP1_E10', map: [70, 51], name: { ar: 'الطاقة النووية', en: 'Nuclear Energy' },
+      hook: { ar: 'هل أنت مستعد لقيادة غرفة التحكم؟', en: 'Ready to run the control room?' },
+      text: { ar: 'في قلب ذرة اليورانيوم طاقة هائلة. عندما يصطدم نيوترون بنواتها تنشطر وتطلق حرارة ونيوترونات جديدة. تحول الحرارة الماء إلى بخار يدير توربينا، فتولد الكهرباء. مهمتك أن تحافظ على تفاعل هادئ ومستقر.',
+              en: 'There is enormous energy in the heart of a uranium atom. When a neutron hits its nucleus, the nucleus splits and releases heat and new neutrons. The heat turns water into steam, which spins a turbine to make electricity. Your job is to keep the reaction calm and steady.' },
+      chain: ['nuc', 'heat', 'kin', 'elec'],
+      steps: { ar: ['حرك الذراع لتبدأ المهمة.', 'راقب حرارة المفاعل على الشاشة.', 'ارفع قضبان التحكم أو اخفضها لتبقى في النطاق الآمن.'],
+               en: ['Move the lever to begin your mission.', 'Watch the reactor heat on the screen.', 'Raise or lower the control rods to stay in the safe range.'] },
+      parts: [
+        ['close4', { ar: 'ذراع التحكم', en: 'Control lever' }, { ar: 'يحرك قضبانا تمتص النيوترونات. خفضها يبطئ التفاعل ورفعها يزيده.', en: 'It moves rods that absorb neutrons. Lowering them slows the reaction, and raising them speeds it up.' }, [55, 68]],
+        ['close2', { ar: 'شاشة المفاعل', en: 'Reactor screen' }, { ar: 'ترى هنا رحلة الحرارة من الوقود إلى الماء ثم البخار.', en: 'Follow the heat here, from the fuel to the water and then to steam.' }, [50, 50]],
+        ['close1', { ar: 'لوحة المهمة', en: 'Mission panel' }, { ar: 'أزرار ومؤشرات تقودك خطوة بخطوة.', en: 'Buttons and dials that guide you step by step.' }, [38, 66]]],
+      fact: { ar: 'يولد نحو 440 مفاعلا نوويا ما يقارب 9% من كهرباء العالم، ولا ينبعث من تشغيلها ثاني أكسيد الكربون.', en: "About 440 nuclear reactors make close to 9% of the world's electricity, and running them gives off no carbon dioxide." },
+      q: { ask: { ar: 'تريد أن تهدئ التفاعل. ماذا تفعل بقضبان التحكم؟', en: 'You want to calm the reaction. What do you do with the control rods?' },
+           a: [{ ar: 'أرفعها', en: 'Raise them' }, { ar: 'أخفضها', en: 'Lower them' }], ok: 1,
+           why: { ar: 'تمتص القضبان النيوترونات فيقل الانشطار.', en: 'The rods absorb neutrons, so fewer atoms split.' } } },
+
+    { id: 'EP_X1', map: [73, 42], name: { ar: 'شبكة الطاقة', en: 'Energy Grid' },
+      hook: { ar: 'كيف تصل الكهرباء من المحطة إلى غرفتك؟', en: 'How does electricity get from the power plant to your room?' },
+      text: { ar: 'تسافر الكهرباء بجهد عال جدا حتى لا يضيع منها الكثير في الطريق. ثم تخفض المحطات الفرعية والمحولات الجهد على مراحل، حتى يناسب المستشفى والمصنع والبيت. مهمتك أن توصل الشبكة كاملة.',
+              en: 'Electricity travels at very high voltage so that little is lost along the way. Substations and transformers then lower the voltage in stages to suit hospitals, factories and homes. Your job is to connect the whole grid.' },
+      chain: ['elec', 'light'],
+      steps: { ar: ['خذ كابلا وصل المحطة بالمحطة الفرعية.', 'اقرأ أرقام الجهد عند كل مقبس وصل المتطابق منها.', 'عندما يضيء المصباح الأخضر فالتوصيل صحيح.'],
+               en: ['Take a cable and link the supply to a substation.', 'Read the voltage at each socket and connect the ones that match.', 'A green light means the connection is right.'] },
+      parts: [
+        ['close3', { ar: 'التوصيل', en: 'Connecting' }, { ar: 'كابلات تصل المحطات بعضها ببعض. لكل مقبس رقم يبين الجهد، فابحث عن الرقم نفسه.', en: 'Cables link the stations together. Every socket shows its voltage, so look for the same number.' }, [60.4, 36]],
+        ['close4', { ar: 'المحطة الفرعية', en: 'Substation' }, { ar: 'تستقبل 110 كيلوفولت وتخفضها إلى 20 أو 10 كيلوفولت.', en: 'It receives 110 kilovolts and lowers it to 20 or 10 kilovolts.' }, [53, 79]],
+        ['close5', { ar: 'المحول', en: 'Transformer' }, { ar: 'يخفض 10 كيلوفولت إلى 230 أو 400 فولت لتناسب البيوت.', en: 'It lowers 10 kilovolts to 230 or 400 volts, ready for homes.' }, [43, 71]]],
+      fact: { ar: 'نرفع الجهد قبل النقل لأن التيار يقل حينها، فتقل الحرارة الضائعة في الأسلاك.', en: 'We raise the voltage before sending electricity because the current gets smaller, so the wires lose less heat.' } },
+
+    { id: 'EP4-2_E6', map: [58, 42.5], name: { ar: 'اكتشاف الطاقات المتجددة', en: 'Explore Renewable Energy' },
+      hook: { ar: 'هل تكفي الطبيعة لتشغيل بيت كامل؟', en: 'Can nature power a whole house?' },
+      text: { ar: 'الشمس والرياح والأمواج وحرارة الأرض مصادر لا تنفد، تتجدد حولنا كل يوم. لكل مصدر طريقته في إنتاج الطاقة. شغلها كلها معا لتعمل جميع الأجهزة على الجدار.',
+              en: "The Sun, the wind, the waves and the Earth's heat are renewed around us every day. Each one gives us energy in its own way. Get them all going to power every device on the wall." },
+      chain: ['kin', 'elec', 'light'],
+      steps: { ar: ['اضغط المكبس لتطلق حرارة الأرض.', 'أدر المقابض لتشغل الشمس والرياح والأمواج.', 'حاول مع أصدقائك تشغيلها كلها في وقت واحد.'],
+               en: ['Press the plunger to release the heat of the Earth.', 'Turn the handles to start the Sun, wind and waves.', 'With your friends, try to run them all at once.'] },
+      parts: [
+        ['close1', { ar: 'حرارة الأرض', en: "Earth's heat" }, { ar: 'أنابيب تنقل الدفء من باطن الأرض إلى البيت.', en: 'Pipes carry warmth from underground to the house.' }, [33, 58]],
+        ['close2', { ar: 'الشمس', en: 'The Sun' }, { ar: 'ينتقل الضوء إلى اللوح الشمسي، فيشغل جهاز الألعاب.', en: 'Light travels to the solar panel, which powers the game controller.' }, [38, 45]],
+        ['close3', { ar: 'الرياح', en: 'Wind' }, { ar: 'أدر العمود فيهب الهواء وتدور المروحة.', en: 'Turn the post, and the air starts to blow and spin the fan.' }, [51, 85]],
+        ['right45', { ar: 'الأمواج', en: 'Waves' }, { ar: 'حرك العجلة لتحاكي الموج وتشغل الحاسوب.', en: 'Move the wheel to act like the waves and power the laptop.' }, [67, 68]]],
+      fact: { ar: 'نسميها طاقة متجددة لأن الطبيعة تعوضها أسرع مما نستهلكها.', en: 'We call it renewable because nature replaces it faster than we use it.' } },
+
+    { id: 'EP1_E1', map: [65, 45], name: { ar: 'تحولات الطاقة', en: 'Energy Transfer' },
+      hook: { ar: 'كم مرة تغير الطاقة شكلها في رحلة كرة واحدة؟', en: "How many times does energy change form in one ball's journey?" },
+      text: { ar: 'هذا المجسم العملاق يعمل بحركتك. تدير الأسطوانة فتصعد الكرة وتخزن طاقة وضع، ثم تنزلق في المسارات فتصبح طاقتها حركية، وتطرق وترن فتصبح صوتا.',
+              en: 'This giant sculpture runs on your movement. Spin the cylinder and a ball climbs, storing potential energy. Then it races down the tracks as kinetic energy, and it knocks and rings as sound.' },
+      chain: ['chem', 'kin', 'pot', 'kin', 'sound'],
+      steps: { ar: ['ضع كرة في المسار وأدر الأسطوانة الزرقاء.', 'تابع الكرة وهي تصعد ثم تهبط.', 'غط اللوح الشمسي بيدك وراقب كيف يتغير الطريق.'],
+               en: ['Load a ball and spin the blue cylinder.', 'Follow the ball as it climbs, then falls.', 'Cover the solar panel with your hand and see the route change.'] },
+      parts: [
+        ['close1', { ar: 'الرافع الحلزوني', en: 'Spiral lift' }, { ar: 'ينقل الحزام دوران الأسطوانة إلى الحلزون فترتفع الكرة.', en: 'A belt passes the spin of the cylinder to a spiral that lifts the ball.' }, [23.3, 63.5]],
+        ['close3', { ar: 'الحساس الشمسي', en: 'Solar sensor' }, { ar: 'لوح صغير يعمل بالضوء. إذا حجبته أغلق ذراع أصفر المسار.', en: 'A small panel that runs on light. Shade it, and a yellow arm closes the track.' }, [10.3, 64]],
+        ['close4', { ar: 'محول المسار', en: 'Track switch' }, { ar: 'المسار مفتوح؟ تكمل الكرة طريقها. مغلق؟ تهبط إلى الأسفل.', en: 'Track open? The ball carries on. Closed? It drops down.' }, [22.5, 27]]],
+      fact: { ar: 'تتوقف الكرة في النهاية لأن الاحتكاك يحول حركتها إلى حرارة قليلة لا نشعر بها.', en: 'The ball stops in the end because friction turns its motion into a little heat, too small to feel.' } },
+
+    { id: 'EP3_E9', map: [91, 95], name: { ar: 'اكتشاف الطاقة الشمسية', en: 'Explore Solar Energy' },
+      hook: { ar: 'ماذا تفعل غيمة صغيرة بمدينة تعمل بالشمس؟', en: 'What does one small cloud do to a city that runs on sunlight?' },
+      text: { ar: 'تحول الخلايا الشمسية الضوء إلى كهرباء مباشرة. حرك الغيوم والألواح وراقب عمود الضوء: كلما وصل ضوء أكثر إلى الخلايا أضاءت معالم أكثر من مدن المملكة.',
+              en: 'Solar cells turn light straight into electricity. Move the clouds and the panels and watch the column of lights. The more light reaches the cells, the more Saudi landmarks light up.' },
+      chain: ['light', 'elec', 'light'],
+      steps: { ar: ['حرك الألواح الصغيرة على مساراتها.', 'ضع الغيمة أمام الشمس ثم أبعدها.', 'حاول أن تضيء المعالم كلها.'],
+               en: ['Slide the small panels along their tracks.', 'Put the cloud in front of the Sun, then move it away.', 'Try to light every landmark.'] },
+      parts: [
+        ['close2', { ar: 'الألواح', en: 'Panels' }, { ar: 'موضع اللوح واتجاهه يغيران كمية الضوء التي يستقبلها.', en: "A panel's position and direction change how much light it catches." }, [51, 62]],
+        ['close3', { ar: 'الغيوم', en: 'Clouds' }, { ar: 'تحجب جزءا من الضوء فتقل الكهرباء، لكنها لا تنقطع دائما.', en: 'They block part of the light, so there is less electricity, though rarely none.' }, [43, 55]],
+        ['close4', { ar: 'عمود الضوء والمعالم', en: 'Light column and landmarks' }, { ar: 'يرتفع الضوء مع زيادة الكهرباء فتضيء المعالم واحدا بعد آخر.', en: 'The light climbs as electricity increases, and landmarks light up one by one.' }, [49.5, 42]]],
+      fact: { ar: 'تصنع معظم الخلايا الشمسية من السيليكون، وهو عنصر موجود في رمال الصحراء.', en: 'Most solar cells are made of silicon, an element found in desert sand.' },
+      q: { ask: { ar: 'أي وضع ينتج كهرباء أكثر؟', en: 'Which gives more electricity?' },
+           a: [{ ar: 'لوح مواجه للشمس', en: 'A panel facing the Sun' }, { ar: 'لوح خلف غيمة', en: 'A panel behind a cloud' }], ok: 0,
+           why: { ar: 'ضوء أكثر على الخلية يعني تيارا أكبر.', en: 'More light on the cell means more current.' } } },
+
+    { id: 'EP3_E1', map: [94, 107], name: { ar: 'صيد الطاقة', en: 'Energy Capture' },
+      hook: { ar: 'هل قدماك أسرع من مصادر الطاقة؟', en: 'Are your feet faster than the falling energy?' },
+      text: { ar: 'لكل مصدر طاقة تقنية تناسبه. تهبط المصادر على الشاشة، وعليك أن تخطو على التقنية الصحيحة في الوقت المناسب لتلتقطها. لعبة سريعة تتعلم فيها رموز الطاقة وأنت تتحرك.',
+              en: 'Every energy source needs the right technology. Sources fall down the screen, and you step on the matching technology in time to catch them. It is a quick game that teaches the energy symbols while you move.' },
+      chain: ['chem', 'kin'],
+      steps: { ar: ['قف على البلاطات الخضراء.', 'راقب المصدر الذي يهبط على الشاشة.', 'اخط على التقنية التي تناسبه قبل أن يفوتك.'],
+               en: ['Stand on the green tiles.', 'Watch which source is falling.', 'Step on the technology that matches it before it passes.'] },
+      parts: [
+        ['close1', { ar: 'بلاطات القدمين', en: 'Foot tiles' }, { ar: 'كل بلاطة تمثل تقنية من تقنيات الطاقة.', en: 'Each tile stands for one energy technology.' }, [41, 78]],
+        ['close3', { ar: 'مصادر الطاقة', en: 'Energy sources' }, { ar: 'تعرف على الرموز قبل أن تبدأ الجولة.', en: 'Get to know the symbols before the round starts.' }, [50, 29]]],
+      fact: { ar: 'لا يعتمد العالم على مصدر واحد، بل على مزيج من المصادر يكمل بعضها بعضا.', en: 'The world does not rely on a single source. It uses a mix, with each source filling gaps left by the others.' } },
+
+    { id: 'EP3_E4', map: [80, 107], name: { ar: 'محطة توليد الطاقة', en: 'Power Plant' },
+      hook: { ar: 'هل تعرف الترتيب الصحيح لصناعة الكهرباء؟', en: 'Do you know the right order for making electricity?' },
+      text: { ar: 'تبدأ الرحلة بوقود يحترق فيسخن الماء حتى يصير بخارا. يدير البخار التوربين، ويدير التوربين المولد، فتخرج الكهرباء إلى الشبكة. رتب المراحل بنفسك وستدب الحياة في المحطة.',
+              en: 'The journey starts with burning fuel that heats water into steam. Steam spins the turbine, the turbine spins the generator, and electricity flows out to the grid. Put the stages in order yourself and the plant comes alive.' },
+      chain: ['chem', 'heat', 'kin', 'elec'],
+      steps: { ar: ['اقرأ البطاقات المضيئة.', 'اضغط الأزرار بترتيب المراحل من الوقود إلى الشبكة.', 'شاهد كل جزء وهو يعمل خلف الزجاج.'],
+               en: ['Read the glowing cards.', 'Press the buttons in order, from fuel to grid.', 'Watch each part start up behind the glass.'] },
+      parts: [
+        ['close1', { ar: 'أزرار المراحل', en: 'Stage buttons' }, { ar: 'غرفة احتراق، غلاية، توربين، مولد، محول، شبكة.', en: 'Burner, boiler, turbine, generator, transformer, grid.' }, [47, 62]],
+        ['close5', { ar: 'داخل المحطة', en: 'Inside the plant' }, { ar: 'التوربين الأزرق متصل بالمولد، والأنبوب الأحمر هو الغلاية.', en: 'The blue turbine is joined to the generator, and the red cylinder is the boiler.' }, [40, 33]],
+        ['close4', { ar: 'الوقود', en: 'Fuel' }, { ar: 'براميل النفط هنا تمثل الطاقة الكيميائية المخزنة.', en: 'These oil barrels stand for stored chemical energy.' }, [24, 48]]],
+      fact: { ar: 'المحطة النووية تستخدم بخارا وتوربينا ومولدا أيضا. الفرق في مصدر الحرارة: انشطار الذرات بدل الاحتراق.', en: 'A nuclear plant uses steam, a turbine and a generator too. The difference is the heat source: splitting atoms instead of burning.' },
+      q: { ask: { ar: 'ما الذي يدير التوربين مباشرة؟', en: 'What turns the turbine directly?' },
+           a: [{ ar: 'اللهب', en: 'The flame' }, { ar: 'البخار', en: 'Steam' }, { ar: 'الكهرباء', en: 'Electricity' }], ok: 1,
+           why: { ar: 'يندفع البخار الساخن على الريش فتدور.', en: 'Hot steam rushes at the blades and makes them spin.' } } },
+
+    { id: 'EP3_E5', map: [64, 107], name: { ar: 'توليد الكهرباء', en: 'Generating Electricity' },
+      hook: { ar: 'أي مصباح سيتعب يدك أكثر؟', en: 'Which bulb will tire your arm the most?' },
+      text: { ar: 'أدر المقبض لتولد الكهرباء بيدك، ثم شغل المصابيح واحدا بعد آخر. المصباح القديم يجعل المقبض ثقيلا، ومصباح LED يجعله خفيفا، لأن المصباح الموفر يعطي ضوءه بطاقة أقل.',
+              en: 'Turn the handle to make electricity by hand, then switch on the bulbs one by one. An old bulb makes the handle heavy, and an LED makes it light. An efficient bulb gives its light for less energy.' },
+      chain: ['mus', 'elec', 'light', 'heat'],
+      steps: { ar: ['شغل مفتاح مصباح واحد.', 'أدر المقبض واشعر بالمقاومة.', 'بدل المصباح وقارن الجهد في يدك.'],
+               en: ['Switch on one bulb.', 'Turn the handle and feel how hard it is.', 'Change bulbs and compare the effort.'] },
+      parts: [
+        ['close1', { ar: 'المولد اليدوي', en: 'Hand generator' }, { ar: 'يحول دوران يدك إلى تيار كهربائي.', en: 'It turns the spin of your hand into electric current.' }, [81, 53]],
+        ['close2', { ar: 'المصابيح القديمة', en: 'Older bulbs' }, { ar: 'هي الأقرب إلى المولد. تضيء لأن سلكا رفيعا يسخن بشدة، فيضيع معظم الطاقة حرارة.', en: 'They sit closest to the generator. They glow because a thin wire gets very hot, so most of the energy is lost as heat.' }, [51, 45]],
+        ['close3', { ar: 'المصابيح الأحدث', en: 'Newer bulbs' }, { ar: 'مصابيح LED هي الأبعد عن المولد اليدوي. ضوؤها يحتاج إلى طاقة أقل، فيصبح المقبض أخف.', en: 'The LED lamps sit furthest from the hand generator. Their light needs less energy, so the handle feels lighter.' }, [24.5, 45]]],
+      fact: { ar: 'يطلق المصباح المتوهج القديم نحو 90% من طاقته حرارة لا ضوءا.', en: 'An old incandescent bulb gives off about 90% of its energy as heat, not light.' },
+      q: { ask: { ar: 'أي مصباح يجعل المقبض أخف؟', en: 'Which bulb makes the handle easiest to turn?' },
+           a: [{ ar: 'المتوهج القديم', en: 'Old incandescent' }, { ar: 'LED', en: 'LED' }], ok: 1,
+           why: { ar: 'يحتاج إلى طاقة أقل بكثير ليعطي الضوء نفسه.', en: 'It needs far less energy for the same light.' } } },
+
+    { id: 'EP3_E2', map: [50, 107], name: { ar: 'مراحل الطاقة', en: 'Energy Stages' },
+      hook: { ar: 'من الشمس إلى هاتفك.. ما الخطوات بينهما؟', en: 'From the Sun to your phone: what happens in between?' },
+      text: { ar: 'لا تصل الطاقة إلينا جاهزة، بل تمر بمراحل: مصدر، ثم تحويل، ثم نقل، ثم استخدام. رتب المراحل على الشاشة، وإذا نجحت عمل الجهاز الحقيقي أمامك.',
+              en: 'Energy does not reach us ready to use. It passes through stages: a source, a conversion, a journey, then a use. Put the stages in order on the screen, and if you get it right, the real object in front of you starts working.' },
+      chain: ['light', 'elec', 'kin'],
+      steps: { ar: ['المس الشاشة واختر التحدي.', 'اسحب المراحل إلى ترتيبها الصحيح.', 'انظر حولك. أي جهاز بدأ يعمل؟'],
+               en: ['Touch the screen and pick a challenge.', 'Drag the stages into the right order.', 'Look around. Which object has started working?'] },
+      parts: [
+        ['close3', { ar: 'المروحة والقدر والسيارة', en: 'Fan, pot and car' }, { ar: 'حركة وحرارة وتنقل: ثلاثة استخدامات للطاقة.', en: 'Motion, heat and transport are three ways we use energy.' }, [34, 49]],
+        ['close2', { ar: 'المصباح والهاتف', en: 'Bulb and phone' }, { ar: 'الكهرباء نفسها تصير ضوءا هنا وصورة وصوتا هناك.', en: 'The same electricity becomes light here, and pictures and sound there.' }, [63, 63]],
+        ['close5', { ar: 'التحدي', en: 'The challenge' }, { ar: 'رتب المراحل من المصدر إلى الاستخدام.', en: 'Arrange the stages from source to use.' }, [48, 46]]],
+      fact: { ar: 'في كل تحويل يضيع جزء من الطاقة حرارة. لذلك كلما قلت الخطوات قل الضياع غالبا.', en: 'Every conversion loses some energy as heat, so fewer steps usually means less waste.' } },
+
+    { id: 'EP3_E8', map: [35, 107], name: { ar: 'شركاء الطاقة', en: 'Energy Partners' },
+      hook: { ar: 'من شريك الشمس؟ ومن شريك الرياح؟', en: "Who is the Sun's partner? And the wind's?" },
+      text: { ar: 'لا تكفي الشمس وحدها لتشغيل مصباح. تحتاج إلى شريك: لوح شمسي. وللرياح توربين، ولليورانيوم مفاعل. طابق كل مصدر مع التقنية التي تحول طاقته إلى كهرباء.',
+              en: 'The Sun cannot run a lamp on its own. It needs a partner, the solar panel. The wind has the turbine, and uranium has the reactor. Match each source with the technology that turns its energy into electricity.' },
+      chain: ['light', 'elec'],
+      steps: { ar: ['استخدم الأزرار لتغير الصور.', 'ابحث عن المصدر والتقنية المتوافقين.', 'تحقق من إجابتك ثم جرب زوجا آخر.'],
+               en: ['Use the buttons to change the pictures.', 'Find a source and a technology that belong together.', 'Check your answer, then try another pair.'] },
+      parts: [
+        ['close1', { ar: 'الشمس واللوح الشمسي', en: 'Sun and solar panel' }, { ar: 'زوج متوافق: ضوء من جهة وكهرباء من الأخرى.', en: 'A matching pair, with light on one side and electricity on the other.' }, [45, 61]],
+        ['close3', { ar: 'الرياح والتوربين', en: 'Wind and turbine' }, { ar: 'الهواء المتحرك يدير الشفرات.', en: 'Moving air turns the blades.' }, [53, 56]],
+        ['close2', { ar: 'الأزرار', en: 'Buttons' }, { ar: 'ثلاثة ألوان تتحكم في اللعبة.', en: 'Three coloured buttons run the game.' }, [58, 61.5]]],
+      fact: { ar: 'اللوح الشمسي ليس فيه أي جزء يدور، بينما تعتمد محطات كثيرة على توربين دوار.', en: 'A solar panel has no spinning parts, while many other power plants depend on a turning turbine.' } },
+
+    { id: 'EP4_E3', map: [7, 107], name: { ar: 'خلف المقبس', en: 'Behind the Socket' },
+      hook: { ar: 'ماذا يختبئ خلف المقبس في غرفتك؟', en: 'What hides behind the socket in your room?' },
+      text: { ar: 'خلف كل مقبس طريق طويل: أسلاك في الجدار، ثم لوحة كهرباء، ثم كابلات ومحولات حتى محطة التوليد. اسحب الكابل العملاق وسافر عكس اتجاه الكهرباء لتكتشف مصدرها.',
+              en: 'Behind every socket is a long road: wires in the wall, an electrical panel, then cables and transformers all the way to the power plant. Pull the giant cable and travel back along the electricity to find where it comes from.' },
+      chain: ['elec'],
+      steps: { ar: ['اسحب الكابل الأسود.', 'تابع الرحلة على الشاشة.', 'عد المراحل التي مررت بها.'],
+               en: ['Pull the black cable.', 'Follow the trip on the screen.', 'Count the stages you pass.'] },
+      parts: [
+        ['close1', { ar: 'الكابل', en: 'Cable' }, { ar: 'في داخله نحاس يوصل الكهرباء، وغلافه عازل يحميك.', en: 'Copper inside carries the electricity, and the insulating cover protects you.' }, [49, 84]],
+        ['close4', { ar: 'الشاشة', en: 'Screen' }, { ar: 'تأخذك داخل الجدار ثم إلى خارج البيت.', en: 'It takes you inside the wall, then out of the house.' }, [49, 50]]],
+      fact: { ar: 'تردد الكهرباء في المملكة 60 هرتز، أي أن التيار يكمل 60 دورة في كل ثانية.', en: 'Mains electricity in Saudi Arabia runs at 60 hertz, so the current completes 60 cycles every second.' } },
+
+    { id: 'EP3_E6', map: [21, 107], name: { ar: 'الطائرات الشمسية', en: 'Solar Airplanes' },
+      hook: { ar: 'هل تطير طائرة بلا وقود؟', en: 'Can a plane fly without fuel?' },
+      text: { ar: 'على ظهر كل طائرة خلايا شمسية صغيرة. وجه الضوء نحوها فتتولد كهرباء تدير المروحة، وتبدأ الطائرة بالدوران فوق رأسك. إذا ابتعد الضوء توقفت.',
+              en: 'Every plane here carries small solar cells. Aim light at them and they make electricity that turns the propeller, and the plane begins to circle above you. Move the light away and it stops.' },
+      chain: ['light', 'elec', 'kin'],
+      steps: { ar: ['أمسك مقبضي القرص.', 'أمله حتى يصل الضوء إلى الخلايا.', 'تتبع الطائرة بالضوء لتبقيها في الحركة.'],
+               en: ['Hold the two handles of the disc.', 'Tilt it until the light reaches the cells.', 'Follow the plane with the light to keep it moving.'] },
+      parts: [
+        ['close1', { ar: 'قرص التوجيه', en: 'Aiming disc' }, { ar: 'به توجه الضوء نحو الطائرة.', en: 'Use it to send light toward the plane.' }, [63, 72]],
+        ['close4', { ar: 'الطائرة', en: 'The plane' }, { ar: 'المربع الأزرق هو الخلايا الشمسية، ومنه تأتي الكهرباء.', en: 'The blue square is the solar cells, where the electricity comes from.' }, [57, 27]]],
+      fact: { ar: 'عام 2016 أكملت طائرة «سولار إمبلس 2» رحلة حول العالم بلا وقود، نحو 40,000 كيلومتر، بأكثر من 17,000 خلية شمسية.', en: 'In 2016 the plane Solar Impulse 2 finished a trip around the world without fuel, about 40,000 km, using more than 17,000 solar cells.' },
+      q: { ask: { ar: 'ما الذي يدير مروحة الطائرة؟', en: "What turns the plane's propeller?" },
+           a: [{ ar: 'ضغط الضوء عليها', en: 'Light pushing on it' }, { ar: 'كهرباء من الخلايا', en: 'Electricity from the cells' }], ok: 1,
+           why: { ar: 'تحول الخلايا الضوء إلى كهرباء تشغل المحرك.', en: 'The cells turn light into electricity that runs the motor.' } } },
+
+    { id: 'EP4_E1', map: [21, 84], name: { ar: 'طاقة الرياح', en: 'Wind Energy' },
+      hook: { ar: 'أين تبني مزرعة رياح ناجحة؟', en: 'Where would you build a great wind farm?' },
+      text: { ar: 'الرياح هواء يتحرك من ضغط عال إلى ضغط منخفض. صمم مزرعتك: اختر الموقع وشكل الشفرات وارتفاع البرج. لكل اختيار ميزة وثمن، ومهمتك أن تصل إلى أفضل توازن.',
+              en: 'Wind is air moving from high pressure to low pressure. Design your own farm by choosing the place, the blade shape and the tower height. Every choice has a benefit and a cost, and your job is to find the best balance.' },
+      chain: ['kin', 'elec'],
+      steps: { ar: ['اختر لغتك على الشاشة.', 'حدد الموقع: جبل أم بحر أم هضبة؟', 'اختر الشفرات والارتفاع وشاهد النتيجة على الطاولة.'],
+               en: ['Choose your language on the screen.', 'Pick a place: mountain, sea or plateau?', 'Choose blades and height, then see the result on the table.'] },
+      parts: [
+        ['close2', { ar: 'خريطة الموقع', en: 'Site map' }, { ar: 'الجبال رياحها قوية لكن النقل إليها صعب. البحر رياحه ثابتة لكن البناء فيه مكلف. الهضبة واسعة وأقل تكلفة.', en: 'Mountains have strong wind but are hard to reach. The sea has steady wind but costs more to build in. A plateau is wide and cheaper.' }, [50, 52]],
+        ['close5', { ar: 'مهمتك', en: 'Your mission' }, { ar: 'يرافقك الروبوت من اختيار الموقع حتى النتيجة.', en: 'The robot guides you from choosing a site to the final result.' }, [53, 77]]],
+      fact: { ar: 'في دومة الجندل 99 توربينا بقدرة 400 ميجاواط، تكفي نحو 70,000 منزل.', en: 'Dumat Al Jandal has 99 turbines with a capacity of 400 megawatts, enough for about 70,000 homes.' },
+      q: { ask: { ar: 'لماذا تكون التوربينات عالية؟', en: 'Why are turbines so tall?' },
+           a: [{ ar: 'لأن الرياح أقوى في الأعلى', en: 'Wind is stronger higher up' }, { ar: 'لتقترب من الشمس', en: 'To get closer to the Sun' }], ok: 0,
+           why: { ar: 'قرب الأرض تبطئ الأشجار والمباني الهواء.', en: 'Near the ground, trees and buildings slow the air down.' } } },
+
+    { id: 'EP2_E1', map: [33, 60.5], name: { ar: 'ماذا تعرف عن الطاقة؟', en: 'Energy Quiz' },
+      hook: { ar: 'هل أنت خبير في مجال الطاقة؟', en: 'Are you an energy expert?' },
+      text: { ar: 'أمامك مجسمات صغيرة، وكل واحد منها يمثل مصدرا للطاقة. اسمع السؤال ثم اضغط المصدر الصحيح قبل انتهاء الوقت. تحد سريع تكتشف به ما تعرفه وما بقي لتتعلمه.',
+              en: 'In front of you are small models, each one standing for an energy source. Take the question, then press the right source before time runs out. It is a quick way to find out what you know and what is left to learn.' },
+      chain: [],
+      steps: { ar: ['اضغط مجسما لتبدأ وتختار اللغة.', 'اقرأ السؤال على الشاشة.', 'اضغط المصدر الصحيح بسرعة.'],
+               en: ['Press a model to start and choose a language.', 'Read the question on the screen.', 'Press the right source quickly.'] },
+      parts: [
+        ['close4', { ar: 'مجسمات المصادر', en: 'Source models' }, { ar: 'نفط ورياح وشمس وحرارة أرض وغيرها. كل مجسم زر.', en: 'Oil, wind, Sun, geothermal and more. Every model is a button.' }, [38, 38]],
+        ['close5', { ar: 'المؤقت والنتيجة', en: 'Timer and score' }, { ar: 'راقب الوقت المتبقي ونتيجتك على الشاشة.', en: 'Keep an eye on the time left and your score.' }, [50, 28]]],
+      fact: { ar: 'الرياح والأمواج والوقود الأحفوري تعود طاقتها إلى الشمس. أما الطاقة النووية وحرارة الأرض فلا.', en: 'Wind, waves and fossil fuels all trace back to the Sun. Nuclear and geothermal energy do not.' } },
+
+    { id: 'EP3_E10', map: [32, 53.5], name: { ar: 'استغلال طاقة الرياح', en: 'Wind Energy Capture' },
+      hook: { ar: 'كيف خدمت الرياح الإنسان منذ القدم؟', en: 'How has wind helped people since ancient times?' },
+      text: { ar: 'قبل الكهرباء بقرون دفعت الرياح السفن وأدارت الطواحين. واليوم تدير التوربينات. ضع كل نموذج في مجرى الهواء وشاهد كيف تتحول حركة الهواء إلى عمل مفيد.',
+              en: 'Centuries before electricity, wind pushed ships and turned mills. Today it spins turbines. Put each model in the stream of air and see how moving air becomes useful work.' },
+      chain: ['kin', 'elec'],
+      steps: { ar: ['اضغط الزر الأخضر ليبدأ الهواء.', 'حرك أحد النماذج إلى مجرى الهواء.', 'قارن بين القارب والطاحونة والتوربين.'],
+               en: ['Press the green button to start the air.', 'Slide one of the models into the airstream.', 'Compare the boat, the mill and the turbine.'] },
+      parts: [
+        ['close3', { ar: 'القارب والتوربين', en: 'Boat and turbine' }, { ar: 'الهواء يدفع الشراع إلى الأمام ويدير الشفرات في مكانها.', en: 'Air pushes the sail forward and turns the blades on the spot.' }, [44, 38]],
+        ['close5', { ar: 'مجرى الهواء', en: 'Airstream' }, { ar: 'ينتقل الهواء من أنبوب إلى الأنبوب المقابل.', en: 'Air travels from one curved tube to the one facing it.' }, [57, 34]]],
+      fact: { ar: 'ظهرت طواحين الهواء في بلاد فارس قبل أكثر من ألف عام، واستخدمت لطحن الحبوب.', en: 'Windmills appeared in Persia more than a thousand years ago and were used to grind grain.' } },
+
+    { id: 'EP4_E4', map: [30.3, 48.5], name: { ar: 'الدوائر الكهربائية', en: 'Electricity Circuits' },
+      hook: { ar: 'هل تستطيع أن تضيء المصباح بسلكين فقط؟', en: 'Can you light the bulb with just two wires?' },
+      text: { ar: 'لا يسري التيار إلا في طريق مغلق يبدأ من المصدر ويعود إليه. إذا انقطع الطريق في أي نقطة توقف كل شيء. صل الأسلاك وابن دائرتك: مصباحا أو مروحة.',
+              en: 'Current only flows around a closed path that leaves the source and returns to it. Break the path anywhere and everything stops. Connect the wires and build your own circuit for a bulb or a fan.' },
+      chain: ['elec', 'light', 'kin'],
+      steps: { ar: ['خذ سلكا وصله بالمصدر في الوسط.', 'صل السلك الثاني لتغلق الدائرة.', 'أضف مفتاحا أو مصباحا آخر وراقب الفرق.'],
+               en: ['Take a wire and connect it to the source in the middle.', 'Add the second wire to close the circuit.', 'Add a switch or another bulb and see what changes.'] },
+      parts: [
+        ['close2', { ar: 'دائرة الإضاءة', en: 'Lighting circuit' }, { ar: 'سلك للذهاب وسلك للعودة، فيضيء المصباح.', en: 'One wire out and one wire back, and the bulb lights.' }, [46, 53]],
+        ['close1', { ar: 'دائرة التكييف', en: 'Air conditioning circuit' }, { ar: 'مراوح صغيرة تتحول فيها الكهرباء إلى حركة هواء.', en: 'Small fans turn electricity into moving air.' }, [59, 42]]],
+      fact: { ar: 'مفتاح الإضاءة في غرفتك يفعل شيئا بسيطا جدا: يفتح الدائرة أو يغلقها.', en: 'The light switch in your room does something very simple. It opens or closes a circuit.' },
+      q: { ask: { ar: 'قطعت سلكا واحدا في دائرة بسيطة. ماذا يحدث؟', en: 'You cut one wire in a simple circuit. What happens?' },
+           a: [{ ar: 'يضيء المصباح نصف إضاءة', en: 'The bulb glows at half brightness' }, { ar: 'ينطفئ المصباح', en: 'The bulb goes out' }], ok: 1,
+           why: { ar: 'لم يعد الطريق مغلقا فتوقف التيار.', en: 'The path is no longer closed, so the current stops.' } } },
+
+    { id: 'EP4_E5', map: [32, 43], name: { ar: 'الطاقة في أجهزة التبريد', en: 'Energy in Cooling' },
+      hook: { ar: 'هل تصنع الثلاجة البرد؟', en: 'Does a fridge make cold?' },
+      text: { ar: 'الثلاجة لا تصنع البرد، بل تنقل الحرارة من داخلها إلى خارجها. عند ضغط الغاز ترتفع حرارته، وعندما يتمدد يبرد. أدر المقبض والمس الأنبوبين لتشعر بالفرق بيدك.',
+              en: 'A fridge does not make cold. It moves heat from inside to outside. When a gas is squeezed it gets hotter, and when it expands it cools. Turn the handle and touch the two coils to feel the difference.' },
+      chain: ['mus', 'kin', 'heat'],
+      steps: { ar: ['أدر العجلة الصفراء لتشغل الضاغط.', 'حرك الذراع بين الفتح والإغلاق.', 'المس الملفين. أيهما أبرد؟'],
+               en: ['Turn the yellow wheel to run the compressor.', 'Move the lever between open and closed.', 'Touch the two coils. Which is colder?'] },
+      parts: [
+        ['close1', { ar: 'العجلة والضاغط', en: 'Wheel and compressor' }, { ar: 'حركتك تضغط الغاز كما يفعل محرك الثلاجة.', en: "Your movement squeezes the gas, just as a fridge's motor does." }, [50, 60]],
+        ['close3', { ar: 'المقياسان', en: 'Two gauges' }, { ar: 'الأحمر للضغط العالي والأزرق للضغط المنخفض.', en: 'Red shows high pressure, and blue shows low pressure.' }, [57.5, 41]],
+        ['close2', { ar: 'الملفان النحاسيان', en: 'Copper coils' }, { ar: 'أحدهما يطلق الحرارة والآخر يمتصها.', en: 'One gives off heat, and the other takes it in.' }, [39, 55]]],
+      fact: { ar: 'لو تركت باب الثلاجة مفتوحا فلن تبرد الغرفة، بل ستصبح أدفأ قليلا!', en: 'Leaving the fridge door open will not cool the room. It will make it slightly warmer!' },
+      q: { ask: { ar: 'ماذا يحدث للغاز عندما نضغطه بسرعة؟', en: 'What happens to a gas when we squeeze it quickly?' },
+           a: [{ ar: 'يسخن', en: 'It heats up' }, { ar: 'يبرد', en: 'It cools down' }], ok: 0,
+           why: { ar: 'مثل منفاخ الدراجة الذي يسخن عند النفخ.', en: 'It is like a bicycle pump warming up as you use it.' } } },
+
+    { id: 'EP1_E5', map: [27, 41], name: { ar: 'صاروخ الهيدروجين', en: 'Hydrogen Rocket' },
+      hook: { ar: 'هل ينطلق صاروخ وقوده من الماء؟', en: 'Can a rocket launch on fuel made from water?' },
+      text: { ar: 'أدر المقبض فتولد كهرباء تفصل الماء إلى هيدروجين وأكسجين. وعندما يتجمع ما يكفي من الغاز تطلق شرارة صغيرة، فيتحد الغازان من جديد وتنطلق طاقة تدفع الصاروخ إلى الأعلى.',
+              en: 'Turn the handle to make electricity that splits water into hydrogen and oxygen. When enough gas has gathered, a small spark makes the gases join again, and the energy released pushes the rocket up.' },
+      chain: ['mus', 'elec', 'chem', 'kin'],
+      steps: { ar: ['أدر المقبض وراقب الفقاعات في الماء.', 'انتظر حتى يصل المؤشر إلى المنطقة الصفراء.', 'اضغط الزر الأخضر.. وانطلق!'],
+               en: ['Turn the handle and watch bubbles form in the water.', 'Wait for the needle to reach the yellow zone.', 'Press the green button and lift off!'] },
+      parts: [
+        ['close1', { ar: 'المقبض', en: 'Handle' }, { ar: 'مولد صغير يحول حركة يدك إلى كهرباء.', en: 'A small generator that turns your movement into electricity.' }, [50, 57]],
+        ['close4', { ar: 'المؤشر وزر الإطلاق', en: 'Gauge and launch button' }, { ar: 'يبين المؤشر ضغط الغاز. الأصفر يعني جاهز للإطلاق.', en: 'The gauge shows the gas pressure. Yellow means ready to launch.' }, [44.5, 61]],
+        ['close5', { ar: 'الصاروخ', en: 'The rocket' }, { ar: 'يجلس فوق الماء حيث يتجمع الهيدروجين.', en: 'It sits above the water, where the hydrogen gathers.' }, [47.5, 34]]],
+      fact: { ar: 'الكيلوغرام من الهيدروجين فيه نحو 3 أضعاف طاقة الكيلوغرام من البنزين، ولهذا يستخدم وقودا للصواريخ.', en: 'A kilogram of hydrogen holds about 3 times the energy of a kilogram of petrol, which is why it is used as rocket fuel.' },
+      q: { ask: { ar: 'ماذا ينتج عندما يتحد الهيدروجين والأكسجين؟', en: 'What forms when hydrogen and oxygen join?' },
+           a: [{ ar: 'ماء', en: 'Water' }, { ar: 'دخان أسود', en: 'Black smoke' }], ok: 0,
+           why: { ar: 'يعودان ماء كما كانا، ومعهما طاقة منطلقة.', en: 'They become water again and release energy.' } } },
+
+    { id: 'EP1_E4', map: [39.3, 45], name: { ar: 'مسدس الكرة', en: 'Pop Gun' },
+      hook: { ar: 'ما الذي يقذف الكرة وهو لا يرى؟', en: 'What invisible thing launches the ball?' },
+      text: { ar: 'اسحب الحبل فترفع مكبسا ثقيلا وتخزن فيه طاقة وضع. اتركه فيهبط ويضغط الهواء تحته، فلا يجد الهواء مخرجا إلا أنبوب الكرة، فيقذفها نحو الشبكة.',
+              en: 'Pull the rope to raise a heavy piston and store potential energy in it. Let go and it falls, squeezing the air beneath. The only way out for the air is the ball tube, so it shoots the ball up to the net.' },
+      chain: ['mus', 'pot', 'kin'],
+      steps: { ar: ['اسحب الحبل الأحمر حتى يرتفع المكبس.', 'توقع: إلى أي ارتفاع ستصل الكرة؟', 'اترك الحبل وراقب الشبكة.'],
+               en: ['Pull the red rope to raise the piston.', 'Predict how high the ball will go.', 'Let go and watch the net.'] },
+      parts: [
+        ['close2', { ar: 'المكبس', en: 'Piston' }, { ar: 'ثقله هو ما يضغط الهواء عند الهبوط.', en: 'Its weight is what squeezes the air on the way down.' }, [40, 69]],
+        ['close3', { ar: 'الكرة', en: 'The ball' }, { ar: 'خفيفة، لذلك يقذفها الهواء بسهولة.', en: 'It is light, so the air launches it easily.' }, [46, 69]],
+        ['close4', { ar: 'الشبكة', en: 'The net' }, { ar: 'تلتقط الكرة ثم تعيدها إلى الأنبوب.', en: 'It catches the ball and sends it back to the tube.' }, [47, 14]]],
+      fact: { ar: 'كلما رفعت المكبس أعلى خزنت طاقة أكبر، فانطلقت الكرة أسرع.', en: 'The higher you raise the piston, the more energy you store and the faster the ball flies.' } }
+  ],
+
+  ui: {
+    ar: { hall: 'مستكشفو الطاقة', center: 'مركز مشكاة التفاعلي', next: 'الموقع التالي', prev: 'الموقع السابق', map: 'الخريطة', back: 'عودة إلى القاعة', nextEx: 'المعروضة التالية',
+      flow: 'رحلة الطاقة', steps: 'كيف تجربها؟', parts: 'اكتشف الأجزاء', fact: 'هل تعلم؟', quiz: 'سؤال سريع', right: 'أحسنت!', wrong: 'فكر مرة أخرى.',
+      angles: ['من اليسار', 'من الأمام', 'من اليمين'], closePart: 'إغلاق الصورة القريبة', close: 'إغلاق', drag: 'اسحب لتنظر حولك، والمس أي نقطة لتقترب', visited: 'زرتها', of: 'من', mapNote: 'النقاط في الشريط السفلي تقع خلف زاوية التصوير', choose: 'اختر منطقة لتنزل إليها', behind: 'خلف زاوية التصوير', here: 'أنت هنا', lang: 'English', langLabel: 'Switch to English', go: 'انتقل إلى',
+      done: 'أكملت الرحلة!', doneText: 'زرت 25 معروضة وأضأت حلقة مشكاة كاملة. الخطوة التالية: جربها بيديك في القاعة الحقيقية.', keep: 'واصل التجول', retry: 'تعذر تحميل الصورة. حاول مرة أخرى', walkTo: 'امش إلى', all: 'كل المعروضات' },
+    en: { hall: 'Energy Explorers', center: 'Mishkat Interactive Center', next: 'Next viewpoint', prev: 'Previous viewpoint', map: 'Map', back: 'Back to the hall', nextEx: 'Next exhibit',
+      flow: 'The energy journey', steps: 'How to try it', parts: 'Explore the parts', fact: 'Did you know?', quiz: 'Quick question', right: 'Well done!', wrong: 'Think again.',
+      angles: ['From the left', 'From the front', 'From the right'], closePart: 'Close the close-up', close: 'Close', drag: 'Drag to look around, and tap any point to step closer', visited: 'Visited', of: 'of', mapNote: 'Points on the lower strip are behind the camera', choose: 'Pick an area to fly down to it', behind: 'Behind the camera', here: 'You are here', lang: 'العربية', langLabel: 'التبديل إلى العربية', go: 'Go to',
+      done: 'Journey complete!', doneText: 'You visited all 25 exhibits and lit the whole Mishkat ring. Next step: try them with your own hands in the real hall.', keep: 'Keep exploring', retry: 'The photo did not load. Try again', walkTo: 'Walk to', all: 'All exhibits' }
+  }
+};
+</script>
+<script>/* Generated: photo name -> [width, height, depth tile number (0 = flat)] */
+window.PHOTOS = {"s_top":[2800,1868,1],
+"s_hall":[2560,1155,2],
+"s_windows":[1920,2560,3],
+"s_planes":[2560,1920,4],
+"s_west":[2560,1155,5],
+"s_rocket":[2560,1155,6],
+"s_bikes":[2560,1155,7],
+"s_control":[2560,1155,8],
+"s_east":[2560,1155,9],
+"s_launch":[2560,1155,10],
+"s_room":[2560,1155,11],
+"EP3_E7_hero":[1350,1800,12],
+"EP3_E7_left45":[1050,1400,13],
+"EP3_E7_right45":[1050,1400,14],
+"EP3_E7_close1":[900,1200,0],
+"EP3_E7_close4":[900,1200,0],
+"EP3_E7_close3":[900,1200,0],
+"EP3_E12_hero":[1350,1800,15],
+"EP3_E12_left45":[1050,1400,16],
+"EP3_E12_right45":[1050,1400,17],
+"EP3_E12_close5":[900,1200,0],
+"EP3_E12_close1":[900,1200,0],
+"EP3_E12_close2":[900,1200,0],
+"EP3_E3_hero":[1350,1800,18],
+"EP3_E3_left45":[1050,1400,19],
+"EP3_E3_right45":[1050,1400,20],
+"EP3_E3_close2":[900,1200,0],
+"EP3_E3_close1":[900,1200,0],
+"EP1_E11_hero":[1800,1624,21],
+"EP1_E11_right45":[1400,631,22],
+"EP1_E11_close1":[1200,541,0],
+"EP1_E11_close4":[1200,541,0],
+"EP1_E11_close5":[1200,541,0],
+"EP_X2_hero":[1800,1230,23],
+"EP_X2_left45":[1400,631,24],
+"EP_X2_right45":[1400,631,25],
+"EP_X2_close1":[1200,541,0],
+"EP_X2_close2":[1200,541,0],
+"EP_X2_close3":[1200,541,0],
+"EP1_E7_hero":[1800,1245,26],
+"EP1_E7_left45":[1400,631,27],
+"EP1_E7_right45":[1400,631,28],
+"EP1_E7_close1":[1200,868,0],
+"EP1_E7_close4":[1200,541,0],
+"EP1_E10_hero":[1800,1450,29],
+"EP1_E10_left45":[1400,631,30],
+"EP1_E10_right45":[1400,631,31],
+"EP1_E10_close4":[900,1200,0],
+"EP1_E10_close2":[1200,541,0],
+"EP1_E10_close1":[1200,541,0],
+"EP_X1_hero":[1800,1249,32],
+"EP_X1_left45":[1400,631,33],
+"EP_X1_right45":[1400,631,34],
+"EP_X1_close3":[1200,629,0],
+"EP_X1_close4":[1200,541,0],
+"EP_X1_close5":[1200,541,0],
+"EP4-2_E6_hero":[1800,1450,35],
+"EP4-2_E6_left45":[1400,631,36],
+"EP4-2_E6_right45":[1400,631,37],
+"EP4-2_E6_close1":[541,1200,0],
+"EP4-2_E6_close2":[541,1200,0],
+"EP4-2_E6_close3":[541,1200,0],
+"EP1_E1_hero":[1277,1800,38],
+"EP1_E1_left45":[631,1400,39],
+"EP1_E1_right45":[631,1400,40],
+"EP1_E1_close1":[1121,693,0],
+"EP1_E1_close3":[1060,693,0],
+"EP1_E1_close4":[1090,693,0],
+"EP3_E9_hero":[1350,1800,41],
+"EP3_E9_left45":[1050,1400,42],
+"EP3_E9_right45":[1050,1400,43],
+"EP3_E9_close2":[900,1200,0],
+"EP3_E9_close3":[900,1200,0],
+"EP3_E9_close4":[900,1200,0],
+"EP3_E1_hero":[1800,1353,44],
+"EP3_E1_left45":[1400,631,45],
+"EP3_E1_right45":[1400,631,46],
+"EP3_E1_close1":[1200,384,0],
+"EP3_E1_close3":[1200,541,0],
+"EP3_E4_hero":[1800,1350,47],
+"EP3_E4_left45":[1400,1050,48],
+"EP3_E4_right45":[1400,1050,49],
+"EP3_E4_close1":[1200,666,0],
+"EP3_E4_close5":[1200,900,0],
+"EP3_E4_close4":[900,1200,0],
+"EP3_E5_hero":[1800,1350,50],
+"EP3_E5_left45":[1400,1050,51],
+"EP3_E5_right45":[1400,1050,52],
+"EP3_E5_close1":[900,1200,0],
+"EP3_E5_close2":[1200,900,0],
+"EP3_E5_close3":[1056,1200,0],
+"EP3_E2_hero":[1800,1082,53],
+"EP3_E2_left45":[1400,631,54],
+"EP3_E2_right45":[1400,631,55],
+"EP3_E2_close3":[1200,541,0],
+"EP3_E2_close2":[1200,541,0],
+"EP3_E2_close5":[1200,541,0],
+"EP3_E8_hero":[1800,1350,56],
+"EP3_E8_left45":[1050,1400,57],
+"EP3_E8_right45":[1050,1400,58],
+"EP3_E8_close1":[1200,900,0],
+"EP3_E8_close3":[1200,900,0],
+"EP3_E8_close2":[900,1200,0],
+"EP4_E3_hero":[1800,1350,59],
+"EP4_E3_left45":[1050,1400,60],
+"EP4_E3_right45":[1050,1400,61],
+"EP4_E3_close1":[900,1200,0],
+"EP4_E3_close4":[900,1200,0],
+"EP3_E6_hero":[1800,1350,62],
+"EP3_E6_left45":[1400,1050,63],
+"EP3_E6_right45":[1400,1050,64],
+"EP3_E6_close1":[900,1200,0],
+"EP3_E6_close4":[900,1200,0],
+"EP4_E1_hero":[1800,1350,65],
+"EP4_E1_left45":[1400,1050,66],
+"EP4_E1_right45":[1400,1050,67],
+"EP4_E1_close2":[900,1200,0],
+"EP4_E1_close5":[1200,900,0],
+"EP2_E1_hero":[1800,1353,68],
+"EP2_E1_left45":[1400,631,69],
+"EP2_E1_right45":[1400,631,70],
+"EP2_E1_close4":[1200,541,0],
+"EP2_E1_close5":[1200,541,0],
+"EP3_E10_hero":[1800,1353,71],
+"EP3_E10_left45":[1400,631,72],
+"EP3_E10_right45":[1400,631,73],
+"EP3_E10_close3":[1200,761,0],
+"EP3_E10_close5":[1200,541,0],
+"EP4_E4_hero":[1800,1309,74],
+"EP4_E4_left45":[1400,631,75],
+"EP4_E4_right45":[1400,631,76],
+"EP4_E4_close2":[1200,541,0],
+"EP4_E4_close1":[1200,743,0],
+"EP4_E5_hero":[1800,1350,77],
+"EP4_E5_left45":[1050,1400,78],
+"EP4_E5_right45":[1050,1400,79],
+"EP4_E5_close1":[900,1200,0],
+"EP4_E5_close3":[1200,900,0],
+"EP4_E5_close2":[1200,900,0],
+"EP1_E5_hero":[1800,1532,80],
+"EP1_E5_left45":[1400,631,81],
+"EP1_E5_right45":[1400,631,82],
+"EP1_E5_close1":[1200,695,0],
+"EP1_E5_close4":[900,1200,0],
+"EP1_E5_close5":[900,1200,0],
+"EP1_E4_hero":[1800,1350,83],
+"EP1_E4_left45":[1050,1400,84],
+"EP1_E4_right45":[1050,1400,85],
+"EP1_E4_close2":[900,1200,0],
+"EP1_E4_close3":[900,1200,0],
+"EP1_E4_close4":[900,1200,0]};
+window.DEPTH = {"cols":10,"rows":9};
+window.CROPS = {"EP1_E5_hero": [0.22, 0, 0.75, 1], "EP1_E7_hero": [0.2, 0.08, 0.8, 1], "EP1_E10_hero": [0.22, 0, 0.78, 1], "EP1_E11_hero": [0.15, 0, 0.65, 1], "EP2_E1_hero": [0.2, 0, 0.8, 1], "EP3_E1_hero": [0.2, 0, 0.8, 1], "EP3_E2_hero": [0.1, 0, 0.85, 1], "EP3_E10_hero": [0.2, 0, 0.8, 1], "EP4_E4_hero": [0.18, 0, 0.8, 1], "EP4-2_E6_hero": [0.22, 0, 0.78, 1], "EP_X1_hero": [0.2, 0, 0.85, 1], "EP_X2_hero": [0.22, 0, 0.86, 0.97], "EP1_E1_hero": [0.04, 0, 0.36, 1]};
+</script>
+<script>/* Stage: draws the photos with real depth, so the camera can lean, step forward and walk into the next photo.
+   Each photo is a grid of points pushed back by its depth tile. A 2D canvas is used when WebGL2 is missing. */
+window.Stage = function (canvas) {
+  const FAR = 5, COLS = 96, ROWS = 64, TILE = 128;
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' });
+  const flat = gl ? null : canvas.getContext('2d');
+  const textures = new Map(), loading = new Map();
+  let W = 0, H = 0, dpr = 1, depthData = null, depthTex = null, prog, loc = {}, count = 0;
+
+  const VS = `#version 300 es
+  in vec2 uv; out vec2 v; uniform sampler2D depth; uniform vec4 tile; uniform vec3 cam; uniform vec2 centre, scale, origin; uniform float aspect;
+  void main(){
+    float d = tile.z > 0. ? textureLod(depth, tile.xy + (uv * .97 + .015) * tile.zw, 0.).r : .5;
+    float z = 1. / (${(1 / FAR).toFixed(3)} + ${(1 - 1 / FAR).toFixed(3)} * d);
+    vec2 p = (uv - .5) * vec2(aspect, 1.);
+    p = (p * z - cam.xy) / (z - cam.z);
+    vec2 s = origin + (p - centre) * scale;
+    gl_Position = vec4(s.x, -s.y, d * -.5, 1.); v = uv;
+  }`;
+  const FS = `#version 300 es
+  precision mediump float; in vec2 v; out vec4 o; uniform sampler2D photo; uniform float alpha;
+  void main(){ o = vec4(texture(photo, v).rgb, alpha); }`;
+
+  function setup() {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    for (const n of ['depth', 'tile', 'cam', 'centre', 'scale', 'origin', 'aspect', 'photo', 'alpha']) loc[n] = gl.getUniformLocation(prog, n);
+    const pts = [], idx = [];
+    for (let y = 0; y <= ROWS; y++) for (let x = 0; x <= COLS; x++) pts.push(x / COLS, y / ROWS);
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const a = y * (COLS + 1) + x, b = a + COLS + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    count = idx.length;
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, 'uv'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform1i(loc.photo, 0); gl.uniform1i(loc.depth, 1);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); gl.clearColor(.012, .035, .094, 1);
+  }
+  function upload(img) {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
+  }
+  async function image(name) {
+    const im = new Image(); im.decoding = 'async'; im.src = IMG[name]; await im.decode();
+    if (gl && window.createImageBitmap) { try { return await createImageBitmap(im); } catch (e) { /* use the image itself */ } }
+    return im;
+  }
+  async function loadDepth() {
+    try {
+      const im = await image('depth'), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+      const px = x.getImageData(0, 0, c.width, c.height).data, one = new Uint8Array(c.width * c.height);
+      for (let i = 0; i < one.length; i++) one[i] = px[i * 4];
+      depthData = { w: c.width, h: c.height, a: one };
+      if (gl) { gl.activeTexture(gl.TEXTURE1); depthTex = upload2(c); }
+    } catch (e) { depthData = null; }
+  }
+  function upload2(src) {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
+  }
+  const tileOf = n => { const k = PHOTOS[n][2]; return k && depthData ? [((k - 1) % DEPTH.cols) / DEPTH.cols, Math.floor((k - 1) / DEPTH.cols) / DEPTH.rows, 1 / DEPTH.cols, 1 / DEPTH.rows] : [0, 0, 0, 0]; };
+  function depthAt(n, u, v) {
+    const t = tileOf(n); if (!t[2]) return .5;
+    const x = Math.round((t[0] + (u * .97 + .015) * t[2]) * depthData.w), y = Math.round((t[1] + (v * .97 + .015) * t[3]) * depthData.h);
+    return depthData.a[Math.min(y, depthData.h - 1) * depthData.w + Math.min(x, depthData.w - 1)] / 255;
+  }
+
+  const api = {
+    canvas, get width() { return W; }, get height() { return H; }, webgl: !!gl,
+    ready: loadDepth(),
+    resize() {
+      W = canvas.clientWidth; H = canvas.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+    },
+    has: n => textures.has(n),
+    load(n) {
+      if (textures.has(n)) { const t = textures.get(n); textures.delete(n); textures.set(n, t); return Promise.resolve(); }
+      if (!loading.has(n)) loading.set(n, image(n).then(im => { textures.set(n, gl ? upload(im) : im); if (gl && im.close) im.close(); }).finally(() => loading.delete(n)));
+      return loading.get(n);
+    },
+    trim(keep) { for (const [n, t] of textures) { if (textures.size <= 9) break; if (!keep.includes(n)) { if (gl) gl.deleteTexture(t); textures.delete(n); } } },
+    /* pixels per photo height, so that the photo covers the region */
+    scale(l, r) { const A = PHOTOS[l.photo][0] / PHOTOS[l.photo][1]; return Math.max(r.w / A, r.h) * l.zoom; },
+    clamp(l, r) {
+      const A = PHOTOS[l.photo][0] / PHOTOS[l.photo][1], S = api.scale(l, r), mx = Math.max(0, .5 - r.w / (2 * S * A)), my = Math.max(0, .5 - r.h / (2 * S));
+      l.cx = Math.min(.5 + mx, Math.max(.5 - mx, l.cx)); l.cy = Math.min(.5 + my, Math.max(.5 - my, l.cy));
+    },
+    /* where a point of the photo (0..1) lands on screen */
+    project(l, r, u, v) {
+      const A = PHOTOS[l.photo][0] / PHOTOS[l.photo][1], S = api.scale(l, r), z = 1 / (1 / FAR + (1 - 1 / FAR) * depthAt(l.photo, u, v));
+      return [r.x + r.w / 2 + (((u - .5) * A * z - l.tx) / (z - l.tz) - (l.cx - .5) * A) * S, r.y + r.h / 2 + (((v - .5) * z - l.ty) / (z - l.tz) - (l.cy - .5)) * S];
+    },
+    draw(layers, r) {
+      if (!gl) {
+        flat.setTransform(dpr, 0, 0, dpr, 0, 0); flat.fillStyle = '#030918'; flat.fillRect(0, 0, W, H);
+        for (const l of layers) {
+          const im = textures.get(l.photo); if (!im || l.alpha <= 0) continue;
+          const A = PHOTOS[l.photo][0] / PHOTOS[l.photo][1], S = api.scale(l, r) * (1 + Math.max(0, l.tz) * .5);
+          flat.globalAlpha = l.alpha; flat.drawImage(im, r.x + r.w / 2 - l.cx * A * S, r.y + r.h / 2 - l.cy * S, A * S, S);
+        }
+        flat.globalAlpha = 1; return;
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      for (const l of layers) {
+        const t = textures.get(l.photo); if (!t || l.alpha <= 0) continue;
+        const A = PHOTOS[l.photo][0] / PHOTOS[l.photo][1], S = api.scale(l, r);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
+        if (depthTex) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, depthTex); }
+        gl.uniform4fv(loc.tile, tileOf(l.photo)); gl.uniform3f(loc.cam, l.tx, l.ty, l.tz); gl.uniform1f(loc.aspect, A);
+        gl.uniform2f(loc.centre, (l.cx - .5) * A, l.cy - .5); gl.uniform2f(loc.scale, S * 2 / W, S * 2 / H);
+        gl.uniform2f(loc.origin, (r.x + r.w / 2) * 2 / W - 1, (r.y + r.h / 2) * 2 / H - 1);
+        gl.uniform1f(loc.alpha, l.alpha);
+        /* depth buffer keeps near parts in front when the grid folds; blending fades between two photos */
+        gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+        l.alpha < 1 ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND);
+        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
+      }
+    }
+  };
+  if (gl) setup();
+  return api;
+};
+</script>
+<script>{
+const T = TOUR, $ = s => document.querySelector(s), body = document.body, calm = matchMedia('(prefers-reduced-motion: reduce)');
+const stage = Stage($('#stage')), spotsEl = $('#spots'), panel = $('#panel'), N = T.exhibits.length;
+const byId = Object.fromEntries(T.exhibits.map(e => [e.id, e])), hashOf = id => id.toLowerCase().replace(/_/g, '-');
+const src = n => IMG[n], pct = p => p && [p[0] / 100, p[1] / 100], TOP = T.walk.top;
+const fromHash = {}; T.exhibits.forEach(e => fromHash[hashOf(e.id)] = e.id);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
+const seen = new Set((store.get('ep-seen') || []).filter(id => byId[id]));
+
+let lang = 'ar', U = T.ui.ar, view = 'welcome', scene = T.scenes[0], exhibit = null, part = null, angle = 'hero';
+let cur = null, inc = null, region = null, regionTo = null, tweens = [], dirty = true, token = 0, spots = [], lean = [0, 0], leanTo = [0, 0], fling = null, hinted = false, loading = 0;
+
+/* ---------- camera ---------- */
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, easeOut = t => 1 - Math.pow(1 - t, 4), mix = (a, b, t) => a + (b - a) * t;
+function tween(ms, ease, step, delay = 0) { return new Promise(done => { tweens.push({ t0: performance.now() + delay, ms, ease, step, done }); dirty = true; }); }
+const finish = () => { const all = tweens; tweens = []; all.forEach(t => { t.step(1); t.done(); }); };
+const layer = (photo, focus = [.5, .5], zoom = 1.05) => ({ photo, cx: focus[0], cy: focus[1], zoom, base: zoom, tx: 0, ty: 0, tz: 0, dx: 0, alpha: 1 });
+const portrait = () => matchMedia('(max-width:760px) and (orientation:portrait)').matches;
+function wantedRegion() {
+  const W = stage.width, H = stage.height;
+  if (view !== 'exhibit') return { x: 0, y: 0, w: W, h: H };
+  if (portrait()) return { x: 0, y: 0, w: W, h: H * .42 + 22 };
+  const p = panel.offsetWidth; return { x: document.dir === 'rtl' ? 0 : p, y: 0, w: W - p, h: H };
+}
+function place() {
+  const r = wantedRegion(), a = $('#angles'), c = $('#caption'), mid = r.x + r.w / 2, up = innerHeight - r.h;
+  a.style.left = c.style.left = mid + 'px'; a.style.bottom = c.style.bottom = (up + (portrait() ? 32 : 24)) + 'px';
+  c.style.width = Math.min(560, r.w - 24) + 'px';
+}
+function frame(now) {
+  if (tweens.length) {
+    for (const t of [...tweens]) { const k = Math.min(1, Math.max(0, (now - t.t0) / t.ms)); t.step(t.ease(k)); if (k === 1) { tweens = tweens.filter(x => x !== t); t.done(); } }
+    dirty = true;
+  }
+  if (fling && cur) { cur.cx += fling[0]; cur.cy += fling[1]; fling[0] *= .94; fling[1] *= .94; if (Math.hypot(...fling) < .00008) fling = null; dirty = true; }
+  for (const i of [0, 1]) { const d = leanTo[i] - lean[i]; if (Math.abs(d) > .0002) { lean[i] += d * .08; dirty = true; } }
+  if (dirty && cur && region) {
+    dirty = tweens.length > 0;
+    for (const l of [cur, inc]) if (l) {
+      stage.clamp(l, region);
+      l.tx = l.dx + (calm.matches ? 0 : lean[0] * .04 + (l.cx - .5) * .09); l.ty = calm.matches ? 0 : lean[1] * .02;
+    }
+    stage.draw(inc ? [cur, inc] : [cur], region); moveSpots();
+  }
+  requestAnimationFrame(frame);
+}
+/* walk from the current photo into another one. at = point walked toward, out = step back instead */
+async function walk(photo, { focus = [.5, .5], at = null, out = null, side = 0, zoom = 1.05 } = {}) {
+  const my = ++token; finish(); fling = null; loading = my;
+  const slow = setTimeout(() => body.classList.add('loading'), 160);
+  try { await stage.load(photo); } catch (e) { clearTimeout(slow); body.classList.remove('loading'); if (my === token) { loading = 0; say(U.retry, 3500, true); }; return false; }
+  clearTimeout(slow); body.classList.remove('loading'); if (my !== token) return false; loading = 0;
+  spotsEl.classList.add('off');
+  const from = cur, r0 = region, r1 = wantedRegion(), next = layer(photo, focus, zoom);
+  if (!from) { cur = next; region = r1; dirty = true; showSpots(); return true; }
+  inc = next; next.alpha = 0;
+  const s = { cx: from.cx, cy: from.cy, zoom: from.zoom, tz: from.tz }, still = calm.matches, dive = at && from.photo === 's_top', rise = out && photo === 's_top', ms = still ? 220 : side ? 520 : dive || rise ? 1600 : 1050;
+  const end = { cx: next.cx, cy: next.cy };
+  if (out && !still) { next.cx = out[0]; next.cy = out[1]; }
+  await tween(ms, x => x, t => {
+    region = { x: mix(r0.x, r1.x, easeOut(t)), y: 0, w: mix(r0.w, r1.w, easeOut(t)), h: mix(r0.h, r1.h, easeOut(t)) };
+    if (still) { next.alpha = t; return; }
+    if (side) { const e = easeOut(t); from.dx = side * .3 * e; from.zoom = s.zoom * (1 + .12 * e); next.dx = -side * .3 * (1 - e); next.zoom = zoom * (1 + .2 * (1 - e)); next.alpha = Math.min(1, t * 2.2); return; }
+    const a = easeIO(Math.min(1, t / .72)), b = easeOut(Math.min(1, Math.max(0, (t - .34) / .66)));
+    if (out) { from.zoom = s.zoom * (1 - .0 * a); from.tz = -.12 * a; next.cx = mix(out[0], end.cx, b); next.cy = mix(out[1], end.cy, b); next.zoom = zoom * mix(rise ? 3 : 1.9, 1, b); next.tz = .3 * (1 - b); }
+    else { if (at) { from.cx = mix(s.cx, at[0], a); from.cy = mix(s.cy, at[1], a); } from.zoom = s.zoom * (1 + (dive ? 2.6 : at ? 1.3 : .35) * a); from.tz = .38 * a; next.zoom = zoom * mix(1.22, 1, b); next.tz = -.16 * (1 - b); }
+    next.alpha = Math.min(1, Math.max(0, (t - .34) / .3));
+  });
+  if (my !== token && inc !== next) return false;
+  cur = next; inc = null; Object.assign(cur, { alpha: 1, dx: 0, tz: 0, zoom }); region = r1; dirty = true;
+  stage.trim([photo, 's_top', 's_' + scene.id]);
+  if (my !== token) return false;
+  showSpots(); return true;
+}
+
+/* ---------- points on the photo ---------- */
+const heroPoint = (e, p) => { const c = CROPS[e.id + '_hero']; return c ? [(p[0] / 100 - c[0]) / (c[2] - c[0]), (p[1] / 100 - c[1]) / (c[3] - c[1])] : [p[0] / 100, p[1] / 100]; };
+function showSpots() {
+  spotsEl.replaceChildren(); spots = [];
+  const add = (cls, xy, label, aria, go, icon) => {
+    const b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('span');
+    b.type = 'button'; b.className = 'spot ' + cls; b.setAttribute('aria-label', aria); s.textContent = label; if (icon) i.innerHTML = icon; b.append(i, s);
+    b.onclick = () => { b.classList.add('busy'); go(); }; spots.push({ el: b, xy, w: 0, state: '', walk: cls.startsWith('walk') });
+  };
+  if (view === 'hall') {
+    for (const [id, p] of Object.entries(T.spots[scene.id])) add(seen.has(id) ? 'seen' : '', [p[0] / 100, p[1] / 100], byId[id].name[lang], byId[id].name[lang], () => openExhibit(id, [p[0] / 100, p[1] / 100]));
+    for (const [id, p] of Object.entries(T.walk[scene.id])) { const s = T.scenes.find(x => x.id === id); add(scene.id === 'top' ? 'walk zone' : 'walk', [p[0] / 100, p[1] / 100], s.name[lang], U.walkTo + ' ' + s.name[lang], () => openScene(id, { at: [p[0] / 100, p[1] / 100] }), '<svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M5 19l7-7 7 7"/></svg>'); }
+  } else if (view === 'exhibit' && !part && angle === 'hero') {
+    exhibit.parts.forEach(p => { const xy = heroPoint(exhibit, p[3]); add('part', xy, p[1][lang], p[1][lang], () => openPart(p)); });
+  }
+  /* points appear one after another from right to left */
+  spots.sort((a, b) => b.xy[0] - a.xy[0]).forEach((s, i) => { s.el.style.setProperty('--i', i); spotsEl.append(s.el); });
+  spots.forEach(s => s.w = s.el.lastChild.offsetWidth);
+  spotsEl.classList.remove('off'); dirty = true;
+}
+function moveSpots() {
+  if (!cur || inc) return; const placed = [], R = region, top = 72;
+  const above = view === 'hall' && scene.id === 'top' && !portrait(), mid = R.x + R.w / 2, floor = R.h - (scene.id === 'top' && portrait() ? 180 : R.h < 520 ? 76 : 100); /* keep points clear of the bar at the bottom */
+  const dots = spots.map(s => { const d = stage.project(cur, R, ...s.xy); if (s.walk && !portrait()) d[0] = Math.min(R.w - 40, Math.max(40, d[0])); /* ways out stay in view */ if (above) return [Math.min(R.w - 40, Math.max(40, d[0])), Math.min(d[1], Math.abs(Math.min(R.w - 40, Math.max(40, d[0])) - mid) < 190 ? floor : R.h - 44)]; return [d[0], Math.abs(d[0] - mid) < 190 && d[1] < R.h + 40 ? Math.min(d[1], Math.max(floor, view === 'hall' ? 0 : d[1] - 30)) : d[1]]; });
+  spots.forEach((s, i) => {
+    const [x, y] = dots[i], on = x > R.x + 8 && x < R.x + R.w - 8 && y > 20 && y < R.h - 12;
+    s.el.style.visibility = on ? '' : 'hidden'; if (!on) return;
+    s.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    const half = s.w / 2 + 3, dx = Math.round(Math.max(0, R.x + 5 + half - x) - Math.max(0, x + half - R.x - R.w + 5)); /* slide the label in from the screen edge */
+    if (dx !== s.dx) { s.dx = dx; s.el.style.setProperty('--dx', dx + 'px'); }
+    const box = up => [x + dx - half, up ? y - 45 : y + 15, x + dx + half, up ? y - 13 : y + 47];
+    const free = b => b[0] > R.x + 2 && b[2] < R.x + R.w - 2 && b[1] > top - 10 && b[3] < R.h - (above && Math.abs(x - mid) > 300 ? 8 : 84) && placed.every(p => b[2] < p[0] || b[0] > p[2] || b[3] < p[1] || b[1] > p[3]) && dots.every((d, j) => j === i || d[0] + 12 < b[0] || d[0] - 12 > b[2] || d[1] + 12 < b[1] || d[1] - 12 > b[3]);
+    let st = 'quiet', b = box(false); if (free(b)) st = 'down'; else if (free(b = box(true))) st = 'up';
+    if (st !== 'quiet') placed.push(b);
+    if (st !== s.state) { s.state = st; s.el.classList.toggle('quiet', st === 'quiet'); s.el.classList.toggle('up', st === 'up' || (st === 'quiet' && y > R.h - 100)); }
+  });
+}
+
+/* ---------- moving through the tour ---------- */
+function setView(v) {
+  view = v; body.dataset.view = v; if (v !== 'exhibit') delete body.dataset.part;
+  $('#welcome').inert = v !== 'welcome'; $('#bar').inert = v === 'welcome'; $('#walkbar').inert = v !== 'hall'; panel.inert = v !== 'exhibit';
+}
+let quiet = '';
+function setHash(h) { if (location.hash.slice(1) !== h) { quiet = h; location.hash = h; } }
+async function openScene(id, how = {}) {
+  const s = T.scenes.find(x => x.id === id), was = scene.id, up = cur && cur.photo === 's_top'; if (id === 'room' && up) how = { at: pct(TOP.launch), ...how };
+  if (up && TOP[id]) how = { at: pct(TOP[id]), ...how }; else if (id === 'top') how = { out: pct(TOP[was === 'room' ? 'launch' : was]), ...how };
+  exhibit = part = null; scene = s; body.dataset.scene = id; $('#hint').classList.remove('on'); setView('hall'); setHash(id);
+  $('#place').textContent = s.name[lang];
+  const f = how.focus || s.focus;
+  if (id === 'top' && up && !inc) { /* already looking from above: settle, then show the areas */
+    const my = ++token, c = cur; finish(); spotsEl.classList.add('off'); region = wantedRegion(); const z = [c.zoom, c.tz, c.cx, c.cy]; c.base = 1.05;
+    await tween(calm.matches ? 1 : 1500, easeIO, t => { c.zoom = mix(z[0], 1.05, t); c.tz = mix(z[1], 0, t); c.cx = mix(z[2], f[0], t); c.cy = mix(z[3], f[1], t); });
+    if (my !== token) return; showSpots(); soon('s_hall'); soon('s_windows'); say(U.choose, 5000); return;
+  }
+  const ok = await walk('s_' + id, { ...how, focus: f });
+  if (!ok) return;
+  Object.values(T.walk[id]).length && Object.keys(T.walk[id]).forEach(k => soon('s_' + k)); soon('s_' + step(1).id);
+  if (id === 'top') { say(U.choose, 4000); return; }
+  if (!hinted) { hinted = true; say(U.drag, 4500); if (portrait() && !calm.matches) { const c = cur, x = c.cx; tween(2200, t => t, t => { if (cur === c && !grab.size) c.cx = x + Math.sin(t * Math.PI * 2) * .09; }); } }
+}
+const step = d => T.scenes[(T.scenes.indexOf(scene) + d + T.scenes.length) % T.scenes.length];
+async function openExhibit(id, at) {
+  const e = byId[id]; exhibit = e; part = null; angle = 'hero'; delete body.dataset.part;
+  buildPanel(); setView('exhibit'); setHash(hashOf(id)); place(); buildAngles();
+  const ok = await walk(id + '_hero', { at: at || (cur && cur.photo === 's_top' && e.map[1] < 100 ? pct(e.map) : null), focus: heroFocus(e) }); if (!ok) return;
+  if (exhibit === e) { panel.querySelector('h2').focus({ preventScroll: true }); }
+  const before = seen.size; seen.add(id); store.set('ep-seen', [...seen]); drawProgress();
+  soon(id + '_left45'); soon(id + '_right45');
+  if (before === N - 1 && seen.size === N) setTimeout(finale, 900);
+}
+/* look at the middle of the exhibit's own parts */
+function heroFocus(e) { const p = e.parts.map(x => heroPoint(e, x[3])), a = k => (Math.min(...p.map(x => x[k])) + Math.max(...p.map(x => x[k]))) / 2; return [a(0), a(1) * .8 + .1]; }
+function closeExhibit() {
+  const id = exhibit.id; if (!T.spots[scene.id][id]) scene = T.scenes.find(s => T.spots[s.id][id]);
+  const p = T.spots[scene.id][id]; openScene(scene.id, { out: [p[0] / 100, p[1] / 100], focus: portrait() ? [p[0] / 100, .5] : scene.focus });
+}
+function openPart(p) {
+  part = p; body.dataset.part = p[0]; $('#caption h3').textContent = p[1][lang]; $('#caption p').textContent = p[2][lang]; $('#caption button').setAttribute('aria-label', U.closePart);
+  panel.querySelectorAll('.parts button').forEach((b, i) => b.classList.toggle('on', exhibit.parts[i] === p));
+  walk(exhibit.id + '_' + p[0], { at: cur && cur.photo === exhibit.id + '_hero' ? heroPoint(exhibit, p[3]) : null, zoom: 1.03 });
+}
+function closePart() {
+  const p = part; part = null; angle = 'hero'; delete body.dataset.part; panel.querySelectorAll('.parts .on').forEach(b => b.classList.remove('on')); buildAngles();
+  walk(exhibit.id + '_hero', { out: heroPoint(exhibit, p[3]), focus: heroFocus(exhibit) });
+}
+function buildAngles() {
+  const g = $('#angles'); g.replaceChildren(); const names = ['left45', 'hero', 'right45'];
+  if (document.dir === 'rtl') g.dir = 'ltr';
+  names.forEach((n, i) => { if (!PHOTOS[exhibit.id + '_' + n]) return; const b = document.createElement('button'); b.type = 'button'; b.textContent = U.angles[i]; b.setAttribute('aria-pressed', n === angle);
+    b.onclick = () => { if (n === angle) return; const d = names.indexOf(n) - names.indexOf(angle); angle = n; [...g.children].forEach(x => x.setAttribute('aria-pressed', x === b)); walk(exhibit.id + '_' + n, { side: Math.sign(d), focus: n === 'hero' ? heroFocus(exhibit) : [.5, .5] }); }; g.append(b); });
+}
+const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+const soon = n => { if (PHOTOS[n] && !(navigator.connection && navigator.connection.saveData)) idle(() => { const i = new Image(); i.src = src(n); }); };
+let sayT; function say(t, ms, err) { const h = $('#hint'); h.textContent = t; h.classList.toggle('err', !!err); h.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => h.classList.remove('on'), ms); }
+
+/* ---------- panel ---------- */
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>', digits = '0123456789';
+function buildPanel() {
+  const e = exhibit, i = T.exhibits.indexOf(e), nx = T.exhibits[(i + 1) % N]; panel.replaceChildren(); panel.scrollTop = 0;
+  const home = el('button', 'home'); home.type = 'button'; home.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>'; home.append(U.back); home.onclick = closeExhibit;
+  const h = el('h2', '', e.name[lang]); h.tabIndex = -1;
+  panel.append(home, h, el('span', 'code', e.id), el('p', 'hook', e.hook[lang]), el('p', 'text', e.text[lang]));
+  if (e.chain.length > 1) { const f = el('ol', 'flow'); e.chain.forEach(k => { const li = el('li'); li.style.setProperty('--c', T.energy[k].c); li.append(el('b', '', T.energy[k][lang])); f.append(li); }); panel.append(el('h3', '', U.flow), f); }
+  const ps = el('div', 'parts n' + e.parts.length);
+  e.parts.forEach(p => { const b = el('button'); b.type = 'button'; const im = el('img'); im.src = src(e.id + '_' + p[0]); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; b.append(im, p[1][lang]); b.onclick = () => { if (part !== p) openPart(p); }; ps.append(b); });
+  panel.append(el('h3', '', U.parts), ps);
+  const st = el('ol', 'steps'); e.steps[lang].forEach((s, k) => { const li = el('li'); li.append(el('b', '', lang === 'ar' ? digits[k + 1] : k + 1), el('span', '', s)); st.append(li); });
+  panel.append(el('h3', '', U.steps), st);
+  const fa = el('div', 'fact'); fa.append(el('h3', '', U.fact), el('p', '', e.fact[lang])); panel.append(fa);
+  if (e.q) {
+    const an = el('div', 'answers'), why = el('p', 'why'); why.setAttribute('aria-live', 'polite');
+    e.q.a.forEach((a, k) => { const b = el('button', '', a[lang]); b.type = 'button'; b.onclick = () => { const ok = k === e.q.ok; b.classList.add(ok ? 'ok' : 'no'); why.textContent = ok ? U.right + ' ' + e.q.why[lang] : U.wrong; if (ok) an.querySelectorAll('.no').forEach(x => x.classList.remove('no')); }; an.append(b); });
+    panel.append(el('h3', '', U.quiz), el('p', '', e.q.ask[lang]), an, why);
+  }
+  const pg = el('div', 'pager'), n = el('button'); n.type = 'button'; n.append(el('span', '', U.nextEx + (lang === 'ar' ? ': ' : ': ') + nx.name[lang])); n.insertAdjacentHTML('beforeend', arrow); n.onclick = () => openExhibit(nx.id); pg.append(n); panel.append(pg);
+}
+
+/* ---------- progress ring: 25 segments, one for each exhibit ---------- */
+function ring(cls = '') {
+  let s = ''; const cols = ['#0098DF', '#F7682A', '#5CC8FF', '#F7A83A', '#1070C0'];
+  T.exhibits.forEach((e, i) => { const a = i / N * 2 * Math.PI - Math.PI / 2, b = a + 2 * Math.PI / N * .72, on = i < seen.size, p = t => (24 + 19 * Math.cos(t)).toFixed(2) + ' ' + (24 + 19 * Math.sin(t)).toFixed(2);
+    s += `<path class="seg" style="animation-delay:${i * 40}ms" d="M${p(a)}A19 19 0 0 1 ${p(b)}" stroke="${on ? cols[i % 5] : '#3a5275'}" stroke-width="7" stroke-linecap="butt"/>`; });
+  return s;
+}
+function drawProgress() { $('#progress svg').innerHTML = ring(); $('#progress b').textContent = `${seen.size}/${N}`; $('#progress').setAttribute('aria-label', `${U.visited} ${seen.size} ${U.of} ${N}. ${U.map}`); }
+function finale() {
+  const d = $('#finale'); d.replaceChildren(); d.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">${ring()}</svg>`;
+  const b = el('button', '', U.keep); b.onclick = () => d.close(); d.append(el('h2', '', U.done), el('p', '', U.doneText), b); d.showModal();
+}
+
+/* ---------- map ---------- */
+function openMap() {
+  const d = $('#map'); d.replaceChildren(); const w = el('div', 'mapwrap'), hd = el('header'), x = el('button'); x.setAttribute('aria-label', U.close); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; x.onclick = () => d.close();
+  hd.append(el('h2', '', U.hall), x);
+  const left = el('div'), plan = el('div', 'plan'), pic = el('img'), strip = el('p', 'strip', U.behind), here = el('i', 'here'), at = TOP[scene.id === 'room' ? 'launch' : scene.id];
+  pic.src = src('s_top'); pic.alt = ''; plan.append(pic, strip); if (at) { here.style.left = Math.min(96, Math.max(4, at[0])) + '%'; here.style.top = at[1] / 1.2 + '%'; plan.append(here); }
+  const ul = el('ol', 'list');
+  T.exhibits.forEach(e => {
+    const go = () => { d.close(); openExhibit(e.id); }, a = el('button', 'dot' + (seen.has(e.id) ? ' seen' : '')), li = el('li'), b = el('button', seen.has(e.id) ? 'seen' : '', e.name[lang]);
+    a.style.left = e.map[0] + '%'; a.style.top = e.map[1] / 1.2 + '%'; a.setAttribute('aria-label', e.name[lang]); a.title = e.name[lang]; a.onclick = b.onclick = go;
+    for (const n of [a, b]) { n.onpointerenter = () => { a.classList.add('hot'); }; n.onpointerleave = () => a.classList.remove('hot'); }
+    plan.append(a); li.append(b); ul.append(li);
+  });
+  left.append(plan, el('p', 'note', U.mapNote));
+  const right = el('div'), pl = el('div', 'places'); T.scenes.forEach(s => { const b = el('button', '', s.name[lang]); if (s === scene) b.setAttribute('aria-current', 'location'); b.onclick = () => { d.close(); if (view === 'hall' && s === scene) return; openScene(s.id); }; pl.append(b); });
+  right.append(pl, ul); w.append(hd, left, right); d.append(w); d.showModal(); d.scrollTop = 0;
+}
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+
+/* ---------- language ---------- */
+function setLang(l) {
+  lang = l; U = T.ui[l]; document.documentElement.lang = l; document.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $('#swap').textContent = U.lang; $('#swap').setAttribute('aria-label', U.langLabel); $('#swap').lang = l === 'ar' ? 'en' : 'ar'; $('#open-map span').textContent = U.map; $('#open-map').setAttribute('aria-label', U.map);
+  $('#prev').setAttribute('aria-label', U.prev); $('#next').setAttribute('aria-label', U.next); $('#place').textContent = scene.name[l]; drawProgress();
+  $('#zones').replaceChildren(...Object.keys(TOP).map(id => { const b = document.createElement('button'); b.type = 'button'; b.textContent = T.scenes.find(x => x.id === id).name[l]; b.onclick = () => openScene(id); return b; }));
+}
+$('#swap').onclick = () => {
+  finish(); setLang(lang === 'ar' ? 'en' : 'ar'); store.set('ep-lang', lang);
+  if (view === 'exhibit') { const y = panel.scrollTop; buildPanel(); panel.scrollTop = y; buildAngles(); place(); region = wantedRegion(); if (part) { $('#caption h3').textContent = part[1][lang]; $('#caption p').textContent = part[2][lang]; $('#caption button').setAttribute('aria-label', U.closePart); } }
+  showSpots();
+};
+function enter(l) {
+  setLang(l); store.set('ep-lang', l); const h = location.hash.slice(1); body.classList.add('started'); finish();
+  if (fromHash[h]) { scene = T.scenes.find(s => T.spots[s.id][fromHash[h]]); openExhibit(fromHash[h]); }
+  else openScene(T.scenes.some(s => s.id === h) ? h : 'top');
+}
+$('#go-ar').onclick = () => enter('ar'); $('#go-en').onclick = () => enter('en');
+
+/* ---------- controls ---------- */
+$('#prev').onclick = () => openScene(step(-1).id); $('#next').onclick = () => openScene(step(1).id);
+$('#open-map').onclick = $('#progress').onclick = openMap; $('#caption button').onclick = closePart;
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === quiet) { quiet = ''; return; } quiet = ''; if (view === 'welcome') return; document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  if (fromHash[h]) { if (!exhibit || exhibit.id !== fromHash[h]) openExhibit(fromHash[h]); } else if (T.scenes.some(s => s.id === h)) { if (exhibit && h === scene.id && T.spots[h][exhibit.id]) closeExhibit(); else openScene(h); } });
+addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || view === 'welcome') return;
+  if (e.key === 'Escape') { if (part) closePart(); else if (view === 'exhibit') closeExhibit(); }
+  if (view === 'hall' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const f = (e.key === 'ArrowRight') !== (document.dir === 'rtl'); openScene(step(f ? 1 : -1).id); }
+});
+const grab = new Map(); let last = 0, vel = [0, 0], pinch = 0; const cv = stage.canvas;
+cv.addEventListener('pointerdown', e => { if (view === 'welcome') return; cv.setPointerCapture(e.pointerId); grab.set(e.pointerId, [e.clientX, e.clientY]); fling = null; vel = [0, 0]; last = e.timeStamp; pinch = 0; });
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse' && !calm.matches) leanTo = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1];
+  const p = grab.get(e.pointerId); if (!p || !cur || inc) return; const A = PHOTOS[cur.photo][0] / PHOTOS[cur.photo][1], S = stage.scale(cur, region);
+  if (grab.size === 2) { grab.set(e.pointerId, [e.clientX, e.clientY]); const [a, b] = [...grab.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomTo(cur.zoom * d / pinch); pinch = d; return; }
+  const dx = -(e.clientX - p[0]) / (S * A), dy = -(e.clientY - p[1]) / S; cur.cx += dx; cur.cy += dy; const dt = Math.max(1, e.timeStamp - last) / 16.7; vel = [mix(vel[0], dx / dt, .5), mix(vel[1], dy / dt, .5)]; last = e.timeStamp; grab.set(e.pointerId, [e.clientX, e.clientY]); dirty = true;
+});
+const drop = e => { if (!grab.delete(e.pointerId)) return; pinch = 0; if (!grab.size && e.timeStamp - last < 80 && !calm.matches) fling = [...vel]; };
+cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+document.addEventListener('pointerleave', () => leanTo = [0, 0]);
+const zoomTo = z => { cur.zoom = Math.min(2.6, Math.max(cur.base, z)); dirty = true; };
+cv.addEventListener('wheel', e => { e.preventDefault(); if (view !== 'welcome' && cur && !inc) zoomTo(cur.zoom * Math.exp(-e.deltaY * .0015)); }, { passive: false });
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); location.reload(); });
+addEventListener('resize', () => { stage.resize(); finish(); region = wantedRegion(); if (view === 'exhibit') place(); dirty = true; });
+
+/* ---------- start ---------- */
+stage.resize(); region = wantedRegion(); setView('welcome'); setLang(store.get('ep-lang') === 'en' ? 'en' : 'ar');
+stage.ready.then(() => stage.load('s_top')).then(() => {
+  if (cur || token) return; cur = layer('s_top', T.scenes[0].focus, 1.3); dirty = true; showSpots();
+  if (!calm.matches) { const c = cur; tween(14000, t => 1 - Math.pow(1 - t, 2), t => { if (view === 'welcome') { c.zoom = 1.3 - .2 * t; } }); }
+}).catch(() => {});
+requestAnimationFrame(frame);
+window.tourState = () => ({ view, scene: scene.id, exhibit: exhibit && exhibit.id, busy: !!loading || !!inc || tweens.length > 0, photo: cur && cur.photo, cx: cur && cur.cx, zoom: cur && cur.zoom, webgl: stage.webgl });
+}
+</script>
+</body>
+</html>
