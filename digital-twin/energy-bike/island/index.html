@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="robots" content="noindex"><meta name="theme-color" content="#030918">
+<title>عجلة الطاقة</title><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="race.css"><link rel="stylesheet" href="island.css">
+</head>
+<body data-mode="load">
+<canvas id="c"></canvas>
+<p id="load" role="status"><span data-t="load">جار التحميل</span><i><b id="bar"></b></i></p>
+<main id="menu" hidden><header><h1 data-t="title">عجلة الطاقة</h1><p data-t="pick"></p></header>
+ <button type="button" id="pickgirl"><span data-t="girl"></span></button><button type="button" id="pickboy"><span data-t="boy"></span></button><img src="logo-white.webp" alt="مشكاة" class="logo"></main>
+<strong id="cd" aria-live="assertive"></strong>
+<button type="button" id="lang"></button>
+<section id="hud" hidden>
+ <div class="top"><button type="button" id="pz" aria-label="استراحة"><i></i><i></i></button>
+  <div class="route"><svg viewBox="0 0 300 40" aria-hidden="true"><path id="pf"/><path id="pl"/><path id="pd"/><g id="dots"/></svg><p><span id="zone"></span><span><b id="left"></b> <span data-t="m"></span> <span data-t="left"></span></span></p></div>
+  <div class="now"><output id="clock">0:00.0</output><p id="rank"><b id="pos">1</b>/4</p></div></div>
+ <div class="pad"><button type="button" id="dn"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><span data-t="easier"></span></button>
+  <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle id="ra" cx="60" cy="60" r="52"/><circle id="rb" cx="60" cy="60" r="52"/></svg><div><output id="w">0</output><span data-t="watt"></span></div><p><output id="kmh">0</output> <span data-t="kmh"></span></p></div>
+  <button type="button" id="up"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><span data-t="harder"></span></button></div>
+</section>
+<section id="pause" class="veil" hidden><h2 data-t="pause"></h2><button type="button" class="go" id="re" data-t="resume"></button><button type="button" class="alt again" data-t="again"></button><button type="button" class="alt home" data-t="home"></button><button type="button" class="alt" id="snd"></button></section>
+<section id="end" hidden><h2 id="head"></h2><ol id="list"></ol>
+ <dl><div><dt data-t="avg"></dt><dd><output id="eP"></output> <span data-t="watt"></span></dd></div><div><dt data-t="top"></dt><dd><output id="eV"></output> <span data-t="kmh"></span></dd></div></dl>
+ <button type="button" class="go again" data-t="again"></button><button type="button" class="alt home" data-t="home"></button></section>
+<script type="module" src="game.js"></script>
+</body>
+</html>
