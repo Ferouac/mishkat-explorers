@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#071425">
+<title>عجلة الطاقة: الراكبان</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="راكب الدراجة"></canvas>
+<header><div><h1 data-t="title">عجلة الطاقة</h1><p data-t="sub">الراكبان، للمراجعة</p></div><button id="lang" type="button">English</button></header>
+<p id="load" role="status"><span data-t="load">نجهز الراكب</span><i><b id="bar"></b></i></p>
+<section id="panel">
+  <div class="seg" id="who" role="group"><button type="button" data-k="boy" data-t="boy" aria-pressed="true">الولد</button><button type="button" data-k="girl" data-t="girl" aria-pressed="false">البنت</button></div>
+  <div class="seg" id="view" role="group"><button type="button" data-k="hero" data-t="hero" aria-pressed="true">أمام</button><button type="button" data-k="side" data-t="side" aria-pressed="false">جانب</button><button type="button" data-k="chase" data-t="chase" aria-pressed="false">خلف</button><button type="button" data-k="stand" data-t="stand" aria-pressed="false">واقفا</button></div>
+  <div class="dials">
+    <label><span data-t="cad">سرعة التدوير</span><output id="cadv">80</output><input id="cad" type="range" min="30" max="120" value="80"></label>
+    <label><span data-t="crank">زاوية الدواسة</span><output id="crv">0</output><input id="cr" type="range" min="0" max="359" value="0"></label>
+  </div>
+  <div class="row"><button type="button" class="main" id="go" data-t="stop">أوقف الدواسة</button><button type="button" class="sw" id="helm" aria-pressed="true" data-t="helm">الخوذة</button></div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
